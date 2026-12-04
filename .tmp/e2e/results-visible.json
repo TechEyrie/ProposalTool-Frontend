@@ -1,0 +1,329 @@
+{
+  "results": [
+    {
+      "area": "accounts",
+      "name": "reused an earlier generation",
+      "ok": true,
+      "detail": "e2e.owner.1796402948337@studio.test"
+    },
+    {
+      "area": "seed",
+      "name": "17 proposals from templates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "auth",
+      "name": "login through the form",
+      "ok": true,
+      "detail": "/dashboard"
+    },
+    {
+      "area": "auth",
+      "name": "session survives reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "auth",
+      "name": "duplicate email refused",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "area": "auth",
+      "name": "password reset link issued",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "auth",
+      "name": "logout ends the session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "auth",
+      "name": "login through the API",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "roles",
+      "name": "owner may edit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "roles",
+      "name": "viewer is refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "roles",
+      "name": "viewer cannot create",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "area": "roles",
+      "name": "missing CSRF header refused",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "area": "roles",
+      "name": "foreign origin refused",
+      "ok": true,
+      "detail": "status 403"
+    },
+    {
+      "area": "gallery",
+      "name": "every template is offered",
+      "ok": true,
+      "detail": "17 cards"
+    },
+    {
+      "area": "gallery",
+      "name": "page counts on the cards are the real ones",
+      "ok": true,
+      "detail": "1,2,3,3,4,5,5,5,5,5,5,5,5,5,5,8,14"
+    },
+    {
+      "area": "gallery",
+      "name": "creating from the gallery opens the editor",
+      "ok": true,
+      "detail": "6b12f86d06de0b184cf3266a"
+    },
+    {
+      "area": "layout",
+      "name": "17/17 templates: A4, no clipped page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "editor",
+      "name": "title saves and survives reload",
+      "ok": true,
+      "detail": "Renamed by the test"
+    },
+    {
+      "area": "editor",
+      "name": "theme panel writes to the document",
+      "ok": true,
+      "detail": "checkbox true→false · saved false"
+    },
+    {
+      "area": "editor",
+      "name": "stale revision is refused",
+      "ok": true,
+      "detail": "status 409"
+    },
+    {
+      "area": "ai",
+      "name": "adds an executive summary page",
+      "ok": true,
+      "detail": "nvidia/nemotron-3-ultra-550b-a55b:free · rev 1→2 · Added executive summary page after cover with heading and tw"
+    },
+    {
+      "area": "ai",
+      "name": "builds a three-tier pricing table",
+      "ok": true,
+      "detail": "nvidia/nemotron-3-ultra-550b-a55b:free · rev 2→3 · Added three-tier pricing table (Starter, Studio, Scale) with"
+    },
+    {
+      "area": "ai",
+      "name": "changes theme and studio URL",
+      "ok": true,
+      "detail": "nvidia/nemotron-3-ultra-550b-a55b:free · rev 3→4 · Updated theme to ink preset with accent #123456 and studio U"
+    },
+    {
+      "area": "ai",
+      "name": "unknown preset does not corrupt the theme",
+      "ok": true,
+      "detail": "preset ink → ink"
+    },
+    {
+      "area": "ai",
+      "name": "quota counts the turns",
+      "ok": true,
+      "detail": "16/40"
+    },
+    {
+      "area": "images",
+      "name": "ImageKit upload returns a live URL",
+      "ok": true,
+      "detail": "https://ik.imagekit.io/cgf4a07p0/pastel/listings/6b12ef04e83"
+    },
+    {
+      "area": "import",
+      "name": "PDF text is read in the browser",
+      "ok": true,
+      "detail": "14 pages detected"
+    },
+    {
+      "area": "import",
+      "name": "imported PDF becomes a proposal",
+      "ok": true,
+      "detail": "14 PDF pages → 14 document pages · 0 overflowing"
+    },
+    {
+      "area": "templates",
+      "name": "every template renders a real A4 cover",
+      "ok": true,
+      "detail": "17 cards · 17 rendered pages"
+    },
+    {
+      "area": "templates",
+      "name": "cards are grouped by category",
+      "ok": true,
+      "detail": "Start here1 templateProposalBlank docume | Website & product5 templatesProposalYour | Brand & design2 templatesProposalB"
+    },
+    {
+      "area": "templates",
+      "name": "preview modal renders every page",
+      "ok": true,
+      "detail": "1 rendered · 1 claimed"
+    },
+    {
+      "area": "templates",
+      "name": "use template creates that document",
+      "ok": true,
+      "detail": "1 blocks"
+    },
+    {
+      "area": "history",
+      "name": "a version is saved and the document moves on",
+      "ok": true,
+      "detail": "r3 → r4"
+    },
+    {
+      "area": "history",
+      "name": "the list shows the label and the author",
+      "ok": true,
+      "detail": "1 snapshots · author \"E2E Owner\""
+    },
+    {
+      "area": "history",
+      "name": "the snapshot keeps the document it was taken from",
+      "ok": true,
+      "detail": "The situation"
+    },
+    {
+      "area": "history",
+      "name": "the drawer lists snapshots",
+      "ok": true,
+      "detail": "1 rows"
+    },
+    {
+      "area": "history",
+      "name": "saving a version from the drawer works",
+      "ok": true,
+      "detail": "2 snapshots"
+    },
+    {
+      "area": "history",
+      "name": "restore brings the earlier document back",
+      "ok": true,
+      "detail": "now r5"
+    },
+    {
+      "area": "history",
+      "name": "the replaced document is kept as “Before restore”",
+      "ok": true,
+      "detail": "Before restore, Drawer snapshot 1796405331504, E2E snapshot 1796405331504"
+    },
+    {
+      "area": "archive",
+      "name": "search filters the list live",
+      "ok": true,
+      "detail": "10 of 17 cards"
+    },
+    {
+      "area": "archive",
+      "name": "bulk archive moves the selected rows",
+      "ok": true,
+      "detail": "5 archived · 180 rows seen"
+    },
+    {
+      "area": "archive",
+      "name": "the Archived tab lists them",
+      "ok": true,
+      "detail": "5 cards"
+    },
+    {
+      "area": "archive",
+      "name": "a row restores back to Active",
+      "ok": true,
+      "detail": "5 → 4"
+    },
+    {
+      "area": "archive",
+      "name": "restored rows are readable again",
+      "ok": true,
+      "detail": "179 active"
+    },
+    {
+      "area": "live",
+      "name": "two viewers see each other",
+      "ok": true,
+      "detail": "1 presence badges"
+    },
+    {
+      "area": "live",
+      "name": "a save in one tab reaches the other",
+      "ok": true,
+      "detail": "B shows \"Saved in A 1796405331504\""
+    },
+    {
+      "area": "live",
+      "name": "a dirty tab gets the conflict banner",
+      "ok": true,
+      "detail": "1 banner(s) · title \"Dirty in C 1796405331504\""
+    },
+    {
+      "area": "activity",
+      "name": "the overview lists recent actions",
+      "ok": true,
+      "detail": "7 entries"
+    },
+    {
+      "area": "persistence",
+      "name": "dashboard lists every proposal",
+      "ok": true,
+      "detail": "179 rows"
+    },
+    {
+      "area": "persistence",
+      "name": "non-members cannot read a proposal",
+      "ok": true,
+      "detail": "status 403 / own workspace 404"
+    },
+    {
+      "area": "persistence",
+      "name": "version history is readable",
+      "ok": true,
+      "detail": "0 snapshots"
+    },
+    {
+      "area": "persistence",
+      "name": "deep link survives a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "persistence",
+      "name": "editor fits a 390px screen",
+      "ok": true,
+      "detail": "0px overflow"
+    },
+    {
+      "area": "persistence",
+      "name": "archiving removes it from the list",
+      "ok": true,
+      "detail": "status 200"
+    }
+  ],
+  "minutes": 5.20745
+}

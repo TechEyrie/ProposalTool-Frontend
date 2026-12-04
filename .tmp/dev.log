@@ -1,0 +1,2060 @@
+
+> proposal-studio-web@0.1.0 predev
+> node scripts/sync-pdf-worker.mjs
+
+pdf worker ready (1344 KB)
+
+> proposal-studio-web@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+   ▲ Next.js 15.5.29
+   - Local:        http://127.0.0.1:3000
+   - Network:      http://127.0.0.1:3000
+
+ ✓ Starting...
+ ✓ Ready in 3.7s
+ ○ Compiling /dashboard/proposals ...
+ ✓ Compiled /dashboard/proposals in 7.7s (1602 modules)
+ ✓ Compiled in 922ms (731 modules)
+ GET /dashboard/proposals 200 in 8666ms
+ ○ Compiling /login ...
+ ✓ Compiled /login in 1253ms (1599 modules)
+ GET /login 200 in 1443ms
+ GET /dashboard/proposals 200 in 376ms
+ ○ Compiling /dashboard/proposals/[id] ...
+ ✓ Compiled /dashboard/proposals/[id] in 760ms (1672 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 1739ms
+ ✓ Compiled in 235ms (770 modules)
+ ✓ Compiled in 387ms (770 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 488ms
+ ✓ Compiled in 621ms (770 modules)
+ ✓ Compiled in 264ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 396ms
+ ✓ Compiled in 210ms (770 modules)
+ ✓ Compiled in 199ms (770 modules)
+ ✓ Compiled in 187ms (770 modules)
+ ✓ Compiled in 190ms (770 modules)
+ ✓ Compiled in 181ms (770 modules)
+ ✓ Compiled in 170ms (770 modules)
+ ✓ Compiled in 173ms (770 modules)
+ ✓ Compiled in 167ms (770 modules)
+ ✓ Compiled in 208ms (770 modules)
+ ✓ Compiled in 222ms (770 modules)
+ ✓ Compiled in 214ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 469ms
+ ✓ Compiled in 373ms (770 modules)
+ ✓ Compiled in 247ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 393ms
+ ✓ Compiled in 241ms (770 modules)
+ ✓ Compiled in 255ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 427ms
+ ✓ Compiled in 266ms (770 modules)
+ ✓ Compiled in 218ms (770 modules)
+ ✓ Compiled in 206ms (770 modules)
+ ✓ Compiled in 228ms (770 modules)
+ ✓ Compiled in 308ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 332ms
+ ✓ Compiled in 568ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 721ms
+ ✓ Compiled in 265ms (770 modules)
+ ✓ Compiled in 218ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 369ms
+ ✓ Compiled in 252ms (770 modules)
+ ✓ Compiled in 199ms (770 modules)
+ ✓ Compiled in 257ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 357ms
+ ✓ Compiled in 213ms (770 modules)
+ GET /dashboard/proposals/6b12d7335efd6d08bd6d9362 200 in 359ms
+ ✓ Compiled in 268ms (770 modules)
+ ✓ Compiled in 198ms (770 modules)
+ ✓ Compiled in 205ms (770 modules)
+ ✓ Compiled in 176ms (770 modules)
+ ✓ Compiled in 179ms (770 modules)
+ ✓ Compiled in 243ms (770 modules)
+ ✓ Compiled in 208ms (770 modules)
+ ✓ Compiled in 185ms (770 modules)
+ ✓ Compiled in 167ms (770 modules)
+ ✓ Compiled in 166ms (770 modules)
+ ✓ Compiled in 190ms (770 modules)
+ ✓ Compiled in 198ms (770 modules)
+ ✓ Compiled in 206ms (770 modules)
+ ✓ Compiled in 687ms (770 modules)
+ ✓ Compiled in 175ms (770 modules)
+ ✓ Compiled in 233ms (770 modules)
+ ✓ Compiled in 272ms (770 modules)
+ ✓ Compiled in 193ms (770 modules)
+ ✓ Compiled in 188ms (770 modules)
+ ✓ Compiled in 176ms (770 modules)
+ ✓ Compiled in 179ms (770 modules)
+ ✓ Compiled in 182ms (770 modules)
+ ✓ Compiled in 320ms (770 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 315ms
+ ✓ Compiled in 195ms (770 modules)
+ ✓ Compiled in 177ms (770 modules)
+ ✓ Compiled in 174ms (770 modules)
+ ✓ Compiled in 254ms (770 modules)
+ ✓ Compiled in 204ms (770 modules)
+ ✓ Compiled in 183ms (770 modules)
+ ✓ Compiled in 173ms (770 modules)
+ ✓ Compiled in 163ms (770 modules)
+ ✓ Compiled in 209ms (770 modules)
+ ✓ Compiled in 215ms (770 modules)
+ ✓ Compiled in 201ms (770 modules)
+ ✓ Compiled in 204ms (770 modules)
+ ✓ Compiled in 444ms (770 modules)
+ ✓ Compiled in 176ms (770 modules)
+ ✓ Compiled in 210ms (770 modules)
+ ✓ Compiled in 204ms (770 modules)
+ ✓ Compiled in 184ms (770 modules)
+ ✓ Compiled in 185ms (770 modules)
+ ✓ Compiled in 168ms (770 modules)
+ ✓ Compiled in 187ms (770 modules)
+ ✓ Compiled in 177ms (770 modules)
+ ✓ Compiled in 196ms (770 modules)
+ ✓ Compiled in 213ms (770 modules)
+ ✓ Compiled in 210ms (770 modules)
+ ✓ Compiled in 288ms (770 modules)
+ ✓ Compiled in 780ms (770 modules)
+ ✓ Compiled in 189ms (770 modules)
+ ✓ Compiled in 218ms (770 modules)
+ ✓ Compiled in 221ms (770 modules)
+ ✓ Compiled in 185ms (770 modules)
+ ✓ Compiled in 169ms (770 modules)
+ ✓ Compiled in 185ms (770 modules)
+ ✓ Compiled in 218ms (770 modules)
+ ✓ Compiled in 195ms (770 modules)
+ ✓ Compiled in 174ms (770 modules)
+ ✓ Compiled in 193ms (770 modules)
+ ✓ Compiled in 183ms (770 modules)
+ ✓ Compiled in 192ms (770 modules)
+ ✓ Compiled in 192ms (770 modules)
+ ✓ Compiled in 194ms (770 modules)
+ ✓ Compiled in 176ms (770 modules)
+ ✓ Compiled in 186ms (770 modules)
+ ✓ Compiled in 175ms (770 modules)
+ ✓ Compiled in 201ms (770 modules)
+ ✓ Compiled in 170ms (770 modules)
+ ✓ Compiled in 173ms (770 modules)
+ ✓ Compiled in 266ms (770 modules)
+ ✓ Compiled in 199ms (770 modules)
+ ✓ Compiled in 202ms (770 modules)
+ ✓ Compiled in 200ms (770 modules)
+ ✓ Compiled in 181ms (770 modules)
+ ✓ Compiled in 495ms (770 modules)
+ ✓ Compiled in 192ms (770 modules)
+ ✓ Compiled in 162ms (770 modules)
+ ✓ Compiled in 229ms (770 modules)
+ ✓ Compiled in 181ms (770 modules)
+ ✓ Compiled in 181ms (770 modules)
+ ✓ Compiled in 182ms (770 modules)
+ ✓ Compiled in 180ms (770 modules)
+ ✓ Compiled in 175ms (770 modules)
+ ✓ Compiled in 183ms (770 modules)
+ ✓ Compiled in 189ms (770 modules)
+ ✓ Compiled in 162ms (770 modules)
+ ✓ Compiled in 163ms (770 modules)
+ ✓ Compiled in 199ms (770 modules)
+ ✓ Compiled in 192ms (770 modules)
+ ✓ Compiled in 177ms (770 modules)
+ ✓ Compiled in 184ms (770 modules)
+ ✓ Compiled in 304ms (770 modules)
+ ✓ Compiled in 198ms (770 modules)
+ ✓ Compiled in 203ms (770 modules)
+ ✓ Compiled in 187ms (770 modules)
+ ✓ Compiled in 162ms (770 modules)
+ ✓ Compiled in 169ms (770 modules)
+ ✓ Compiled in 170ms (770 modules)
+ ✓ Compiled in 173ms (770 modules)
+ ✓ Compiled in 186ms (770 modules)
+ ✓ Compiled in 168ms (770 modules)
+ ✓ Compiled in 167ms (770 modules)
+ ✓ Compiled in 336ms (770 modules)
+ ✓ Compiled in 183ms (770 modules)
+ ✓ Compiled in 202ms (770 modules)
+ ✓ Compiled in 197ms (770 modules)
+ ✓ Compiled in 195ms (770 modules)
+ ✓ Compiled in 165ms (770 modules)
+ ✓ Compiled in 171ms (770 modules)
+ ✓ Compiled in 172ms (770 modules)
+ ✓ Compiled in 184ms (770 modules)
+ ✓ Compiled in 177ms (770 modules)
+ ✓ Compiled in 164ms (770 modules)
+ ✓ Compiled in 250ms (770 modules)
+ ✓ Compiled in 187ms (770 modules)
+ ✓ Compiled in 199ms (770 modules)
+ ✓ Compiled in 207ms (770 modules)
+ ✓ Compiled in 173ms (770 modules)
+ ✓ Compiled in 155ms (770 modules)
+ ✓ Compiled in 182ms (770 modules)
+ ✓ Compiled in 867ms (770 modules)
+ ✓ Compiled in 183ms (770 modules)
+ ✓ Compiled in 189ms (770 modules)
+ ✓ Compiled in 178ms (770 modules)
+ ✓ Compiled in 200ms (770 modules)
+ ✓ Compiled in 170ms (770 modules)
+ ✓ Compiled in 173ms (770 modules)
+ ✓ Compiled in 203ms (770 modules)
+ ✓ Compiled in 169ms (770 modules)
+ ✓ Compiled in 191ms (770 modules)
+ ✓ Compiled in 170ms (770 modules)
+ ✓ Compiled in 189ms (770 modules)
+ ✓ Compiled in 184ms (770 modules)
+ ✓ Compiled in 174ms (770 modules)
+ ✓ Compiled in 197ms (770 modules)
+ ✓ Compiled in 244ms (770 modules)
+ ✓ Compiled in 202ms (770 modules)
+ ✓ Compiled in 175ms (770 modules)
+ ✓ Compiled in 221ms (770 modules)
+ ✓ Compiled in 182ms (770 modules)
+ ✓ Compiled in 176ms (770 modules)
+ ✓ Compiled in 168ms (770 modules)
+ ✓ Compiled in 195ms (770 modules)
+ ○ Compiling /dashboard/templates ...
+ ✓ Compiled /dashboard/templates in 1037ms (1697 modules)
+ ✓ Compiled in 545ms (774 modules)
+ GET /dashboard/templates 200 in 1683ms
+ ✓ Compiled in 202ms (774 modules)
+ ✓ Compiled in 198ms (774 modules)
+ ✓ Compiled in 190ms (774 modules)
+ ✓ Compiled in 189ms (774 modules)
+ ✓ Compiled in 184ms (774 modules)
+ ✓ Compiled in 304ms (774 modules)
+ ✓ Compiled in 183ms (774 modules)
+ ✓ Compiled in 190ms (774 modules)
+ ✓ Compiled in 205ms (774 modules)
+ ✓ Compiled in 205ms (774 modules)
+ ✓ Compiled in 199ms (774 modules)
+ ✓ Compiled in 212ms (774 modules)
+ ✓ Compiled in 180ms (774 modules)
+ ✓ Compiled in 222ms (774 modules)
+ ✓ Compiled in 204ms (774 modules)
+ ✓ Compiled in 203ms (774 modules)
+ ✓ Compiled in 190ms (774 modules)
+ ✓ Compiled in 298ms (774 modules)
+ ✓ Compiled in 207ms (774 modules)
+ ✓ Compiled in 205ms (774 modules)
+ ✓ Compiled in 182ms (774 modules)
+ ✓ Compiled in 192ms (774 modules)
+ ✓ Compiled in 212ms (774 modules)
+ ✓ Compiled in 177ms (774 modules)
+ ✓ Compiled in 183ms (774 modules)
+ ✓ Compiled in 212ms (774 modules)
+ ✓ Compiled in 215ms (774 modules)
+ ✓ Compiled in 190ms (774 modules)
+ ✓ Compiled in 209ms (774 modules)
+ ✓ Compiled in 203ms (774 modules)
+ ✓ Compiled in 173ms (774 modules)
+ ✓ Compiled in 186ms (774 modules)
+ ✓ Compiled in 204ms (774 modules)
+ ✓ Compiled in 191ms (774 modules)
+ ✓ Compiled in 192ms (774 modules)
+ ✓ Compiled in 201ms (774 modules)
+ ✓ Compiled in 196ms (774 modules)
+ ✓ Compiled in 209ms (774 modules)
+ ✓ Compiled in 205ms (774 modules)
+ ✓ Compiled in 259ms (774 modules)
+ ✓ Compiled in 251ms (774 modules)
+ GET /login 200 in 267ms
+ ✓ Compiled in 710ms (774 modules)
+ ✓ Compiled in 199ms (774 modules)
+ ✓ Compiled in 201ms (774 modules)
+ ✓ Compiled in 189ms (774 modules)
+ ✓ Compiled in 195ms (774 modules)
+ ✓ Compiled in 203ms (774 modules)
+ ✓ Compiled in 180ms (774 modules)
+ ✓ Compiled in 197ms (774 modules)
+ ✓ Compiled in 202ms (774 modules)
+ ✓ Compiled in 207ms (774 modules)
+ ✓ Compiled in 422ms (774 modules)
+ ✓ Compiled in 215ms (774 modules)
+ ✓ Compiled in 304ms (774 modules)
+ GET /login? 200 in 327ms
+ ✓ Compiled in 195ms (774 modules)
+ ✓ Compiled in 193ms (774 modules)
+ ✓ Compiled in 186ms (774 modules)
+ ✓ Compiled in 216ms (774 modules)
+ ✓ Compiled in 262ms (774 modules)
+ ✓ Compiled in 209ms (774 modules)
+ ✓ Compiled in 207ms (774 modules)
+ ✓ Compiled in 199ms (774 modules)
+ ✓ Compiled in 219ms (774 modules)
+ ✓ Compiled in 208ms (774 modules)
+ ✓ Compiled in 197ms (774 modules)
+ ✓ Compiled in 207ms (774 modules)
+ ✓ Compiled in 202ms (774 modules)
+ ✓ Compiled in 218ms (774 modules)
+ ✓ Compiled in 210ms (774 modules)
+ ✓ Compiled in 192ms (774 modules)
+ ✓ Compiled in 225ms (774 modules)
+ ✓ Compiled in 199ms (774 modules)
+ ✓ Compiled in 210ms (774 modules)
+ ✓ Compiled in 206ms (774 modules)
+ ✓ Compiled in 209ms (774 modules)
+ ✓ Compiled in 218ms (774 modules)
+ ✓ Compiled in 215ms (774 modules)
+ ✓ Compiled in 204ms (774 modules)
+ ✓ Compiled in 196ms (774 modules)
+ ✓ Compiled in 196ms (774 modules)
+ ✓ Compiled in 279ms (774 modules)
+ ✓ Compiled in 296ms (774 modules)
+ ✓ Compiled in 199ms (774 modules)
+ ✓ Compiled in 200ms (774 modules)
+ ✓ Compiled in 221ms (774 modules)
+ ✓ Compiled in 212ms (774 modules)
+ ✓ Compiled in 207ms (774 modules)
+ ✓ Compiled in 203ms (774 modules)
+ ✓ Compiled in 217ms (774 modules)
+ ✓ Compiled in 191ms (774 modules)
+ ✓ Compiled in 208ms (774 modules)
+ ✓ Compiled in 204ms (774 modules)
+ ✓ Compiled in 213ms (774 modules)
+ ✓ Compiled in 209ms (774 modules)
+ ✓ Compiled in 551ms (774 modules)
+ ✓ Compiled in 207ms (774 modules)
+ ✓ Compiled in 227ms (774 modules)
+ ✓ Compiled in 265ms (774 modules)
+ ✓ Compiled in 202ms (774 modules)
+ ✓ Compiled in 200ms (774 modules)
+ ✓ Compiled in 202ms (774 modules)
+ ✓ Compiled in 210ms (774 modules)
+ ✓ Compiled in 275ms (774 modules)
+ ✓ Compiled in 212ms (774 modules)
+ ✓ Compiled in 201ms (774 modules)
+ ✓ Compiled in 225ms (774 modules)
+ ✓ Compiled in 211ms (774 modules)
+ ✓ Compiled in 188ms (774 modules)
+ ✓ Compiled in 180ms (774 modules)
+ ✓ Compiled in 206ms (774 modules)
+ ✓ Compiled in 208ms (774 modules)
+ ✓ Compiled in 200ms (774 modules)
+ ✓ Compiled in 199ms (774 modules)
+ ✓ Compiled in 188ms (774 modules)
+ ✓ Compiled in 206ms (774 modules)
+ ✓ Compiled in 215ms (774 modules)
+ ✓ Compiled in 221ms (774 modules)
+ ✓ Compiled in 211ms (774 modules)
+ ✓ Compiled in 199ms (774 modules)
+ ✓ Compiled in 216ms (774 modules)
+ ✓ Compiled in 221ms (774 modules)
+ ✓ Compiled in 204ms (774 modules)
+ ✓ Compiled in 202ms (774 modules)
+ ✓ Compiled in 226ms (774 modules)
+ ✓ Compiled in 280ms (774 modules)
+ ✓ Compiled in 1085ms (774 modules)
+ ✓ Compiled in 197ms (774 modules)
+ ✓ Compiled in 205ms (774 modules)
+ ✓ Compiled in 206ms (774 modules)
+ ✓ Compiled in 200ms (774 modules)
+ ✓ Compiled in 241ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 1141ms
+ ✓ Compiled in 1094ms (774 modules)
+ ✓ Compiled in 251ms (774 modules)
+ ✓ Compiled in 233ms (774 modules)
+ ✓ Compiled in 230ms (774 modules)
+ ✓ Compiled in 225ms (774 modules)
+ ✓ Compiled in 213ms (774 modules)
+ ✓ Compiled in 217ms (774 modules)
+ ✓ Compiled in 252ms (774 modules)
+ ✓ Compiled in 296ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 411ms
+ ✓ Compiled in 233ms (774 modules)
+ ✓ Compiled in 318ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 442ms
+ ✓ Compiled in 227ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 385ms
+ ✓ Compiled in 264ms (774 modules)
+ ✓ Compiled in 320ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 502ms
+ ✓ Compiled in 309ms (774 modules)
+ ✓ Compiled in 265ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 287ms
+ ✓ Compiled in 223ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 394ms
+ ✓ Compiled in 276ms (774 modules)
+ ✓ Compiled in 292ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 289ms
+ ✓ Compiled in 255ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 403ms
+ ✓ Compiled in 265ms (774 modules)
+ ✓ Compiled in 257ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 288ms
+ ✓ Compiled in 225ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 390ms
+ ✓ Compiled in 265ms (774 modules)
+ ✓ Compiled in 566ms (774 modules)
+ ✓ Compiled in 302ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 421ms
+ ✓ Compiled in 225ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 387ms
+ ✓ Compiled in 275ms (774 modules)
+ ✓ Compiled in 264ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 519ms
+ ✓ Compiled in 410ms (774 modules)
+ GET /dashboard/proposals 200 in 468ms
+ ✓ Compiled in 246ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 435ms
+ ✓ Compiled in 304ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 323ms
+ ✓ Compiled in 914ms (774 modules)
+ ✓ Compiled in 274ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 441ms
+ ✓ Compiled in 290ms (774 modules)
+ ✓ Compiled in 237ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 406ms
+ ✓ Compiled in 266ms (774 modules)
+ ✓ Compiled in 243ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 397ms
+ ✓ Compiled in 258ms (774 modules)
+ ✓ Compiled in 277ms (774 modules)
+ GET /dashboard/proposals/6b12d5fe5efd6d08bd6d91b4 200 in 270ms
+ ✓ Compiled in 251ms (774 modules)
+ ✓ Compiled in 260ms (774 modules)
+ ✓ Compiled in 222ms (774 modules)
+ ✓ Compiled in 241ms (774 modules)
+ ✓ Compiled in 262ms (774 modules)
+ ✓ Compiled in 266ms (774 modules)
+ ✓ Compiled in 205ms (774 modules)
+ ✓ Compiled in 219ms (774 modules)
+ ✓ Compiled in 214ms (774 modules)
+ ✓ Compiled in 221ms (774 modules)
+ ✓ Compiled in 205ms (774 modules)
+ ✓ Compiled in 200ms (774 modules)
+ ✓ Compiled in 211ms (774 modules)
+ ✓ Compiled in 209ms (774 modules)
+ ✓ Compiled in 317ms (774 modules)
+ ✓ Compiled in 217ms (774 modules)
+ ✓ Compiled in 209ms (774 modules)
+ ✓ Compiled in 528ms (774 modules)
+ ✓ Compiled in 229ms (774 modules)
+ ○ Compiling /s/[token] ...
+ ✓ Compiled /s/[token] in 890ms (1709 modules)
+ ✓ Compiled in 354ms (778 modules)
+ ✓ Compiled in 231ms (778 modules)
+ ✓ Compiled in 237ms (778 modules)
+ ✓ Compiled in 219ms (778 modules)
+ ✓ Compiled in 496ms (778 modules)
+ GET /s/574facf7add0db75bf39381e0ece28b03df9315a41d82bbf 200 in 2450ms
+ ✓ Compiled in 242ms (778 modules)
+ ✓ Compiled in 220ms (778 modules)
+ ✓ Compiled in 221ms (778 modules)
+ ✓ Compiled in 220ms (778 modules)
+ ✓ Compiled in 487ms (778 modules)
+ ✓ Compiled in 209ms (778 modules)
+ ✓ Compiled in 221ms (778 modules)
+ ✓ Compiled in 225ms (778 modules)
+ ✓ Compiled in 308ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 229ms (778 modules)
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 239ms (778 modules)
+ ✓ Compiled in 203ms (778 modules)
+ ✓ Compiled in 201ms (778 modules)
+ ✓ Compiled in 208ms (778 modules)
+ ✓ Compiled in 225ms (778 modules)
+ ✓ Compiled in 222ms (778 modules)
+ ✓ Compiled in 215ms (778 modules)
+ ✓ Compiled in 219ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 236ms (778 modules)
+ ✓ Compiled in 288ms (778 modules)
+ ✓ Compiled in 231ms (778 modules)
+ ✓ Compiled in 237ms (778 modules)
+ ✓ Compiled in 222ms (778 modules)
+ ✓ Compiled in 225ms (778 modules)
+ ✓ Compiled in 218ms (778 modules)
+ ✓ Compiled in 222ms (778 modules)
+ ✓ Compiled in 223ms (778 modules)
+ ✓ Compiled in 299ms (778 modules)
+ ✓ Compiled in 230ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 225ms (778 modules)
+ ✓ Compiled in 214ms (778 modules)
+ ✓ Compiled in 233ms (778 modules)
+ ✓ Compiled in 230ms (778 modules)
+ ✓ Compiled in 216ms (778 modules)
+ ✓ Compiled in 269ms (778 modules)
+ ✓ Compiled in 224ms (778 modules)
+ ✓ Compiled in 243ms (778 modules)
+ ✓ Compiled in 225ms (778 modules)
+ ✓ Compiled in 314ms (778 modules)
+ ✓ Compiled in 332ms (778 modules)
+ ✓ Compiled in 219ms (778 modules)
+ ✓ Compiled in 214ms (778 modules)
+ ✓ Compiled in 199ms (778 modules)
+ ✓ Compiled in 211ms (778 modules)
+ ✓ Compiled in 223ms (778 modules)
+ ✓ Compiled in 338ms (778 modules)
+ ✓ Compiled in 207ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 290ms (778 modules)
+ ✓ Compiled in 242ms (778 modules)
+ ✓ Compiled in 226ms (778 modules)
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 232ms (778 modules)
+ ✓ Compiled in 222ms (778 modules)
+ ✓ Compiled in 226ms (778 modules)
+ ✓ Compiled in 220ms (778 modules)
+ ✓ Compiled in 258ms (778 modules)
+ ✓ Compiled in 227ms (778 modules)
+ ✓ Compiled in 227ms (778 modules)
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 209ms (778 modules)
+ ✓ Compiled in 230ms (778 modules)
+ ✓ Compiled in 669ms (778 modules)
+ ✓ Compiled in 239ms (778 modules)
+ ✓ Compiled in 211ms (778 modules)
+ ✓ Compiled in 222ms (778 modules)
+ ✓ Compiled in 429ms (778 modules)
+ ✓ Compiled in 244ms (778 modules)
+ ✓ Compiled in 231ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 308ms (778 modules)
+ ✓ Compiled in 249ms (778 modules)
+ ✓ Compiled in 237ms (778 modules)
+ ✓ Compiled in 238ms (778 modules)
+ ✓ Compiled in 223ms (778 modules)
+ ✓ Compiled in 223ms (778 modules)
+ ✓ Compiled in 240ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 220ms (778 modules)
+ ✓ Compiled in 227ms (778 modules)
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 214ms (778 modules)
+ ✓ Compiled in 233ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 256ms (778 modules)
+ ✓ Compiled in 265ms (778 modules)
+ ✓ Compiled in 256ms (778 modules)
+ ✓ Compiled in 433ms (778 modules)
+ GET /dashboard/proposals/6b12d7655efd6d08bd6d941c 200 in 543ms
+ ✓ Compiled in 244ms (778 modules)
+ ✓ Compiled in 261ms (778 modules)
+ ✓ Compiled in 337ms (778 modules)
+ ✓ Compiled in 242ms (778 modules)
+ ✓ Compiled in 244ms (778 modules)
+ ✓ Compiled in 230ms (778 modules)
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 252ms (778 modules)
+ ✓ Compiled in 274ms (778 modules)
+ ✓ Compiled in 256ms (778 modules)
+ ✓ Compiled in 224ms (778 modules)
+ ✓ Compiled in 227ms (778 modules)
+ ✓ Compiled in 245ms (778 modules)
+ ✓ Compiled in 218ms (778 modules)
+ ✓ Compiled in 527ms (778 modules)
+ ✓ Compiled in 252ms (778 modules)
+ ✓ Compiled in 360ms (778 modules)
+ GET /dashboard/proposals 200 in 486ms
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 231ms (778 modules)
+ ✓ Compiled in 259ms (778 modules)
+ ✓ Compiled in 380ms (778 modules)
+ ✓ Compiled in 238ms (778 modules)
+ ✓ Compiled in 245ms (778 modules)
+ ✓ Compiled in 271ms (778 modules)
+ ✓ Compiled in 239ms (778 modules)
+ ✓ Compiled in 248ms (778 modules)
+ ✓ Compiled in 417ms (778 modules)
+ ✓ Compiled in 229ms (778 modules)
+ ✓ Compiled in 331ms (778 modules)
+ ✓ Compiled in 245ms (778 modules)
+ ✓ Compiled in 247ms (778 modules)
+ ✓ Compiled in 237ms (778 modules)
+ ✓ Compiled in 227ms (778 modules)
+ ✓ Compiled in 251ms (778 modules)
+ ✓ Compiled in 227ms (778 modules)
+ ✓ Compiled in 239ms (778 modules)
+ ✓ Compiled in 229ms (778 modules)
+ ✓ Compiled in 229ms (778 modules)
+ ✓ Compiled in 331ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 223ms (778 modules)
+ ✓ Compiled in 337ms (778 modules)
+ ✓ Compiled in 241ms (778 modules)
+ ✓ Compiled in 1008ms (778 modules)
+ GET /dashboard/proposals/6b12d7655efd6d08bd6d941c 200 in 480ms
+ ✓ Compiled in 281ms (778 modules)
+ ✓ Compiled in 259ms (778 modules)
+ ✓ Compiled in 351ms (778 modules)
+ ✓ Compiled in 251ms (778 modules)
+ ✓ Compiled in 239ms (778 modules)
+ ✓ Compiled in 206ms (778 modules)
+ ✓ Compiled in 228ms (778 modules)
+ ✓ Compiled in 225ms (778 modules)
+ ✓ Compiled in 220ms (778 modules)
+ ✓ Compiled in 244ms (778 modules)
+ ✓ Compiled in 250ms (778 modules)
+ ✓ Compiled in 243ms (778 modules)
+ ✓ Compiled in 261ms (778 modules)
+ ✓ Compiled in 236ms (778 modules)
+ ✓ Compiled in 246ms (778 modules)
+ ✓ Compiled in 252ms (778 modules)
+ ✓ Compiled in 369ms (778 modules)
+ ✓ Compiled in 252ms (778 modules)
+ ✓ Compiled in 250ms (778 modules)
+ ✓ Compiled in 306ms (778 modules)
+ ✓ Compiled in 330ms (778 modules)
+ ✓ Compiled in 217ms (778 modules)
+ ✓ Compiled in 231ms (778 modules)
+ ✓ Compiled in 220ms (778 modules)
+ ✓ Compiled in 321ms (778 modules)
+ ✓ Compiled in 269ms (778 modules)
+ ✓ Compiled in 278ms (778 modules)
+ ✓ Compiled in 257ms (778 modules)
+ ✓ Compiled in 280ms (778 modules)
+ ✓ Compiled in 227ms (778 modules)
+ ✓ Compiled in 276ms (778 modules)
+ ✓ Compiled in 246ms (778 modules)
+ ✓ Compiled in 241ms (778 modules)
+ ✓ Compiled in 244ms (778 modules)
+ ✓ Compiled in 250ms (778 modules)
+ ✓ Compiled in 253ms (778 modules)
+ ✓ Compiled in 446ms (778 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 548ms (778 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 298ms (778 modules)
+ ✓ Compiled in 459ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1294ms
+ ✓ Compiled in 313ms (778 modules)
+ ✓ Compiled in 278ms (778 modules)
+ ✓ Compiled in 282ms (778 modules)
+ ✓ Compiled in 266ms (778 modules)
+ ✓ Compiled in 229ms (778 modules)
+ ✓ Compiled in 232ms (778 modules)
+ ✓ Compiled in 259ms (778 modules)
+ ✓ Compiled in 358ms (778 modules)
+ ✓ Compiled in 251ms (778 modules)
+ ✓ Compiled in 268ms (778 modules)
+ ✓ Compiled in 275ms (778 modules)
+ ✓ Compiled in 291ms (778 modules)
+ ✓ Compiled in 473ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 551ms
+ ✓ Compiled in 331ms (778 modules)
+ ✓ Compiled in 525ms (778 modules)
+ ✓ Compiled in 317ms (778 modules)
+ ✓ Compiled in 292ms (778 modules)
+ ✓ Compiled in 269ms (778 modules)
+ ✓ Compiled in 1039ms (778 modules)
+ ✓ Compiled in 257ms (778 modules)
+ ✓ Compiled in 287ms (778 modules)
+ ✓ Compiled in 281ms (778 modules)
+ ✓ Compiled in 279ms (778 modules)
+ ✓ Compiled in 259ms (778 modules)
+ ✓ Compiled in 244ms (778 modules)
+ ✓ Compiled in 683ms (778 modules)
+ ✓ Compiled in 251ms (778 modules)
+ ✓ Compiled in 241ms (778 modules)
+ ✓ Compiled in 257ms (778 modules)
+ ✓ Compiled in 253ms (778 modules)
+ ✓ Compiled in 260ms (778 modules)
+ ✓ Compiled in 265ms (778 modules)
+ ✓ Compiled in 248ms (778 modules)
+ ✓ Compiled in 249ms (778 modules)
+ ✓ Compiled in 1352ms (778 modules)
+ ✓ Compiled in 289ms (778 modules)
+ ✓ Compiled in 254ms (778 modules)
+ ✓ Compiled in 242ms (778 modules)
+ ✓ Compiled in 234ms (778 modules)
+ ✓ Compiled in 242ms (778 modules)
+ ✓ Compiled in 252ms (778 modules)
+ ✓ Compiled in 245ms (778 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d942c 200 in 745ms
+ ✓ Compiled in 536ms (778 modules)
+ ✓ Compiled in 282ms (778 modules)
+ ✓ Compiled in 279ms (778 modules)
+ ✓ Compiled in 306ms (778 modules)
+ ✓ Compiled in 285ms (778 modules)
+ ✓ Compiled in 235ms (778 modules)
+ ✓ Compiled in 236ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 333ms
+ ✓ Compiled in 1667ms (778 modules)
+ ✓ Compiled in 407ms (778 modules)
+ ✓ Compiled in 370ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 629ms
+ ✓ Compiled in 408ms (778 modules)
+ ✓ Compiled in 785ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 943ms
+ ✓ Compiled in 338ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 308ms
+ ✓ Compiled in 672ms (778 modules)
+ ✓ Compiled in 406ms (778 modules)
+ ✓ Compiled in 536ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 749ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 642ms
+ ✓ Compiled in 403ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 745ms
+ ✓ Compiled in 423ms (778 modules)
+ ✓ Compiled in 416ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 605ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 413ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 81ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 85ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 77ms
+ ✓ Compiled in 729ms (778 modules)
+ ✓ Compiled in 415ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 469ms
+ ✓ Compiled in 380ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 747ms
+ ✓ Compiled in 434ms (778 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 748ms
+ ✓ Compiled in 542ms (778 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 896ms
+ GET /dashboard/templates 200 in 1095ms
+ ✓ Compiled in 692ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 897ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 873ms
+ ✓ Compiled in 929ms (778 modules)
+ ✓ Compiled in 619ms (778 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1283ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 970ms
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/dashboard/proposals/6b12d5fd5efd6d08bd6d91ac'
+}
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1737ms
+ ○ Compiling /_error ...
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2863ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled /login in 11.2s (2064 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 500 in 12899ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /login 200 in 3866ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d942c 200 in 12784ms
+ ✓ Compiled in 1679ms (937 modules)
+ GET /login 200 in 4148ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 10071ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 815ms
+ ✓ Compiled in 587ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 740ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 922ms
+ ✓ Compiled in 631ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 710ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 603ms
+ ✓ Compiled in 408ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 720ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 827ms
+ ✓ Compiled in 454ms (937 modules)
+ ✓ Compiled in 458ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 614ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 528ms
+ ✓ Compiled in 537ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 609ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 607ms
+ ✓ Compiled in 429ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 886ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 892ms
+ ✓ Compiled in 581ms (937 modules)
+ ✓ Compiled in 758ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 889ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 891ms
+ ✓ Compiled in 581ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1039ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1039ms
+ ✓ Compiled in 730ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1391ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1395ms
+ ✓ Compiled in 1224ms (937 modules)
+ ✓ Compiled in 566ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 708ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 731ms
+ ✓ Compiled in 673ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 932ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 935ms
+ ✓ Compiled in 1729ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2210ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2228ms
+ ✓ Compiled in 784ms (937 modules)
+ ✓ Compiled in 643ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 761ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 765ms
+ ✓ Compiled in 479ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 912ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 915ms
+ ✓ Compiled in 697ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1328ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1151ms
+ ✓ Compiled in 937ms (937 modules)
+ ✓ Compiled in 558ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1900ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1903ms
+ ✓ Compiled in 1654ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 782ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 782ms
+ ✓ Compiled in 596ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 838ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 831ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 220ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 227ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 194ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 194ms
+ ✓ Compiled in 1238ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 498ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 498ms
+ ✓ Compiled in 650ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 920ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 920ms
+ ✓ Compiled in 583ms (937 modules)
+ ✓ Compiled in 584ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 698ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 702ms
+ ✓ Compiled in 623ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 818ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 818ms
+ ✓ Compiled in 439ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 871ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 875ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 414ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 269ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 214ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 213ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 218ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 211ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 239ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 240ms
+ ✓ Compiled in 1665ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 273ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 279ms
+ ✓ Compiled in 562ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1072ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1143ms
+ ✓ Compiled in 1794ms (937 modules)
+ ✓ Compiled in 860ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2150ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2157ms
+ ✓ Compiled in 807ms (937 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 933ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1310ms
+ ○ Compiling /dashboard ...
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled /s/[token] in 11.2s (2091 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 12676ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 12679ms
+ GET /s/574facf7add0db75bf39381e0ece28b03df9315a41d82bbf 200 in 3925ms
+ ✓ Compiled in 1666ms (945 modules)
+ GET /dashboard 200 in 13394ms
+ ✓ Compiled in 708ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 878ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 880ms
+ ✓ Compiled in 580ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 887ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 893ms
+ ✓ Compiled in 596ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 843ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 829ms
+ ✓ Compiled in 614ms (945 modules)
+ ✓ Compiled in 532ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 637ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 642ms
+ ✓ Compiled in 402ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 811ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 817ms
+ ✓ Compiled in 800ms (945 modules)
+ ✓ Compiled in 686ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1072ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1095ms
+ ✓ Compiled in 719ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 825ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 829ms
+ ✓ Compiled in 500ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 861ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 848ms
+ ✓ Compiled in 613ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 776ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 784ms
+ ✓ Compiled in 580ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 681ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 680ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 222ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 224ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 222ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 226ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 221ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 222ms
+ ✓ Compiled in 1350ms (945 modules)
+ ✓ Compiled in 1246ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1407ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1413ms
+ ✓ Compiled in 656ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1135ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1134ms
+ ✓ Compiled in 808ms (945 modules)
+ ✓ Compiled in 855ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1136ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1139ms
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/dashboard/proposals/6b12d5fd5efd6d08bd6d91ac'
+}
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/dashboard/proposals/6b12d5fd5efd6d08bd6d91ac'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ GET /dashboard/proposals/6b12d61b5efd6d08bd6d9278 200 in 2286ms
+ ✓ Compiled in 3.2s (2084 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 500 in 3595ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 500 in 3596ms
+ ✓ Compiled in 950ms (945 modules)
+ ✓ Compiled in 596ms (945 modules)
+ ✓ Compiled in 402ms (945 modules)
+ ✓ Compiled in 496ms (945 modules)
+ ✓ Compiled in 974ms (945 modules)
+ ✓ Compiled in 911ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 4004ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 4006ms
+ ✓ Compiled in 531ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 932ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 929ms
+ ✓ Compiled in 824ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1303ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1305ms
+ ✓ Compiled in 910ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 932ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1599ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1606ms
+ GET /dashboard/proposals 200 in 2667ms
+ ✓ Compiled in 1800ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1856ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1857ms
+ ✓ Compiled in 1720ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2215ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2217ms
+ ✓ Compiled in 1083ms (945 modules)
+ GET /dashboard/proposals/6b12d61b5efd6d08bd6d9278 200 in 1286ms
+ ✓ Compiled in 871ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 982ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 984ms
+ ✓ Compiled in 501ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 859ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 859ms
+ ✓ Compiled in 1179ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1255ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1257ms
+ ✓ Compiled in 1002ms (945 modules)
+ GET /dashboard/proposals/6b12d7655efd6d08bd6d941c 200 in 1283ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1201ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1201ms
+ ✓ Compiled in 703ms (945 modules)
+ ✓ Compiled in 632ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 808ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 811ms
+ ✓ Compiled in 621ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 963ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 962ms
+ ✓ Compiled in 1054ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1383ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1384ms
+ ✓ Compiled in 728ms (945 modules)
+ ✓ Compiled in 578ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 719ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 731ms
+ ✓ Compiled in 800ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1468ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1460ms
+ ✓ Compiled in 993ms (945 modules)
+ ✓ Compiled in 1334ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1657ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1657ms
+ ✓ Compiled in 1480ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1727ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1720ms
+ ✓ Compiled in 999ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2676ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 2677ms
+ ✓ Compiled in 2s (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 3025ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1567ms
+ ✓ Compiled in 1404ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1708ms
+ ✓ Compiled in 813ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1055ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1085ms
+ ✓ Compiled in 657ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 901ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 923ms
+ ✓ Compiled in 597ms (945 modules)
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1706ms
+ ✓ Compiled in 1371ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1422ms
+ ✓ Compiled in 498ms (945 modules)
+ ✓ Compiled in 539ms (945 modules)
+ ✓ Compiled in 537ms (945 modules)
+ ✓ Compiled in 755ms (945 modules)
+ ✓ Compiled in 785ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 3342ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 3263ms
+ ✓ Compiled in 509ms (945 modules)
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1152ms
+ GET /dashboard/proposals/6b12d5fd5efd6d08bd6d91ac 200 in 1136ms
+ ✓ Compiled in 2.5s (945 modules)
+ ✓ Compiled in 257ms (945 modules)
+ ✓ Compiled in 231ms (945 modules)
+ ✓ Compiled in 230ms (945 modules)
+ ✓ Compiled in 239ms (945 modules)
+ ✓ Compiled in 1062ms (945 modules)
+ ✓ Compiled in 307ms (945 modules)
+ ✓ Compiled in 258ms (945 modules)
+ ✓ Compiled in 232ms (945 modules)
+ ✓ Compiled in 282ms (945 modules)
+ ✓ Compiled in 233ms (945 modules)
+ ✓ Compiled in 244ms (945 modules)
+ ✓ Compiled in 248ms (945 modules)
+ ✓ Compiled in 236ms (945 modules)
+ ✓ Compiled in 227ms (945 modules)
+ ✓ Compiled in 259ms (945 modules)
+ ✓ Compiled in 232ms (945 modules)
+ ✓ Compiled in 236ms (945 modules)
+ ✓ Compiled in 255ms (945 modules)
+ ✓ Compiled in 224ms (945 modules)
+ ✓ Compiled in 230ms (945 modules)
+ ✓ Compiled in 242ms (945 modules)
+ ✓ Compiled in 232ms (945 modules)
+ ✓ Compiled in 223ms (945 modules)
+ ✓ Compiled in 234ms (945 modules)
+ ✓ Compiled in 233ms (945 modules)
+ ✓ Compiled in 230ms (945 modules)
+ ✓ Compiled in 239ms (945 modules)
+ ✓ Compiled in 337ms (945 modules)
+ ✓ Compiled in 263ms (945 modules)
+ ✓ Compiled in 232ms (945 modules)
+ ✓ Compiled in 220ms (945 modules)
+ ✓ Compiled in 236ms (945 modules)
+ ✓ Compiled in 232ms (945 modules)
+ ✓ Compiled in 1517ms (945 modules)
+ ✓ Compiled in 250ms (945 modules)
+ ✓ Compiled in 249ms (945 modules)
+ ✓ Compiled in 259ms (945 modules)
+ ✓ Compiled in 237ms (945 modules)
+ ✓ Compiled in 228ms (945 modules)
+ ✓ Compiled in 239ms (945 modules)
+ ✓ Compiled in 247ms (945 modules)
+ ✓ Compiled in 247ms (945 modules)
+ ✓ Compiled in 243ms (945 modules)
+ ✓ Compiled in 255ms (945 modules)
+ ✓ Compiled in 242ms (945 modules)
+ ✓ Compiled in 1105ms (945 modules)
+ ✓ Compiled in 246ms (945 modules)
+ ✓ Compiled in 310ms (945 modules)
+ ✓ Compiled in 240ms (945 modules)
+ ✓ Compiled in 325ms (945 modules)
+ ✓ Compiled in 267ms (945 modules)
+ ✓ Compiled in 248ms (945 modules)
+ ✓ Compiled in 231ms (945 modules)
+ ✓ Compiled in 241ms (945 modules)
+ ✓ Compiled in 247ms (945 modules)
+ ✓ Compiled in 240ms (945 modules)
+ ✓ Compiled in 237ms (945 modules)
+ ✓ Compiled in 244ms (945 modules)
+ ✓ Compiled in 240ms (945 modules)
+ ✓ Compiled in 235ms (945 modules)
+ ✓ Compiled in 247ms (945 modules)
+ ✓ Compiled in 242ms (945 modules)
+ ✓ Compiled in 245ms (945 modules)
+ ✓ Compiled in 239ms (945 modules)
+ ✓ Compiled in 212ms (945 modules)
+ ✓ Compiled in 237ms (945 modules)
+ ✓ Compiled in 241ms (945 modules)
+ ✓ Compiled in 225ms (945 modules)
+ ✓ Compiled in 957ms (945 modules)
+ ✓ Compiled in 367ms (945 modules)
+ ✓ Compiled in 253ms (945 modules)
+ ✓ Compiled in 249ms (945 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 215ms (944 modules)
+ ✓ Compiled in 222ms (944 modules)
+ ✓ Compiled in 226ms (944 modules)
+ ✓ Compiled in 232ms (944 modules)
+ ✓ Compiled in 245ms (944 modules)
+ ✓ Compiled in 238ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 221ms (944 modules)
+ ✓ Compiled in 265ms (944 modules)
+ ✓ Compiled in 226ms (944 modules)
+ ✓ Compiled in 215ms (944 modules)
+ ✓ Compiled in 227ms (944 modules)
+ ✓ Compiled in 218ms (944 modules)
+ ✓ Compiled in 539ms (944 modules)
+ ✓ Compiled in 219ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 334ms (944 modules)
+ ✓ Compiled in 266ms (944 modules)
+ ✓ Compiled in 243ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 244ms (944 modules)
+ ✓ Compiled in 231ms (944 modules)
+ ✓ Compiled in 254ms (944 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 279ms (944 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 491ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d942c 200 in 650ms
+ GET /login 200 in 535ms
+ ✓ Compiled in 408ms (944 modules)
+ ✓ Compiled in 271ms (944 modules)
+ ✓ Compiled in 218ms (944 modules)
+ ✓ Compiled in 213ms (944 modules)
+ ✓ Compiled in 211ms (944 modules)
+ ✓ Compiled in 225ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 359ms (944 modules)
+ ✓ Compiled in 342ms (944 modules)
+ ✓ Compiled in 234ms (944 modules)
+ ✓ Compiled in 242ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 971ms (944 modules)
+ ✓ Compiled in 242ms (944 modules)
+ ✓ Compiled in 258ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 254ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 888ms (944 modules)
+ ✓ Compiled in 255ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 327ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 231ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 663ms (944 modules)
+ ✓ Compiled in 294ms (944 modules)
+ ✓ Compiled in 248ms (944 modules)
+ ✓ Compiled in 827ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 227ms (944 modules)
+ ✓ Compiled in 253ms (944 modules)
+ ✓ Compiled in 255ms (944 modules)
+ ✓ Compiled in 282ms (944 modules)
+ ✓ Compiled in 504ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 433ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 245ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 1391ms (944 modules)
+ ✓ Compiled in 251ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 253ms (944 modules)
+ ✓ Compiled in 256ms (944 modules)
+ ✓ Compiled in 253ms (944 modules)
+ ✓ Compiled in 450ms (944 modules)
+ ✓ Compiled in 315ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 251ms (944 modules)
+ ✓ Compiled in 231ms (944 modules)
+ ✓ Compiled in 468ms (944 modules)
+ ✓ Compiled in 249ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 254ms (944 modules)
+ ✓ Compiled in 258ms (944 modules)
+ ✓ Compiled in 267ms (944 modules)
+ ✓ Compiled in 933ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 223ms (944 modules)
+ ✓ Compiled in 238ms (944 modules)
+ ✓ Compiled in 885ms (944 modules)
+ ✓ Compiled in 238ms (944 modules)
+ ✓ Compiled in 219ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 1306ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 244ms (944 modules)
+ ✓ Compiled in 227ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 941ms (944 modules)
+ ✓ Compiled in 254ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 258ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 242ms (944 modules)
+ ✓ Compiled in 407ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 226ms (944 modules)
+ ✓ Compiled in 266ms (944 modules)
+ ✓ Compiled in 677ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 933ms (944 modules)
+ ✓ Compiled in 223ms (944 modules)
+ ✓ Compiled in 308ms (944 modules)
+ ✓ Compiled in 251ms (944 modules)
+ ✓ Compiled in 623ms (944 modules)
+ ✓ Compiled in 230ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 242ms (944 modules)
+ ✓ Compiled in 231ms (944 modules)
+ ✓ Compiled in 220ms (944 modules)
+ ✓ Compiled in 253ms (944 modules)
+ ✓ Compiled in 222ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 262ms (944 modules)
+ ✓ Compiled in 258ms (944 modules)
+ ✓ Compiled in 249ms (944 modules)
+ ✓ Compiled in 251ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 234ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 320ms (944 modules)
+ ✓ Compiled in 253ms (944 modules)
+ ✓ Compiled in 242ms (944 modules)
+ ✓ Compiled in 227ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 1273ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 206ms (944 modules)
+ ✓ Compiled in 243ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 237ms (944 modules)
+ ✓ Compiled in 238ms (944 modules)
+ ✓ Compiled in 799ms (944 modules)
+ ✓ Compiled in 276ms (944 modules)
+ ✓ Compiled in 253ms (944 modules)
+ ✓ Compiled in 257ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 230ms (944 modules)
+ ✓ Compiled in 234ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 529ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 328ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 310ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 231ms (944 modules)
+ ✓ Compiled in 232ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 845ms (944 modules)
+ ✓ Compiled in 230ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 234ms (944 modules)
+ ✓ Compiled in 216ms (944 modules)
+ ✓ Compiled in 248ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 560ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 217ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 341ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 256ms (944 modules)
+ ✓ Compiled in 1138ms (944 modules)
+ ✓ Compiled in 244ms (944 modules)
+ ✓ Compiled in 237ms (944 modules)
+ ✓ Compiled in 234ms (944 modules)
+ ✓ Compiled in 215ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 262ms (944 modules)
+ ✓ Compiled in 1288ms (944 modules)
+ ✓ Compiled in 225ms (944 modules)
+ ✓ Compiled in 231ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 244ms (944 modules)
+ ✓ Compiled in 238ms (944 modules)
+ ✓ Compiled in 1065ms (944 modules)
+ ✓ Compiled in 254ms (944 modules)
+ ✓ Compiled in 584ms (944 modules)
+ ✓ Compiled in 251ms (944 modules)
+ ✓ Compiled in 322ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 563ms (944 modules)
+ ✓ Compiled in 237ms (944 modules)
+ ✓ Compiled in 232ms (944 modules)
+ ✓ Compiled in 237ms (944 modules)
+ ✓ Compiled in 950ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 226ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 214ms (944 modules)
+ ✓ Compiled in 236ms (944 modules)
+ ✓ Compiled in 225ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 244ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 253ms (944 modules)
+ GET /login 200 in 231ms
+ ✓ Compiled in 337ms (944 modules)
+ ✓ Compiled in 338ms (944 modules)
+ ✓ Compiled in 265ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 266ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 230ms (944 modules)
+ ✓ Compiled in 227ms (944 modules)
+ ✓ Compiled in 248ms (944 modules)
+ ✓ Compiled in 266ms (944 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 342ms (944 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d7655efd6d08bd6d941c 200 in 600ms
+ ✓ Compiled in 296ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 685ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 224ms (944 modules)
+ ✓ Compiled in 210ms (944 modules)
+ ✓ Compiled in 326ms (944 modules)
+ ✓ Compiled in 248ms (944 modules)
+ ✓ Compiled in 243ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 249ms (944 modules)
+ ✓ Compiled in 338ms (944 modules)
+ GET /dashboard/proposals 200 in 462ms
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 249ms (944 modules)
+ ✓ Compiled in 254ms (944 modules)
+ ✓ Compiled in 261ms (944 modules)
+ ✓ Compiled in 747ms (944 modules)
+ ✓ Compiled in 240ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 466ms (944 modules)
+ ✓ Compiled in 257ms (944 modules)
+ ✓ Compiled in 237ms (944 modules)
+ ✓ Compiled in 342ms (944 modules)
+ ✓ Compiled in 268ms (944 modules)
+ ✓ Compiled in 265ms (944 modules)
+ ✓ Compiled in 256ms (944 modules)
+ ✓ Compiled in 262ms (944 modules)
+ ✓ Compiled in 262ms (944 modules)
+ ✓ Compiled in 1429ms (944 modules)
+ ✓ Compiled in 230ms (944 modules)
+ ✓ Compiled in 242ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 563ms (944 modules)
+ ✓ Compiled in 265ms (944 modules)
+ ✓ Compiled in 301ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 337ms (944 modules)
+ ✓ Compiled in 233ms (944 modules)
+ ✓ Compiled in 238ms (944 modules)
+ ✓ Compiled in 277ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 315ms (944 modules)
+ ✓ Compiled in 404ms (944 modules)
+ ✓ Compiled in 249ms (944 modules)
+ ✓ Compiled in 251ms (944 modules)
+ ✓ Compiled in 1008ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 298ms (944 modules)
+ ✓ Compiled in 423ms (944 modules)
+ ✓ Compiled in 263ms (944 modules)
+ ✓ Compiled in 258ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 282ms (944 modules)
+ ✓ Compiled in 268ms (944 modules)
+ ✓ Compiled in 244ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 258ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 248ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 238ms (944 modules)
+ ✓ Compiled in 275ms (944 modules)
+ ✓ Compiled in 351ms (944 modules)
+ ✓ Compiled in 242ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 440ms (944 modules)
+ ✓ Compiled in 256ms (944 modules)
+ ✓ Compiled in 226ms (944 modules)
+ ✓ Compiled in 255ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 331ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 239ms (944 modules)
+ ✓ Compiled in 232ms (944 modules)
+ ✓ Compiled in 241ms (944 modules)
+ ✓ Compiled in 678ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 245ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 258ms (944 modules)
+ ✓ Compiled in 251ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 649ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 235ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 285ms (944 modules)
+ ✓ Compiled in 218ms (944 modules)
+ ✓ Compiled in 248ms (944 modules)
+ ✓ Compiled in 321ms (944 modules)
+ ✓ Compiled in 252ms (944 modules)
+ ✓ Compiled in 229ms (944 modules)
+ ✓ Compiled in 546ms (944 modules)
+ ✓ Compiled in 224ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 243ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 230ms (944 modules)
+ ✓ Compiled in 219ms (944 modules)
+ ✓ Compiled in 246ms (944 modules)
+ ✓ Compiled in 247ms (944 modules)
+ ✓ Compiled in 292ms (944 modules)
+ ✓ Compiled in 261ms (944 modules)
+ GET /login 200 in 598ms
+ ✓ Compiled in 490ms (944 modules)
+ ✓ Compiled in 277ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 522ms (944 modules)
+ ✓ Compiled in 386ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 539ms
+ ✓ Compiled in 267ms (944 modules)
+ ✓ Compiled in 267ms (944 modules)
+ ✓ Compiled in 278ms (944 modules)
+ ✓ Compiled in 301ms (944 modules)
+ ✓ Compiled in 282ms (944 modules)
+ GET /login? 200 in 498ms
+ ✓ Compiled in 381ms (944 modules)
+ ✓ Compiled in 262ms (944 modules)
+ ✓ Compiled in 662ms (944 modules)
+ ✓ Compiled in 278ms (944 modules)
+ ✓ Compiled in 298ms (944 modules)
+ ✓ Compiled in 297ms (944 modules)
+ ✓ Compiled in 314ms (944 modules)
+ ✓ Compiled in 559ms (944 modules)
+ ✓ Compiled in 438ms (944 modules)
+ ✓ Compiled in 281ms (944 modules)
+ ✓ Compiled in 281ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 306ms (944 modules)
+ ✓ Compiled in 291ms (944 modules)
+ ✓ Compiled in 302ms (944 modules)
+ ✓ Compiled in 272ms (944 modules)
+ ✓ Compiled in 281ms (944 modules)
+ ✓ Compiled in 267ms (944 modules)
+ ✓ Compiled in 260ms (944 modules)
+ ✓ Compiled in 268ms (944 modules)
+ ✓ Compiled in 315ms (944 modules)
+ ✓ Compiled in 589ms (944 modules)
+ ✓ Compiled in 282ms (944 modules)
+ ✓ Compiled in 264ms (944 modules)
+ ✓ Compiled in 250ms (944 modules)
+ ✓ Compiled in 266ms (944 modules)
+ ✓ Compiled in 431ms (944 modules)
+ ✓ Compiled in 276ms (944 modules)
+ ✓ Compiled in 356ms (944 modules)
+ ✓ Compiled in 859ms (944 modules)
+ ✓ Compiled in 345ms (944 modules)
+ ✓ Compiled in 1347ms (944 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 1556ms
+ ✓ Compiled in 757ms (944 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /login 200 in 1153ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d942c 200 in 1306ms
+ ✓ Compiled in 629ms (944 modules)
+ ✓ Compiled in 1436ms (944 modules)
+ ✓ Compiled in 422ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 625ms
+ ✓ Compiled in 386ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 615ms
+ ✓ Compiled in 428ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 589ms
+ ✓ Compiled in 1061ms (944 modules)
+ ✓ Compiled in 396ms (944 modules)
+ ✓ Compiled in 414ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 424ms
+ ✓ Compiled in 442ms (944 modules)
+ ✓ Compiled in 491ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 699ms
+ ⚠ Cross origin request detected  to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ✓ Compiled in 1369ms (944 modules)
+ ✓ Compiled in 490ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 1451ms
+ ✓ Compiled in 624ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 830ms
+ ✓ Compiled in 416ms (944 modules)
+ ✓ Compiled in 1267ms (944 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 1451ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 371ms
+ ✓ Compiled in 545ms (944 modules)
+ ○ Compiling /dashboard/templates ...
+ ✓ Compiled /dashboard/templates in 1820ms (1979 modules)
+ ✓ Compiled in 936ms (944 modules)
+ GET /dashboard/templates 200 in 2786ms
+ ✓ Compiled in 306ms (944 modules)
+ ✓ Compiled in 288ms (944 modules)
+ ✓ Compiled in 259ms (944 modules)
+ ✓ Compiled in 802ms (944 modules)
+ ✓ Compiled in 262ms (944 modules)
+ GET /dashboard/proposals 200 in 799ms
+ ✓ Compiled in 684ms (944 modules)
+ ✓ Compiled in 288ms (944 modules)
+ ✓ Compiled in 321ms (944 modules)
+ ✓ Compiled in 303ms (944 modules)
+ ✓ Compiled in 349ms (944 modules)
+ GET /dashboard/templates 200 in 359ms
+ ✓ Compiled in 279ms (944 modules)
+ ✓ Compiled in 345ms (944 modules)
+ ✓ Compiled in 284ms (944 modules)
+ ✓ Compiled in 1064ms (944 modules)
+ ✓ Compiled in 1038ms (944 modules)
+ GET /dashboard/templates 200 in 1096ms
+ ✓ Compiled in 442ms (944 modules)
+ GET /dashboard/templates 200 in 888ms
+ ✓ Compiled in 652ms (944 modules)
+ ✓ Compiled in 413ms (944 modules)
+ ✓ Compiled in 382ms (944 modules)
+ GET /dashboard/templates 200 in 599ms
+ ✓ Compiled in 531ms (944 modules)
+ GET /dashboard/templates 200 in 595ms
+ ✓ Compiled in 532ms (944 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 702ms
+ ✓ Compiled in 615ms (944 modules)
+ ✓ Compiled in 493ms (944 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 877ms
+ ✓ Compiled in 640ms (944 modules)
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/dashboard/proposals/6b12d9015efd6d08bd6d9734'
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 3.2s (2080 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 500 in 3761ms
+ ✓ Compiled in 394ms (945 modules)
+ ✓ Compiled in 797ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 833ms
+ ✓ Compiled in 364ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 368ms
+ ✓ Compiled in 365ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 891ms
+ ✓ Compiled in 725ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 651ms
+ ✓ Compiled in 462ms (945 modules)
+ ✓ Compiled in 808ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 845ms
+ ✓ Compiled in 352ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 613ms
+ ✓ Compiled in 443ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 574ms
+ ✓ Compiled in 426ms (945 modules)
+ ✓ Compiled in 388ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 457ms
+ ✓ Compiled in 383ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 415ms
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.]
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.] {
+  page: '/dashboard/proposals/6b12d9015efd6d08bd6d9734'
+}
+ ✓ Compiled in 1441ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 500 in 2468ms
+ ✓ Compiled in 1223ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 134ms
+ ✓ Compiled in 705ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 935ms
+ ✓ Compiled in 408ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 635ms
+ ✓ Compiled in 384ms (945 modules)
+ ✓ Compiled in 463ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 524ms
+ ✓ Compiled in 414ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 454ms
+ ✓ Compiled in 364ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 535ms
+ ✓ Compiled in 1161ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1396ms
+ ✓ Compiled in 462ms (945 modules)
+ ✓ Compiled in 438ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 499ms
+ ✓ Compiled in 328ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 560ms
+ ✓ Compiled in 471ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 987ms
+ ✓ Compiled in 784ms (945 modules)
+ ✓ Compiled in 468ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 503ms
+ ✓ Compiled in 403ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 415ms
+ ✓ Compiled in 330ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 552ms
+ ✓ Compiled in 390ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 523ms
+ ✓ Compiled in 394ms (945 modules)
+ ✓ Compiled in 730ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 788ms
+ ✓ Compiled in 391ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 438ms
+ ✓ Compiled in 344ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 647ms
+ ✓ Compiled in 396ms (945 modules)
+ ✓ Compiled in 389ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 561ms
+ ✓ Compiled in 379ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 394ms
+ ✓ Compiled in 442ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 681ms
+ ✓ Compiled in 838ms (945 modules)
+ GET /dashboard/proposals/6b12d8cc5efd6d08bd6d9671 200 in 1053ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1058ms
+ ✓ Compiled in 482ms (945 modules)
+ ✓ Compiled in 645ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 739ms
+ ✓ Compiled in 935ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1278ms
+ ✓ Compiled in 424ms (945 modules)
+ ✓ Compiled in 383ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 441ms
+ ✓ Compiled in 633ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 654ms
+ ✓ Compiled in 406ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 645ms
+ ✓ Compiled in 445ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 603ms
+ ✓ Compiled in 426ms (945 modules)
+ ✓ Compiled in 472ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 542ms
+ ✓ Compiled in 1317ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1783ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d942c 200 in 1781ms
+ ✓ Compiled in 700ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 708ms
+ ✓ Compiled in 552ms (945 modules)
+ ✓ Compiled in 538ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1347ms
+ ✓ Compiled in 489ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 530ms
+ ✓ Compiled in 436ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 791ms
+ ✓ Compiled in 447ms (945 modules)
+ ✓ Compiled in 466ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 549ms
+ ✓ Compiled in 545ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 599ms
+ ✓ Compiled in 373ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 926ms
+ ✓ Compiled in 669ms (945 modules)
+ ✓ Compiled in 645ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 947ms
+ GET /dashboard/proposals/6b12d8cc5efd6d08bd6d9671 200 in 933ms
+ ✓ Compiled in 2.9s (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 3016ms
+ ✓ Compiled in 796ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1286ms
+ ✓ Compiled in 692ms (945 modules)
+ ✓ Compiled in 618ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 704ms
+ ✓ Compiled in 505ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 565ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 453ms
+ ✓ Compiled in 1440ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 369ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d942c 200 in 505ms
+ ✓ Compiled in 445ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 759ms
+ ✓ Compiled in 463ms (945 modules)
+ ✓ Compiled in 491ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 581ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 545ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 629ms
+ GET /dashboard/proposals/6b12d7655efd6d08bd6d941c 200 in 765ms
+ ✓ Compiled in 411ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 674ms
+ ✓ Compiled in 400ms (945 modules)
+ ✓ Compiled in 819ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 879ms
+ ✓ Compiled in 420ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 480ms
+ ✓ Compiled in 393ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 972ms
+ ✓ Compiled in 841ms (945 modules)
+ GET /dashboard/proposals 200 in 1347ms
+ ✓ Compiled in 1539ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1779ms
+ ✓ Compiled in 414ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 649ms
+ ✓ Compiled in 438ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 646ms
+ ✓ Compiled in 471ms (945 modules)
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ✓ Compiled in 973ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1020ms
+ ✓ Compiled in 353ms (945 modules)
+ ✓ Compiled in 342ms (945 modules)
+ ✓ Compiled in 356ms (945 modules)
+ ✓ Compiled in 356ms (945 modules)
+ ✓ Compiled in 414ms (945 modules)
+ ✓ Compiled in 953ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 2806ms
+ ✓ Compiled in 339ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 584ms
+ ✓ Compiled in 439ms (945 modules)
+ ✓ Compiled in 495ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 677ms
+ ✓ Compiled in 426ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 456ms
+ ✓ Compiled in 581ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 812ms
+ ✓ Compiled in 448ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 768ms
+ ✓ Compiled in 479ms (945 modules)
+ ✓ Compiled in 433ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 485ms
+ ✓ Compiled in 1014ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1097ms
+ ✓ Compiled in 1321ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 2369ms
+ ✓ Compiled in 1159ms (945 modules)
+ GET /dashboard/proposals/6b12d8ce5efd6d08bd6d9681 200 in 1080ms
+ ✓ Compiled in 642ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 730ms
+ ✓ Compiled in 539ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 611ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 435ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 111ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 160ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 108ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 100ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 118ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 131ms
+ ✓ Compiled in 1406ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 225ms
+ ✓ Compiled in 506ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 878ms
+ ✓ Compiled in 540ms (945 modules)
+ ✓ Compiled in 529ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 634ms
+ ✓ Compiled in 530ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 566ms
+ ✓ Compiled in 1049ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1409ms
+ ✓ Compiled in 697ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 900ms
+ ✓ Compiled in 598ms (945 modules)
+ ✓ Compiled in 543ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 654ms
+ ✓ Compiled in 579ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1171ms
+ GET /s/d8bd8a1ff48e161f9474a7254c201b525e52391253cd1dc8 200 in 1128ms
+ ✓ Compiled in 922ms (945 modules)
+ ✓ Compiled in 672ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 984ms
+ ✓ Compiled in 552ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1217ms
+ ✓ Compiled in 678ms (945 modules)
+ ✓ Compiled in 539ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 616ms
+ ✓ Compiled in 490ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 778ms
+ ✓ Compiled in 1110ms (945 modules)
+ ✓ Compiled in 885ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1709ms
+ GET /dashboard/proposals/6b12d8ce5efd6d08bd6d9681 200 in 1213ms
+ ✓ Compiled in 648ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 768ms
+ ✓ Compiled in 533ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 808ms
+ ✓ Compiled in 563ms (945 modules)
+ ✓ Compiled in 652ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 902ms
+ ✓ Compiled in 590ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1346ms
+ ✓ Compiled in 613ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 849ms
+ ✓ Compiled in 575ms (945 modules)
+ ✓ Compiled in 1654ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1922ms
+ ✓ Compiled in 679ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 845ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 1136ms (945 modules)
+ GET /login 200 in 1149ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1342ms
+ ✓ Compiled in 548ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1480ms
+ ✓ Compiled in 1100ms (945 modules)
+ ✓ Compiled in 481ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 989ms
+ ✓ Compiled in 586ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 649ms
+ ✓ Compiled in 455ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1725ms
+ ✓ Compiled in 1376ms (945 modules)
+ ✓ Compiled in 531ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 618ms
+ ✓ Compiled in 534ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 576ms
+ ✓ Compiled in 420ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1313ms
+ ✓ Compiled in 992ms (945 modules)
+ ✓ Compiled in 465ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 539ms
+ ✓ Compiled in 519ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 808ms
+ ✓ Compiled in 580ms (945 modules)
+ ✓ Compiled in 1143ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1502ms
+ ✓ Compiled in 632ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 748ms
+ ✓ Compiled in 745ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /login 200 in 891ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 988ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d942c 200 in 1090ms
+ ✓ Compiled in 1775ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1905ms
+ ✓ Compiled in 478ms (945 modules)
+ ✓ Compiled in 452ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 556ms
+ ✓ Compiled in 394ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 582ms
+ ✓ Compiled in 422ms (945 modules)
+ ✓ Compiled in 417ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 617ms
+ ✓ Compiled in 452ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 547ms
+ ✓ Compiled in 659ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1030ms
+ ✓ Compiled in 697ms (945 modules)
+ GET /dashboard/proposals 200 in 1022ms
+ ✓ Compiled in 677ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1017ms
+ ✓ Compiled in 601ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 695ms
+ ✓ Compiled in 590ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 939ms
+ ✓ Compiled in 507ms (945 modules)
+ ✓ Compiled in 2s (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 2143ms
+ ✓ Compiled in 627ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 734ms
+ ✓ Compiled in 485ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1054ms
+ ✓ Compiled in 677ms (945 modules)
+ ✓ Compiled in 1894ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 2000ms
+ GET /dashboard/proposals 200 in 1991ms
+ ✓ Compiled in 510ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 945ms
+ GET /dashboard/proposals 200 in 961ms
+ ✓ Compiled in 762ms (945 modules)
+ ✓ Compiled in 751ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1081ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals 200 in 1163ms
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.]
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.] {
+  page: '/dashboard/proposals/6b12d9015efd6d08bd6d9734'
+}
+ ✓ Compiled in 1940ms (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 500 in 3527ms
+ GET /dashboard/proposals 200 in 3657ms
+ GET /dashboard/proposals 200 in 3708ms
+ ✓ Compiled in 2s (945 modules)
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1075ms
+ ✓ Compiled in 763ms (945 modules)
+ GET /dashboard/proposals 200 in 907ms
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/dashboard/proposals'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ ⨯ Failed to generate static paths for /dashboard/proposals/[id]:
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  type: 'SyntaxError'
+}
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1199ms
+ GET /dashboard/proposals 500 in 3169ms
+ ✓ Compiled in 4.1s (2080 modules)
+ ✓ Compiled in 839ms (945 modules)
+ GET /dashboard/proposals 200 in 906ms
+ ✓ Compiled in 1559ms (945 modules)
+ GET /dashboard/proposals 200 in 1842ms
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.]
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.]
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.] {
+  page: '/dashboard/proposals/6b12d7665efd6d08bd6d9424'
+}
+ ⨯ [Error [InvariantError]: Invariant: Expected clientReferenceManifest to be defined. This is a bug in Next.js.] {
+  page: '/dashboard/proposals/6b12d9015efd6d08bd6d9734'
+}
+ ✓ Compiled in 2.1s (945 modules)
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 500 in 5272ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 500 in 7910ms
+ GET /dashboard/proposals 200 in 2421ms
+ ✓ Compiled in 2.2s (2080 modules)
+ GET /dashboard/proposals 200 in 2251ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 2223ms
+ GET /dashboard/proposals 200 in 190ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 185ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 154ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 103ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 98ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 114ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 115ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 1069ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 152ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 121ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 110ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 114ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 150ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 117ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 100ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 120ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 101ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 131ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 99ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 95ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 89ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 107ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 93ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 86ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 98ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 82ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 86ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 90ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 76ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 84ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 100ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 91ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 85ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 98ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 80ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 79ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 93ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 84ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 74ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 92ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 84ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 79ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 107ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 90ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 81ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 89ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 91ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 86ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 108ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 93ms
+ GET /dashboard/proposals/6b12d9015efd6d08bd6d9734 200 in 574ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 202ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 146ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 240ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 231ms
+ GET /dashboard/proposals/6b12d7665efd6d08bd6d9424 200 in 185ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 1056ms (1146 modules)
+ GET /dashboard 200 in 1514ms
+ ✓ Compiled in 493ms (945 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 565ms (945 modules)
+ GET /dashboard/proposals 200 in 615ms
+ GET /dashboard/proposals/6b12d8ce5efd6d08bd6d9681 200 in 690ms
+ ✓ Compiled in 254ms (945 modules)
+ GET /dashboard/proposals 200 in 407ms
+ ✓ Compiled in 312ms (945 modules)
+[?25h

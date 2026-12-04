@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 44" width="120" height="44" role="img" aria-label="Studio mark">
+  <g fill="none" stroke="#17181B" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M2 22l12-14 12 14-12 14z"/>
+    <path d="M44 11h20v10H44z" opacity="0.5"/>
+    <path d="M44 25h20v10H44z"/>
+  </g>
+  <g fill="#17181B">
+    <rect x="74" y="11" width="16" height="24" rx="2" opacity="0.2"/>
+    <rect x="74" y="24" width="8" height="11" rx="2"/>
+  </g>
+</svg>

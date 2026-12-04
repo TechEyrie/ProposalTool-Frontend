@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 44" width="120" height="44" role="img" aria-label="Studio mark">
+  <g fill="#17181B">
+    <rect x="2" y="26" width="7" height="8" rx="1.5" opacity="0.35"/>
+    <rect x="12" y="20" width="7" height="14" rx="1.5" opacity="0.6"/>
+    <rect x="22" y="13" width="7" height="21" rx="1.5"/>
+  </g>
+  <g fill="none" stroke="#17181B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 28l8-8 6 6 12-14"/>
+    <path d="M58 12h6v6"/>
+  </g>
+  <g fill="#17181B">
+    <circle cx="80" cy="14" r="2.4" opacity="0.4"/>
+    <circle cx="88" cy="14" r="2.4" opacity="0.4"/>
+    <circle cx="96" cy="14" r="2.4"/>
+  </g>
+</svg>
