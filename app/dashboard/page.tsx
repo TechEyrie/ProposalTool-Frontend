@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
-import clsx from 'clsx';
 import {
   ArrowRight,
   CircleAlert,
@@ -32,6 +31,7 @@ import {
   relativeTime,
   useToast,
 } from '@/components/ui';
+import { ProposalActivity, type ProposalReview, type ProposalShare } from '@/components/document/proposal-activity';
 import { api, ApiError } from '@/lib/api';
 import { useActiveWorkspace } from '@/lib/auth';
 import { ROLE_HINT, ROLE_LABEL, type Role, type WorkspaceDetail } from '@/lib/types';
@@ -234,7 +234,7 @@ export default function DashboardPage() {
               <li key={entry.id}>
                 <Link
                   href={`/dashboard/proposals/${entry.id}`}
-                  className="flex items-center gap-3 rounded-[8px] px-1 py-3 transition hover:bg-ink/[0.03]"
+                  className="flex flex-col gap-2 rounded-[8px] px-1 py-3 transition hover:bg-ink/[0.03] sm:flex-row sm:items-center sm:gap-3"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[14px] font-medium text-ink">{entry.title}</p>
@@ -242,19 +242,12 @@ export default function DashboardPage() {
                       {entry.client || 'No client'} · edited {relativeTime(entry.updatedAt)}
                     </p>
                   </div>
-                  {entry.review ? (
-                    <span
-                      className={clsx(
-                        'shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium',
-                        entry.review.outcome === 'approved'
-                          ? 'bg-sage/10 text-sage'
-                          : 'bg-amber/10 text-amber',
-                      )}
-                    >
-                      {entry.review.outcome === 'approved' ? 'Approved' : 'Changes requested'}
-                    </span>
-                  ) : null}
-                  <ArrowRight className="size-3.5 shrink-0 text-mute" />
+                  <ProposalActivity
+                    review={entry.review}
+                    share={entry.share ?? null}
+                    className="sm:shrink-0 sm:justify-end"
+                  />
+                  <ArrowRight className="hidden size-3.5 shrink-0 text-mute sm:block" />
                 </Link>
               </li>
             ))}
@@ -421,7 +414,8 @@ type ProposalRow = {
   title: string;
   client: string;
   updatedAt: string;
-  review: { outcome: 'approved' | 'changes_requested'; reviewedAt: string; feedback: string; name: string } | null;
+  review: ProposalReview;
+  share?: ProposalShare;
 };
 
 type ActivityRow = {

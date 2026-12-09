@@ -28,6 +28,11 @@ import {
   relativeTime,
   useToast,
 } from '@/components/ui';
+import {
+  ProposalActivity,
+  type ProposalReview,
+  type ProposalShare,
+} from '@/components/document/proposal-activity';
 import { TemplatePicker } from '@/components/document/template-picker';
 import { IntakeWizard } from '@/components/document/intake-wizard';
 import { api, ApiError } from '@/lib/api';
@@ -45,7 +50,8 @@ type ProposalSummary = {
   blockCount: number;
   updatedAt: string;
   createdAt: string;
-  review: { outcome: 'approved' | 'changes_requested'; reviewedAt: string; feedback: string; name: string } | null;
+  review: ProposalReview;
+  share?: ProposalShare;
 };
 
 export default function ProposalsPage() {
@@ -327,24 +333,9 @@ export default function ProposalsPage() {
                     >
                       <FileText className="size-4" />
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      {proposal.review ? (
-                        <span
-                          className={clsx(
-                            'rounded-full px-2 py-0.5 text-[12px] font-medium',
-                            proposal.review.outcome === 'approved'
-                              ? 'bg-sage/10 text-sage'
-                              : 'bg-amber/10 text-amber',
-                          )}
-                          title={proposal.review.feedback || undefined}
-                        >
-                          {proposal.review.outcome === 'approved' ? 'Approved' : 'Changes'}
-                        </span>
-                      ) : null}
-                      <span className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-mute">
-                        v{proposal.revision}
-                      </span>
-                    </div>
+                    <span className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-mute">
+                      v{proposal.revision}
+                    </span>
                   </div>
                   <h3 className="mt-4 line-clamp-2 text-[15px] font-medium leading-snug text-ink">
                     {proposal.title}
@@ -356,6 +347,7 @@ export default function ProposalsPage() {
                     {proposal.blockCount} block{proposal.blockCount === 1 ? '' : 's'} · edited{' '}
                     {relativeTime(proposal.updatedAt)}
                   </p>
+                  <ProposalActivity review={proposal.review} share={proposal.share ?? null} className="mt-2" />
                 </Link>
                 <div className="flex items-center justify-between border-t border-line/70 px-5 py-2.5">
                   <div className="flex items-center gap-3">

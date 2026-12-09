@@ -872,8 +872,9 @@ export default function ProposalEditorPage() {
 
   return (
     <div className="-mx-4 -my-6 flex h-[calc(100dvh-56px)] flex-col overflow-hidden md:-mx-7 md:-my-8">
-      {/* Editor top bar */}
-      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-paper px-4">
+      {/* Editor top bar: the title and its save state, then a strip of tools. */}
+      <div className="shrink-0 border-b border-line bg-paper">
+        <div className="flex h-14 items-center gap-2 px-4">
         <Link
           href="/dashboard/proposals"
           className="rounded-md p-1.5 text-mute transition hover:bg-ink/5 hover:text-ink"
@@ -893,6 +894,13 @@ export default function ProposalEditorPage() {
             readOnly={!canEdit}
             className="w-full max-w-[420px] truncate rounded-[6px] border border-transparent bg-transparent px-1.5 py-1 text-[14px] font-medium text-ink outline-none transition hover:border-line focus:border-accent/50 focus:bg-white"
           />
+          <div className="px-1.5">
+            {canEdit ? (
+              <SaveIndicator status={status} dirty={dirty} />
+            ) : (
+              <span className="text-[12px] text-mute">Read only</span>
+            )}
+          </div>
         </div>
 
         {canEdit ? (
@@ -902,16 +910,28 @@ export default function ProposalEditorPage() {
             className="lg:hidden"
             onClick={() => setChatOpen(true)}
             icon={<Sparkles className="size-3.5" />}
+            aria-label="Assistant"
           >
-            Assistant
+            <span className="hidden sm:inline">Assistant</span>
           </Button>
         ) : null}
 
-        {canEdit ? (
-          <SaveIndicator status={status} dirty={dirty} />
-        ) : (
-          <span className="hidden text-[12px] text-mute sm:block">Read only</span>
-        )}
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => setShareOpen(true)}
+          icon={<Share2 className="size-3.5" />}
+          aria-label="Share this proposal"
+        >
+          <span className="hidden lg:inline">Share</span>
+        </Button>
+
+        <Button size="sm" loading={exporting} onClick={openExport} icon={<Download className="size-3.5" />}>
+          Export PDF
+        </Button>
+        </div>
+
+        <div className="flex h-11 items-center gap-2 overflow-x-auto border-t border-line/70 px-4 [scrollbar-width:none] [&>*]:shrink-0">
 
         {canEdit ? (
           <div className="hidden items-center gap-1 rounded-[8px] border border-line px-1 py-0.5 md:flex">
@@ -1150,22 +1170,11 @@ export default function ProposalEditorPage() {
             }}
             icon={<Bookmark className="size-3.5" />}
           >
-            <span className="hidden xl:inline">Save as template</span>
+            <span className="hidden 2xl:inline">Save as template</span>
           </Button>
         ) : null}
 
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={() => setShareOpen(true)}
-          icon={<Share2 className="size-3.5" />}
-        >
-          <span className="hidden lg:inline">Share</span>
-        </Button>
-
-        <Button size="sm" loading={exporting} onClick={openExport} icon={<Download className="size-3.5" />}>
-          Export PDF
-        </Button>
+        </div>
       </div>
 
       {review && !reviewDismissed ? (
@@ -1570,29 +1579,29 @@ export default function ProposalEditorPage() {
 function SaveIndicator({ status, dirty }: { status: SaveStatus; dirty: boolean }) {
   if (status === 'saving') {
     return (
-      <span className="hidden items-center gap-1.5 text-[12px] text-mute sm:flex">
+      <span className="flex items-center gap-1.5 text-[12px] text-mute">
         <Loader2 className="size-3 animate-spin" /> Saving
       </span>
     );
   }
   if (status === 'error') {
     return (
-      <span className="hidden items-center gap-1.5 text-[12px] text-[#9c3724] sm:flex">
-        <AlertTriangle className="size-3" /> Not saved
+      <span className="flex items-center gap-1.5 text-[12px] text-[#9c3724]">
+        <AlertTriangle className="size-3" /> Not saved — check your connection
       </span>
     );
   }
   if (dirty) {
-    return <span className="hidden text-[12px] text-mute sm:block">Unsaved changes</span>;
+    return <span className="block text-[12px] text-mute">Unsaved changes</span>;
   }
   if (status === 'saved') {
     return (
-      <span className="hidden items-center gap-1.5 text-[12px] text-sage sm:flex">
+      <span className="flex items-center gap-1.5 text-[12px] text-sage">
         <Check className="size-3" /> Saved
       </span>
     );
   }
-  return <span className="hidden text-[12px] text-mute sm:block">Draft</span>;
+  return <span className="block text-[12px] text-mute">Draft</span>;
 }
 
 /** Three-slot header or footer band, with its own colour, size and logo. */
