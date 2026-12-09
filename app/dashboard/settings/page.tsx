@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Laptop, LogOut, ShieldCheck, Trash2, Upload } from 'lucide-react';
+import { Download, Laptop, LogOut, ShieldCheck, Trash2, Upload } from 'lucide-react';
 import {
   Avatar,
   Badge,
@@ -18,7 +18,7 @@ import {
   relativeTime,
   useToast,
 } from '@/components/ui';
-import { api, ApiError, uploadFont } from '@/lib/api';
+import { API_BASE, api, ApiError, uploadFont } from '@/lib/api';
 import { ME_KEY, useActiveWorkspace, useSignOut } from '@/lib/auth';
 import type { SessionInfo, User } from '@/lib/types';
 import { useWorkspaceFonts } from '@/lib/use-workspace-fonts';
@@ -41,9 +41,42 @@ export default function SettingsPage() {
   const fonts = useWorkspaceFonts(active?.id);
   const fontInput = useRef<HTMLInputElement>(null);
   const [fontBusy, setFontBusy] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const queryClient = useQueryClient();
   const signOut = useSignOut();
   const toast = useToast();
+
+  /** Downloads the whole workspace as one JSON file, named by the server. */
+  async function exportWorkspace() {
+    if (!active) return;
+    setExporting(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/workspaces/${active.id}/export`, {
+        credentials: 'include',
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        const payload = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+        throw new Error(payload?.error?.message ?? 'That export failed.');
+      }
+      const blob = await res.blob();
+      const header = res.headers.get('Content-Disposition') ?? '';
+      const match = header.match(/filename="([^"]+)"/);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = match?.[1] ?? 'workspace-export.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      toast.push('Export downloaded.', 'success');
+    } catch (err) {
+      toast.push(err instanceof Error ? err.message : 'That export failed.', 'error');
+    } finally {
+      setExporting(false);
+    }
+  }
 
   const [name, setName] = useState(me?.name ?? '');
   const [color, setColor] = useState(me?.avatarColor ?? SWATCHES[0]);
@@ -397,6 +430,26 @@ export default function SettingsPage() {
               </Button>
             </div>
           </div>
+        </Card>
+      ) : null}
+
+      {canManage ? (
+        <Card className="p-5">
+          <SectionHeading
+            title="Export workspace data"
+            description="Download every proposal, template and form answer as one JSON file. Share links and client names stay out; this is a backup, not a client report."
+            action={
+              <Button
+                size="sm"
+                variant="secondary"
+                icon={<Download className="size-3.5" />}
+                loading={exporting}
+                onClick={() => exportWorkspace()}
+              >
+                Download JSON
+              </Button>
+            }
+          />
         </Card>
       ) : null}
 

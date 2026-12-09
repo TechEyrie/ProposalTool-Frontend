@@ -52,6 +52,15 @@ type ProposalSummary = {
   createdAt: string;
   review: ProposalReview;
   share?: ProposalShare;
+  outcome?: 'won' | 'lost' | null;
+};
+
+type ProposalPage = {
+  proposals: ProposalSummary[];
+  total: number;
+  page: number;
+  pageCount: number;
+  limit: number;
 };
 
 export default function ProposalsPage() {
@@ -69,8 +78,20 @@ export default function ProposalsPage() {
   const [wizardOpen, setWizardOpen] = useState(false);
   const [tab, setTab] = useState<'active' | 'archived'>('active');
   const [search, setSearch] = useState('');
+  const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'updated' | 'title'>('updated');
+  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<string[]>([]);
+
+  // The list is paged and searched by the API, so a big workspace stays fast.
+  // Typing settles first: one request per pause, not one per key.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setQuery(search.trim());
+      setPage(1);
+    }, 250);
+    return () => window.clearTimeout(id);
+  }, [search]);
 
   // The overview and the empty state deep-link here with an intent. Open it
   // once, then drop the parameter so a reload lands on the plain list.
@@ -84,11 +105,17 @@ export default function ProposalsPage() {
     }
   }, []);
 
-  const proposals = useQuery<{ proposals: ProposalSummary[] }, ApiError>({
-    queryKey: ['proposals', active?.id, tab],
-    queryFn: () =>
-      api(`/workspaces/${active!.id}/proposals${tab === 'archived' ? '?archived=1' : ''}`),
+  const proposals = useQuery<ProposalPage, ApiError>({
+    queryKey: ['proposals', active?.id, tab, query, sort, page],
+    queryFn: () => {
+      const params = new URLSearchParams({ sort, page: String(page), limit: '18' });
+      if (tab === 'archived') params.set('archived', '1');
+      if (query) params.set('q', query);
+      return api(`/workspaces/${active!.id}/proposals?${params.toString()}`);
+    },
     enabled: Boolean(active?.id),
+    // Keep the old page on screen while the next one loads: no layout jump.
+    placeholderData: (previous) => previous,
   });
 
   const [title, setTitle] = useState('');
@@ -160,19 +187,9 @@ export default function ProposalsPage() {
     onError: (err) => toast.push((err as ApiError).message, 'error'),
   });
 
-  const rows = (proposals.data?.proposals ?? []).filter((proposal) => {
-    const needle = search.trim().toLowerCase();
-    if (!needle) return true;
-    return (
-      proposal.title.toLowerCase().includes(needle) ||
-      proposal.client.toLowerCase().includes(needle)
-    );
-  });
-  const visible = [...rows].sort((a, b) =>
-    sort === 'title'
-      ? a.title.localeCompare(b.title)
-      : new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-  );
+  const visible = proposals.data?.proposals ?? [];
+  const total = proposals.data?.total ?? 0;
+  const pageCount = proposals.data?.pageCount ?? 1;
 
   const toggle = (id: string) =>
     setSelected((current) =>
@@ -223,6 +240,7 @@ export default function ProposalsPage() {
               key={value}
               onClick={() => {
                 setTab(value);
+                setPage(1);
                 setSelected([]);
               }}
               aria-pressed={tab === value}
@@ -249,7 +267,10 @@ export default function ProposalsPage() {
 
         <select
           value={sort}
-          onChange={(event) => setSort(event.target.value as 'updated' | 'title')}
+          onChange={(event) => {
+            setSort(event.target.value as 'updated' | 'title');
+            setPage(1);
+          }}
           aria-label="Sort proposals"
           className="rounded-[9px] border border-line bg-paper px-2 py-1.5 text-[12.5px] text-ink focus:border-accent/60 focus:outline-none"
         >
@@ -300,21 +321,21 @@ export default function ProposalsPage() {
           <EmptyState
             icon={<FileText className="size-6" />}
             title={
-              search.trim()
+              query
                 ? 'Nothing matches that search'
                 : tab === 'archived'
                   ? 'Nothing archived'
                   : 'No proposals yet'
             }
             description={
-              search.trim()
+              query
                 ? 'Try part of the title or the client name.'
                 : tab === 'archived'
                   ? 'Archived proposals land here and can be restored at any time.'
                   : 'Start from a template, then edit every line on the page.'
             }
             action={
-              canEdit && tab === 'active' && !search.trim() ? (
+              canEdit && tab === 'active' && !query ? (
                 <Button size="sm" icon={<Sparkles className="size-3.5" />} onClick={() => setOpen(true)}>
                   Create the first one
                 </Button>
@@ -347,7 +368,12 @@ export default function ProposalsPage() {
                     {proposal.blockCount} block{proposal.blockCount === 1 ? '' : 's'} · edited{' '}
                     {relativeTime(proposal.updatedAt)}
                   </p>
-                  <ProposalActivity review={proposal.review} share={proposal.share ?? null} className="mt-2" />
+                  <ProposalActivity
+                    review={proposal.review}
+                    share={proposal.share ?? null}
+                    outcome={proposal.outcome ?? null}
+                    className="mt-2"
+                  />
                 </Link>
                 <div className="flex items-center justify-between border-t border-line/70 px-5 py-2.5">
                   <div className="flex items-center gap-3">
@@ -398,6 +424,36 @@ export default function ProposalsPage() {
             ))}
           </div>
         )}
+
+        {visible.length > 0 && pageCount > 1 ? (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-line bg-white/50 px-3 py-2">
+            <p className="text-[12.5px] text-mute">
+              Showing {(page - 1) * (proposals.data?.limit ?? 18) + 1}–
+              {Math.min(page * (proposals.data?.limit ?? 18), total)} of {total}
+            </p>
+            <div className="flex items-center gap-1.5">
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={page <= 1 || proposals.isFetching}
+                onClick={() => setPage((current) => Math.max(1, current - 1))}
+              >
+                Previous
+              </Button>
+              <span className="px-1 text-[12.5px] tabular-nums text-mute">
+                {page} / {pageCount}
+              </span>
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={page >= pageCount || proposals.isFetching}
+                onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <ImportPdfModal open={importOpen} onClose={() => setImportOpen(false)} />

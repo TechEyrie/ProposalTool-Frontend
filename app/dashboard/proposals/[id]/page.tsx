@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -96,6 +96,7 @@ type ProposalPayload = {
     doc: Doc;
     intake?: Intake | null;
     review?: ClientReview | null;
+    outcome?: 'won' | 'lost' | null;
   };
 };
 
@@ -785,9 +786,30 @@ export default function ProposalEditorPage() {
   }
 
   const review = proposal.data?.proposal.review ?? null;
+  const outcome = proposal.data?.proposal.outcome ?? null;
   useEffect(() => {
     setReviewDismissed(false);
   }, [review?.reviewedAt]);
+
+  // The studio closes the deal after the client answers. It is a separate fact
+  // from the verdict: a client can approve and the work still never happen.
+  const setOutcome = useMutation({
+    mutationFn: (next: 'won' | 'lost' | null) =>
+      api(`/workspaces/${active!.id}/proposals/${id}/outcome`, {
+        method: 'PATCH',
+        body: { outcome: next },
+      }),
+    onSuccess: async (_data, next) => {
+      await queryClient.invalidateQueries({ queryKey: ['proposal', active?.id, id] });
+      await queryClient.invalidateQueries({ queryKey: ['proposals', active?.id] });
+      await queryClient.invalidateQueries({ queryKey: ['stats', active?.id] });
+      toast.push(
+        next === 'won' ? 'Marked as won.' : next === 'lost' ? 'Marked as lost.' : 'Deal result cleared.',
+        'success',
+      );
+    },
+    onError: (err) => toast.push((err as ApiError).message, 'error'),
+  });
 
   // The tab is how people tell two open proposals apart.
   useEffect(() => {
@@ -1197,6 +1219,31 @@ export default function ProposalEditorPage() {
           ) : (
             <span className="flex-1" />
           )}
+          {canEdit ? (
+            <div className="flex items-center gap-1.5">
+              <span className="hidden text-[11px] uppercase tracking-[0.12em] text-mute lg:inline">
+                Deal
+              </span>
+              <Button
+                size="sm"
+                variant={outcome === 'won' ? 'primary' : 'secondary'}
+                disabled={setOutcome.isPending}
+                aria-pressed={outcome === 'won'}
+                onClick={() => setOutcome.mutate(outcome === 'won' ? null : 'won')}
+              >
+                Won
+              </Button>
+              <Button
+                size="sm"
+                variant={outcome === 'lost' ? 'primary' : 'secondary'}
+                disabled={setOutcome.isPending}
+                aria-pressed={outcome === 'lost'}
+                onClick={() => setOutcome.mutate(outcome === 'lost' ? null : 'lost')}
+              >
+                Lost
+              </Button>
+            </div>
+          ) : null}
           <Button size="sm" variant="ghost" onClick={() => setReviewDismissed(true)}>
             Dismiss
           </Button>
@@ -1454,6 +1501,8 @@ export default function ProposalEditorPage() {
         proposalId={id}
         open={historyOpen}
         canEdit={canEdit}
+        currentDoc={doc}
+        currentRevision={revision}
         onClose={() => setHistoryOpen(false)}
         onRestored={handleRestored}
       />

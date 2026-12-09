@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Eye, History, RotateCcw, X } from 'lucide-react';
+import { Eye, GitCompareArrows, History, RotateCcw, X } from 'lucide-react';
 import { Button, Modal, Spinner, relativeTime, useToast } from '@/components/ui';
 import { DocPages, type CanvasActions } from './doc-pages';
 import { migrateDoc } from '@/lib/document/migrate';
 import type { PatchFn } from './block-view';
 import { api, ApiError } from '@/lib/api';
 import type { Doc } from '@/lib/document/schema';
+import { diffDocs, diffCount, type DocDiff } from '@/lib/document/diff';
 
 type VersionRow = {
   id: string;
@@ -31,6 +32,8 @@ export function HistoryDrawer({
   proposalId,
   open,
   canEdit,
+  currentDoc,
+  currentRevision,
   onClose,
   onRestored,
 }: {
@@ -38,6 +41,9 @@ export function HistoryDrawer({
   proposalId: string;
   open: boolean;
   canEdit: boolean;
+  /** The document as it is now, so a version can be compared with it. */
+  currentDoc?: Doc | null;
+  currentRevision?: number;
   onClose: () => void;
   onRestored: (doc: Doc, revision: number) => void;
 }) {
@@ -45,6 +51,7 @@ export function HistoryDrawer({
   const queryClient = useQueryClient();
   const [label, setLabel] = useState('');
   const [preview, setPreview] = useState<{ title: string; doc: Doc } | null>(null);
+  const [compare, setCompare] = useState<{ title: string; diff: DocDiff } | null>(null);
 
   const versions = useQuery<{ versions: VersionRow[] }, ApiError>({
     queryKey: ['versions', workspaceId, proposalId],
@@ -76,6 +83,21 @@ export function HistoryDrawer({
       ),
     onSuccess: (data) =>
       setPreview({ title: `Revision ${data.version.revision}`, doc: data.version.doc }),
+    onError: (err) => toast.push((err as ApiError).message, 'error'),
+  });
+
+  const openCompare = useMutation({
+    mutationFn: (version: VersionRow) =>
+      api<{ version: { doc: Doc; revision: number } }>(
+        `/workspaces/${workspaceId}/proposals/${proposalId}/versions/${version.id}`,
+      ),
+    onSuccess: (data) => {
+      if (!currentDoc) return;
+      setCompare({
+        title: `Revision ${data.version.revision} → now`,
+        diff: diffDocs(data.version.doc, currentDoc),
+      });
+    },
     onError: (err) => toast.push((err as ApiError).message, 'error'),
   });
 
@@ -165,6 +187,17 @@ export function HistoryDrawer({
                     >
                       Preview
                     </Button>
+                    {currentDoc ? (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        icon={<GitCompareArrows className="size-3" />}
+                        loading={openCompare.isPending && openCompare.variables?.id === version.id}
+                        onClick={() => openCompare.mutate(version)}
+                      >
+                        Compare
+                      </Button>
+                    ) : null}
                     {canEdit ? (
                       <Button
                         size="sm"
@@ -194,6 +227,25 @@ export function HistoryDrawer({
       </aside>
 
       <Modal
+        open={Boolean(compare)}
+        onClose={() => setCompare(null)}
+        size="lg"
+        title={compare?.title ?? 'Compare'}
+        description={
+          compare
+            ? `${diffCount(compare.diff)} block${diffCount(compare.diff) === 1 ? '' : 's'} differ from revision ${currentRevision ?? ''}. “Before” is the saved version; “Now” is the page you have open.`
+            : undefined
+        }
+        footer={
+          <Button size="sm" variant="secondary" onClick={() => setCompare(null)}>
+            Close
+          </Button>
+        }
+      >
+        {compare ? <DiffList diff={compare.diff} /> : null}
+      </Modal>
+
+      <Modal
         open={Boolean(preview)}
         onClose={() => setPreview(null)}
         size="lg"
@@ -218,5 +270,66 @@ export function HistoryDrawer({
         ) : null}
       </Modal>
     </>
+  );
+}
+
+const CHANGE_STYLE = {
+  added: { label: 'Added', tone: 'bg-sage/10 text-sage' },
+  removed: { label: 'Removed', tone: 'bg-[#fbeeea] text-[#8f3220]' },
+  changed: { label: 'Changed', tone: 'bg-amber/10 text-amber' },
+} as const;
+
+/** Added, removed and changed blocks, grouped so a restore is an informed click. */
+function DiffList({ diff }: { diff: DocDiff }) {
+  if (diff.same) {
+    return (
+      <p className="rounded-[8px] border border-line bg-desk/30 px-3 py-4 text-[13px] text-mute">
+        This version matches the open page. Nothing would change.
+      </p>
+    );
+  }
+
+  const groups = [
+    ['changed', diff.changed],
+    ['added', diff.added],
+    ['removed', diff.removed],
+  ] as const;
+
+  return (
+    <div className="max-h-[60vh] space-y-3 overflow-y-auto pr-1">
+      {groups.map(([kind, entries]) =>
+        entries.length === 0 ? null : (
+          <section key={kind}>
+            <h3 className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-mute">
+              <span className={`rounded-full px-2 py-0.5 text-[11px] ${CHANGE_STYLE[kind].tone}`}>
+                {CHANGE_STYLE[kind].label}
+              </span>
+              {entries.length}
+            </h3>
+            <ul className="mt-2 space-y-1.5">
+              {entries.map((entry) => (
+                <li key={entry.id} className="rounded-[8px] border border-line bg-white/60 px-3 py-2">
+                  <p className="truncate text-[12.5px] font-medium text-ink">{entry.label}</p>
+                  {kind === 'changed' ? (
+                    <div className="mt-1 grid gap-1 sm:grid-cols-2">
+                      <p className="rounded-[6px] bg-[#fbeeea]/60 px-2 py-1 text-[12px] leading-snug text-ink-soft line-through decoration-[#c08a7d]">
+                        {entry.before || 'No text'}
+                      </p>
+                      <p className="rounded-[6px] bg-sage/[0.08] px-2 py-1 text-[12px] leading-snug text-ink">
+                        {entry.after || 'No text'}
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="mt-0.5 text-[12px] leading-snug text-ink-soft">
+                      {kind === 'added' ? entry.after : entry.before || 'No text'}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ),
+      )}
+    </div>
   );
 }

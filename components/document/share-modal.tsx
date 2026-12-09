@@ -13,6 +13,8 @@ type ShareRow = {
   viewCount: number;
   firstViewedAt: string | null;
   lastViewedAt: string | null;
+  /** Only editors receive this; a viewer sees the activity but no link. */
+  token: string | null;
   review: {
     outcome: 'approved' | 'changes_requested';
     reviewedAt: string;
@@ -20,6 +22,24 @@ type ShareRow = {
     name: string;
   } | null;
 };
+
+/** How long a link has left, in words a studio can act on. */
+function expiryFor(expiresAt: string | null): { text: string; urgent: boolean } {
+  if (!expiresAt) return { text: 'No expiry', urgent: false };
+  const left = new Date(expiresAt).getTime() - Date.now();
+  if (left <= 0) return { text: 'Expired', urgent: true };
+  const days = Math.ceil(left / 86_400_000);
+  if (days <= 1) return { text: 'Expires today', urgent: true };
+  if (days <= 3) return { text: `Expires in ${days} days`, urgent: true };
+  return {
+    text: `Expires ${new Date(expiresAt).toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    })}`,
+    urgent: false,
+  };
+}
 
 const EXPIRY_OPTIONS: { label: string; value: number | null }[] = [
   { label: 'Never expires', value: null },
@@ -199,20 +219,42 @@ export function ShareModal({
                     {share.lastViewedAt ? ` · last opened ${relativeTime(share.lastViewedAt)}` : ''}
                   </p>
                   <p className="mt-0.5">
-                    {share.expiresAt ? `Expires ${new Date(share.expiresAt).toLocaleDateString()}` : 'No expiry'}
+                    <span className={expiryFor(share.expiresAt).urgent ? 'font-medium text-[#8f3220]' : ''}>
+                      {expiryFor(share.expiresAt).text}
+                    </span>
                     {share.review ? ` · answered ${relativeTime(share.review.reviewedAt)}` : ''}
                   </p>
                 </div>
-                {canEdit ? (
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    icon={revoke.isPending && revoke.variables === share.id ? <Check className="size-3" /> : <Trash2 className="size-3" />}
-                    onClick={() => revoke.mutate(share.id)}
-                  >
-                    Revoke
-                  </Button>
-                ) : null}
+                <div className="flex shrink-0 items-center gap-1">
+                  {share.token ? (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      icon={<Copy className="size-3" />}
+                      onClick={() =>
+                        copyLink(`${window.location.origin}/s/${share.token}`)
+                      }
+                    >
+                      Copy
+                    </Button>
+                  ) : null}
+                  {canEdit ? (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      icon={
+                        revoke.isPending && revoke.variables === share.id ? (
+                          <Check className="size-3" />
+                        ) : (
+                          <Trash2 className="size-3" />
+                        )
+                      }
+                      onClick={() => revoke.mutate(share.id)}
+                    >
+                      Revoke
+                    </Button>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ul>

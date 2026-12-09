@@ -97,6 +97,11 @@ export function CommentsPanel({
               >
                 <MapPin className="size-3" /> {index + 1} · page {thread.page + 1}
               </button>
+              {thread.from === 'client' ? (
+                <span className="rounded-full bg-accent/10 px-1.5 py-0.5 text-[10px] font-medium text-accent">
+                  Client
+                </span>
+              ) : null}
               <span className="ml-auto text-[10px] text-mute">
                 {thread.messages.length} message{thread.messages.length === 1 ? '' : 's'}
               </span>

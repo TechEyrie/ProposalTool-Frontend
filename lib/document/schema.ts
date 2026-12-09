@@ -140,6 +140,8 @@ export type CommentThread = {
   y: number;
   blockId?: string;
   resolved?: boolean;
+  /** Who started the thread. Client notes are shown back on the share link. */
+  from?: 'studio' | 'client';
   messages: CommentMessage[];
 };
 

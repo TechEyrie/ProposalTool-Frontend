@@ -12,6 +12,7 @@ import {
   MessageSquare,
   Plus,
   Trash2,
+  Trophy,
   UserPlus,
   Users,
 } from 'lucide-react';
@@ -48,9 +49,18 @@ export default function DashboardPage() {
     enabled: Boolean(active?.id),
   });
 
-  const proposals = useQuery<{ proposals: ProposalRow[] }, ApiError>({
+  const proposals = useQuery<{ proposals: ProposalRow[]; total: number }, ApiError>({
     queryKey: ['proposals', active?.id],
-    queryFn: () => api<{ proposals: ProposalRow[] }>(`/workspaces/${active!.id}/proposals`),
+    queryFn: () =>
+      api<{ proposals: ProposalRow[]; total: number }>(
+        `/workspaces/${active!.id}/proposals?limit=6`,
+      ),
+    enabled: Boolean(active?.id),
+  });
+
+  const stats = useQuery<WorkspaceStats, ApiError>({
+    queryKey: ['stats', active?.id],
+    queryFn: () => api<WorkspaceStats>(`/workspaces/${active!.id}/stats`),
     enabled: Boolean(active?.id),
   });
 
@@ -67,7 +77,6 @@ export default function DashboardPage() {
   const allProposals = proposals.data?.proposals ?? [];
   const recent = allProposals.slice(0, 4);
   const latest = allProposals[0];
-  const needsAttention = allProposals.filter((entry) => entry.review?.outcome === 'changes_requested');
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['workspace', active?.id] });
 
@@ -136,27 +145,43 @@ export default function DashboardPage() {
         ) : null}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={<FileText className="size-4" />}
           label="Proposals"
-          value={proposals.data ? String(allProposals.length) : '—'}
+          value={proposals.data ? String(proposals.data.total) : '—'}
           note={latest ? `Last edited ${relativeTime(latest.updatedAt)}` : 'Nothing written yet'}
         />
         <StatCard
-          icon={<Users className="size-4" />}
-          label="Members"
-          value={String(members.length || '—')}
-          note={invites.length ? `${invites.length} invitation pending` : 'Everyone has accepted'}
-        />
-        <StatCard
           icon={<MessageSquare className="size-4" />}
-          label="Client notes"
-          value={allProposals.some((entry) => entry.review) ? String(needsAttention.length) : '—'}
+          label="Changes requested"
+          value={stats.data ? String(stats.data.changesRequested) : '—'}
           note={
-            needsAttention.length
+            (stats.data?.changesRequested ?? 0) > 0
               ? 'Changes requested — open the proposal'
               : 'No changes requested'
+          }
+        />
+        <StatCard
+          icon={<Trophy className="size-4" />}
+          label="Win rate"
+          value={stats.data?.winRate != null ? `${stats.data.winRate}%` : '—'}
+          note={
+            stats.data
+              ? `${stats.data.won} won · ${stats.data.lost} lost`
+              : 'Mark a proposal won or lost'
+          }
+        />
+        <StatCard
+          icon={<Users className="size-4" />}
+          label="Awaiting reply"
+          value={stats.data ? String(stats.data.awaitingReply) : '—'}
+          note={
+            stats.data?.avgDaysToVerdict == null
+              ? 'No replies yet'
+              : stats.data.avgDaysToVerdict < 1
+                ? 'Verdicts usually come back the same day'
+                : `A verdict takes about ${stats.data.avgDaysToVerdict} days`
           }
         />
       </div>
@@ -245,6 +270,7 @@ export default function DashboardPage() {
                   <ProposalActivity
                     review={entry.review}
                     share={entry.share ?? null}
+                    outcome={entry.outcome ?? null}
                     className="sm:shrink-0 sm:justify-end"
                   />
                   <ArrowRight className="hidden size-3.5 shrink-0 text-mute sm:block" />
@@ -394,7 +420,7 @@ export default function DashboardPage() {
                 <li key={entry.id} className="flex items-center gap-2.5 py-2 first:pt-0">
                   <span className="size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden />
                   <p className="min-w-0 flex-1 truncate text-[12.5px] text-ink-soft">
-                    <span className="font-medium text-ink">{entry.actor}</span> {activityLabel(entry)}
+                    <span className="font-medium text-ink">{activityActor(entry)}</span> {activityLabel(entry)}
                   </p>
                   <span className="shrink-0 text-[12px] text-mute">{relativeTime(entry.createdAt)}</span>
                 </li>
@@ -416,6 +442,21 @@ type ProposalRow = {
   updatedAt: string;
   review: ProposalReview;
   share?: ProposalShare;
+  outcome?: 'won' | 'lost' | null;
+};
+
+type WorkspaceStats = {
+  proposals: number;
+  shared: number;
+  opened: number;
+  decided: number;
+  approved: number;
+  changesRequested: number;
+  awaitingReply: number;
+  won: number;
+  lost: number;
+  winRate: number | null;
+  avgDaysToVerdict: number | null;
 };
 
 type ActivityRow = {
@@ -435,6 +476,11 @@ const ACTIVITY_LABEL: Record<string, string> = {
   'proposal.share.revoked': 'revoked a share link',
   'proposal.bulk.archive': 'archived several proposals',
   'proposal.bulk.restore': 'restored several proposals',
+  'proposal.outcome': 'closed a proposal',
+  'share.viewed': 'opened a shared proposal',
+  'share.decided': 'answered a shared proposal',
+  'share.comment': 'left a note on a shared proposal',
+  'workspace.exported': 'exported the workspace data',
   'workspace.created': 'created this workspace',
   'workspace.updated': 'updated the workspace',
   'member.invited': 'invited a collaborator',
@@ -442,6 +488,13 @@ const ACTIVITY_LABEL: Record<string, string> = {
   'member.removed': 'removed a member',
   'invite.revoked': 'revoked an invitation',
 };
+
+/** Client events have no account: the name on the note or the link is the actor. */
+function activityActor(entry: ActivityRow): string {
+  if (entry.actor && entry.actor !== 'System') return entry.actor;
+  const name = entry.meta?.name;
+  return typeof name === 'string' && name ? name : entry.actor;
+}
 
 function activityLabel(entry: ActivityRow): string {
   const known = ACTIVITY_LABEL[entry.action];
