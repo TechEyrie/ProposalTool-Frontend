@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    name: Web — typecheck, lint, tests, templates
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      # Both repos sit side by side: scripts/verify-templates.mts imports
+      # `../../backend/src/document/schema` so the API checkout must be a sibling.
+      - uses: actions/checkout@v4
+        with:
+          path: frontend
+      - uses: actions/checkout@v4
+        with:
+          repository: TechEyrie/ProposalTool-Backend
+          path: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Verify the template library
+        run: |
+          npm --prefix ../backend ci
+          npx --yes tsx@4.19.2 scripts/verify-templates.mts
+
+  # The end-to-end suite stays local: it needs a live MongoDB (Atlas) instance,
+  # ImageKit and OpenRouter keys, and two running servers. Run it with
+  #   npm run test:e2e
