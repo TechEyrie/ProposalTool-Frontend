@@ -35,6 +35,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const signOut = useSignOut();
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [newWorkspaceOpen, setNewWorkspaceOpen] = useState(false);
+  // The proposal editor owns the whole viewport on a phone; a tab bar there
+  // would sit on top of the canvas. It keeps its own back button instead.
+  const inEditor = /^\/dashboard\/proposals\/[^/]+$/.test(pathname);
 
   return (
     <div className="flex min-h-dvh bg-paper">
@@ -106,7 +109,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Avatar name={me?.name ?? 'You'} color={me?.avatarColor} size={28} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[12.5px] font-medium text-ink">{me?.name ?? '—'}</p>
-              <p className="truncate text-[11px] text-mute">{me?.email}</p>
+              <p className="truncate text-[12px] text-mute">{me?.email}</p>
             </div>
             <button
               onClick={() => signOut.mutate()}
@@ -126,7 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="flex min-w-0 items-center gap-2">
             <span className="truncate text-[14px] font-medium text-ink">{active?.name ?? 'No workspace'}</span>
             {active ? (
-              <span className="rounded-full border border-line px-2 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-mute">
+              <span className="rounded-full border border-line px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-mute">
                 {ROLE_LABEL[active.role]}
               </span>
             ) : null}
@@ -134,17 +137,59 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="ml-auto flex items-center gap-2">
             {me && !me.emailVerified ? (
-              <span className="hidden rounded-full bg-amber/10 px-2.5 py-1 text-[11px] font-medium text-amber sm:block">
+              <span className="hidden rounded-full bg-amber/10 px-2.5 py-1 text-[12px] font-medium text-amber sm:block">
                 Email not confirmed
               </span>
             ) : null}
-            <Link href="/dashboard/settings" className="md:hidden">
+            <Link
+              href="/dashboard/proposals?new=1"
+              aria-label="New proposal"
+              title="New proposal"
+              className="grid size-8 place-items-center rounded-full bg-accent text-paper md:hidden"
+            >
+              <Plus className="size-4" />
+            </Link>
+            <Link href="/dashboard/settings" className="md:hidden" aria-label="Settings">
               <Avatar name={me?.name ?? 'You'} color={me?.avatarColor} size={28} />
             </Link>
           </div>
         </header>
 
-        <main className="min-w-0 flex-1 px-4 py-6 md:px-7 md:py-8">{children}</main>
+        <main
+          className={clsx(
+            'min-w-0 flex-1 px-4 pt-6 md:px-7 md:py-8',
+            inEditor ? 'pb-0' : 'pb-24',
+          )}
+        >
+          {children}
+        </main>
+
+        {/* Phones get the same destinations as the sidebar, thumb-height. */}
+        <nav
+          aria-label="Primary"
+          className={clsx(
+            'fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden',
+            inEditor ? 'hidden' : 'flex',
+          )}
+        >
+          {NAV.map((item) => {
+            const current = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current ? 'page' : undefined}
+                className={clsx(
+                  'flex flex-1 flex-col items-center gap-1 py-2.5 text-[12px] font-medium transition-colors',
+                  current ? 'text-accent' : 'text-mute hover:text-ink',
+                )}
+              >
+                <item.icon className="size-[19px]" />
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
 
       <NewWorkspaceModal open={newWorkspaceOpen} onClose={() => setNewWorkspaceOpen(false)} />
@@ -205,7 +250,7 @@ function WorkspaceSwitcher({
           <span className="block truncate text-[13px] font-medium text-ink">
             {active?.name ?? 'Select workspace'}
           </span>
-          <span className="block truncate text-[10.5px] text-mute">
+          <span className="block truncate text-[12px] text-mute">
             {workspaces.length} workspace{workspaces.length === 1 ? '' : 's'}
           </span>
         </span>

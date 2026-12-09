@@ -11,7 +11,14 @@ type ShareRow = {
   createdAt: string;
   expiresAt: string | null;
   viewCount: number;
+  firstViewedAt: string | null;
   lastViewedAt: string | null;
+  review: {
+    outcome: 'approved' | 'changes_requested';
+    reviewedAt: string;
+    feedback: string;
+    name: string;
+  } | null;
 };
 
 const EXPIRY_OPTIONS: { label: string; value: number | null }[] = [
@@ -103,7 +110,7 @@ export function ShareModal({
     >
       {canEdit ? (
         <div className="flex flex-wrap items-end gap-2 rounded-[10px] border border-line bg-desk/30 p-3">
-          <label className="flex-1 text-[11px] font-medium uppercase tracking-[0.14em] text-mute">
+          <label className="flex-1 text-[12px] font-medium uppercase tracking-[0.14em] text-mute">
             Expiry
             <select
               value={days === null ? 'never' : String(days)}
@@ -131,27 +138,28 @@ export function ShareModal({
 
       {created ? (
         <div className="mt-3 rounded-[10px] border border-accent/30 bg-accent/[0.06] p-3">
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8f3220]">New link</p>
+          <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#8f3220]">New link</p>
           <div className="mt-1.5 flex gap-1.5">
             <input
               readOnly
               value={created.url}
               aria-label="Share link"
               onFocus={(event) => event.currentTarget.select()}
-              className="min-w-0 flex-1 rounded-[7px] border border-line bg-paper px-2 py-1.5 text-[11.5px] text-ink"
+              className="min-w-0 flex-1 rounded-[7px] border border-line bg-paper px-2 py-1.5 text-[12px] text-ink"
             />
             <Button size="sm" variant="secondary" icon={<Copy className="size-3.5" />} onClick={() => copyLink(created.url)}>
               {copied ? 'Copied' : 'Copy'}
             </Button>
           </div>
-          <p className="mt-1.5 text-[11px] text-mute">
-            This is the only time the full link is shown — store it somewhere if you need it again.
+          <p className="mt-1.5 text-[12px] text-mute">
+            The link is private. The client can approve the proposal or ask for changes from it, and you see
+            their answer here.
           </p>
         </div>
       ) : null}
 
       <div className="mt-4">
-        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-mute">Active links</p>
+        <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">Active links</p>
         {shares.isPending ? (
           <div className="flex justify-center py-6">
             <Spinner className="text-mute" />
@@ -163,15 +171,36 @@ export function ShareModal({
                 key={share.id}
                 className="flex items-center justify-between gap-2 rounded-[8px] border border-line px-2.5 py-2"
               >
-                <div className="min-w-0 text-[11.5px] text-mute">
-                  <p className="text-ink">
-                    Created {relativeTime(share.createdAt)} ·{' '}
-                    <span className="tabular-nums">{share.viewCount}</span>{' '}
-                    {share.viewCount === 1 ? 'view' : 'views'}
+                <div className="min-w-0 text-[12.5px] text-mute">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink">
+                    <span>
+                      Created {relativeTime(share.createdAt)} ·{' '}
+                      <span className="tabular-nums">{share.viewCount}</span>{' '}
+                      {share.viewCount === 1 ? 'open' : 'opens'}
+                    </span>
+                    {share.review ? (
+                      <span
+                        className={
+                          share.review.outcome === 'approved'
+                            ? 'rounded-full bg-sage/10 px-2 py-0.5 text-[12px] font-medium text-sage'
+                            : 'rounded-full bg-amber/10 px-2 py-0.5 text-[12px] font-medium text-amber'
+                        }
+                        title={share.review.feedback || undefined}
+                      >
+                        {share.review.outcome === 'approved' ? 'Approved' : 'Changes requested'}
+                        {share.review.name ? ` · ${share.review.name}` : ''}
+                      </span>
+                    ) : null}
+                  </p>
+                  <p className="mt-0.5">
+                    {share.firstViewedAt
+                      ? `First opened ${relativeTime(share.firstViewedAt)}`
+                      : 'Not opened yet'}
+                    {share.lastViewedAt ? ` · last opened ${relativeTime(share.lastViewedAt)}` : ''}
                   </p>
                   <p className="mt-0.5">
                     {share.expiresAt ? `Expires ${new Date(share.expiresAt).toLocaleDateString()}` : 'No expiry'}
-                    {share.lastViewedAt ? ` · last opened ${relativeTime(share.lastViewedAt)}` : ''}
+                    {share.review ? ` · answered ${relativeTime(share.review.reviewedAt)}` : ''}
                   </p>
                 </div>
                 {canEdit ? (
@@ -188,7 +217,7 @@ export function ShareModal({
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-[12px] text-mute">No links yet.</p>
+          <p className="mt-2 text-[13px] text-mute">No links yet.</p>
         )}
       </div>
     </Modal>

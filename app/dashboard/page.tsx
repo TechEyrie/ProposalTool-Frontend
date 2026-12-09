@@ -2,11 +2,25 @@
 
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { FileText, Mail, MailPlus, ShieldCheck, Trash2, UserPlus, Users } from 'lucide-react';
+import Link from 'next/link';
+import clsx from 'clsx';
+import {
+  ArrowRight,
+  CircleAlert,
+  FileText,
+  Mail,
+  MailPlus,
+  MessageSquare,
+  Plus,
+  Trash2,
+  UserPlus,
+  Users,
+} from 'lucide-react';
 import {
   Avatar,
   Badge,
   Button,
+  buttonClass,
   Card,
   EmptyState,
   Field,
@@ -34,9 +48,9 @@ export default function DashboardPage() {
     enabled: Boolean(active?.id),
   });
 
-  const proposals = useQuery<{ proposals: { id: string }[] }, ApiError>({
+  const proposals = useQuery<{ proposals: ProposalRow[] }, ApiError>({
     queryKey: ['proposals', active?.id],
-    queryFn: () => api<{ proposals: { id: string }[] }>(`/workspaces/${active!.id}/proposals`),
+    queryFn: () => api<{ proposals: ProposalRow[] }>(`/workspaces/${active!.id}/proposals`),
     enabled: Boolean(active?.id),
   });
 
@@ -47,8 +61,13 @@ export default function DashboardPage() {
   });
 
   const canManage = active ? active.role === 'owner' || active.role === 'admin' : false;
+  const canEdit = Boolean(active && (active.role === 'owner' || active.role === 'admin' || active.role === 'editor'));
   const members = detail.data?.members ?? [];
   const invites = detail.data?.invites ?? [];
+  const allProposals = proposals.data?.proposals ?? [];
+  const recent = allProposals.slice(0, 4);
+  const latest = allProposals[0];
+  const needsAttention = allProposals.filter((entry) => entry.review?.outcome === 'changes_requested');
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['workspace', active?.id] });
 
@@ -95,17 +114,25 @@ export default function DashboardPage() {
     <div className="mx-auto max-w-[1080px] space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-mute">Workspace</p>
+          <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-mute">Workspace</p>
           <h1 className="mt-1.5 font-display text-[30px] leading-tight text-ink">{active.name}</h1>
           <p className="mt-1 text-[13.5px] text-ink-soft">
             {detail.data ? `${members.length} member${members.length === 1 ? '' : 's'}` : 'Loading…'} ·{' '}
             {ROLE_LABEL[active.role]} access
           </p>
         </div>
-        {canManage ? (
-          <Button icon={<UserPlus className="size-4" />} onClick={() => setInviteOpen(true)}>
-            Invite people
-          </Button>
+        {canEdit ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/dashboard/proposals?new=1" className={buttonClass()}>
+              <Plus className="size-4" />
+              New proposal
+            </Link>
+            {canManage ? (
+              <Button variant="secondary" icon={<UserPlus className="size-4" />} onClick={() => setInviteOpen(true)}>
+                Invite people
+              </Button>
+            ) : null}
+          </div>
         ) : null}
       </div>
 
@@ -113,8 +140,8 @@ export default function DashboardPage() {
         <StatCard
           icon={<FileText className="size-4" />}
           label="Proposals"
-          value={proposals.data ? String(proposals.data.proposals.length) : '—'}
-          note="A4 documents, exporting on demand"
+          value={proposals.data ? String(allProposals.length) : '—'}
+          note={latest ? `Last edited ${relativeTime(latest.updatedAt)}` : 'Nothing written yet'}
         />
         <StatCard
           icon={<Users className="size-4" />}
@@ -123,15 +150,120 @@ export default function DashboardPage() {
           note={invites.length ? `${invites.length} invitation pending` : 'Everyone has accepted'}
         />
         <StatCard
-          icon={<ShieldCheck className="size-4" />}
-          label="Plan"
-          value="Free"
-          note="5 workspaces, unlimited documents"
+          icon={<MessageSquare className="size-4" />}
+          label="Client notes"
+          value={allProposals.some((entry) => entry.review) ? String(needsAttention.length) : '—'}
+          note={
+            needsAttention.length
+              ? 'Changes requested — open the proposal'
+              : 'No changes requested'
+          }
         />
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1.35fr_1fr]">
+      {proposals.isPending ? (
+        <div className="flex justify-center py-14">
+          <Spinner className="text-mute" />
+        </div>
+      ) : proposals.isError ? (
         <Card className="p-5">
+          <EmptyState
+            icon={<CircleAlert className="size-5" />}
+            title="We could not load your proposals"
+            description="The server did not answer. Your work is safe — try again in a moment."
+            action={
+              <Button size="sm" onClick={() => proposals.refetch()}>
+                Try again
+              </Button>
+            }
+          />
+        </Card>
+      ) : allProposals.length === 0 ? (
+        <Card className="overflow-hidden">
+          <div className="border-b border-line/70 bg-desk/30 px-6 py-7">
+            <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">Start here</p>
+            <h2 className="mt-2 font-display text-[24px] leading-tight text-ink">
+              Your first proposal is one page away.
+            </h2>
+            <p className="mt-1.5 max-w-[52ch] text-[14px] leading-relaxed text-ink-soft">
+              Pick a template, answer a few questions, or bring an existing PDF. Everything lands on an
+              A4 page you can edit line by line and print exactly as it looks.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link href="/dashboard/proposals?new=1" className={buttonClass()}>
+                Start from a template
+              </Link>
+              <Link href="/dashboard/proposals?import=1" className={buttonClass('secondary')}>
+                Import a PDF
+              </Link>
+              <Link href="/dashboard/proposals?guided=1" className={buttonClass('ghost')}>
+                Answer a guided form
+              </Link>
+            </div>
+          </div>
+          <div className="grid gap-4 px-6 py-5 sm:grid-cols-3">
+            {[
+              ['01', 'Pick a starting page', 'Studio templates, from a one-page quote to a full rebrand.'],
+              ['02', 'Make it yours', 'Edit every line on the canvas, or ask the assistant to do it.'],
+              ['03', 'Send and print', 'Share a read-only link, then export a text-selectable PDF.'],
+            ].map(([step, title, body]) => (
+              <div key={step}>
+                <span className="font-display text-[13px] text-accent">{step}</span>
+                <p className="mt-1 text-[13px] font-medium text-ink">{title}</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-mute">{body}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      ) : (
+        <Card className="p-5">
+          <SectionHeading
+            title="Your proposals"
+            description="Pick up where you left off."
+            action={
+              <Link
+                href="/dashboard/proposals"
+                className="inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:underline"
+              >
+                All proposals <ArrowRight className="size-3.5" />
+              </Link>
+            }
+          />
+          <ul className="mt-3 divide-y divide-line/70">
+            {recent.map((entry) => (
+              <li key={entry.id}>
+                <Link
+                  href={`/dashboard/proposals/${entry.id}`}
+                  className="flex items-center gap-3 rounded-[8px] px-1 py-3 transition hover:bg-ink/[0.03]"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] font-medium text-ink">{entry.title}</p>
+                    <p className="mt-0.5 truncate text-[12.5px] text-mute">
+                      {entry.client || 'No client'} · edited {relativeTime(entry.updatedAt)}
+                    </p>
+                  </div>
+                  {entry.review ? (
+                    <span
+                      className={clsx(
+                        'shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium',
+                        entry.review.outcome === 'approved'
+                          ? 'bg-sage/10 text-sage'
+                          : 'bg-amber/10 text-amber',
+                      )}
+                    >
+                      {entry.review.outcome === 'approved' ? 'Approved' : 'Changes requested'}
+                    </span>
+                  ) : null}
+                  <ArrowRight className="size-3.5 shrink-0 text-mute" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <Card className="min-w-0 p-5">
           <SectionHeading
             title="Team"
             description="Owners and admins manage the workspace; editors write; viewers read."
@@ -157,7 +289,7 @@ export default function DashboardPage() {
                     <p className="flex items-center gap-1.5 truncate text-[13.5px] font-medium text-ink">
                       {member.name}
                       {member.userId === me?.id ? (
-                        <span className="text-[10.5px] font-normal text-mute">(you)</span>
+                        <span className="text-[12px] font-normal text-mute">(you)</span>
                       ) : null}
                     </p>
                     <p className="truncate text-[12px] text-mute">{member.email}</p>
@@ -196,7 +328,7 @@ export default function DashboardPage() {
           </div>
         </Card>
 
-        <Card className="p-5">
+        <Card className="min-w-0 p-5">
           <SectionHeading title="Pending invitations" description="Links expire after seven days." />
 
           <div className="mt-4 space-y-2">
@@ -219,7 +351,7 @@ export default function DashboardPage() {
                   <MailPlus className="size-4 shrink-0 text-mute" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12.5px] font-medium text-ink">{invite.email}</p>
-                    <p className="text-[11px] text-mute">
+                    <p className="text-[12px] text-mute">
                       {ROLE_LABEL[invite.role]} · invited {relativeTime(invite.createdAt)}
                     </p>
                   </div>
@@ -271,7 +403,7 @@ export default function DashboardPage() {
                   <p className="min-w-0 flex-1 truncate text-[12.5px] text-ink-soft">
                     <span className="font-medium text-ink">{entry.actor}</span> {activityLabel(entry)}
                   </p>
-                  <span className="shrink-0 text-[11px] text-mute">{relativeTime(entry.createdAt)}</span>
+                  <span className="shrink-0 text-[12px] text-mute">{relativeTime(entry.createdAt)}</span>
                 </li>
               ))}
             </ul>
@@ -279,29 +411,18 @@ export default function DashboardPage() {
         </div>
       </Card>
 
-      <Card className="p-5">
-        <SectionHeading
-          title="How this workspace works"
-          description="Everything below runs on the page you are looking at — there is no separate render step."
-        />
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {[
-            ['Assistant edits', 'Ask in the editor rail. Each turn is one revision you can undo whole.'],
-            ['A4 canvas', 'Pages are measured in the browser and edited block by block.'],
-            ['PDF out', 'Print the pages you see. Nothing stored, nothing converted.'],
-          ].map(([title, body]) => (
-            <div key={title} className="rounded-[12px] border border-line/80 bg-desk/30 p-4">
-              <p className="text-[12.5px] font-medium text-ink">{title}</p>
-              <p className="mt-1 text-[12px] leading-relaxed text-mute">{body}</p>
-            </div>
-          ))}
-        </div>
-      </Card>
-
       <InviteModal open={inviteOpen} onClose={() => setInviteOpen(false)} onInvited={invalidate} />
     </div>
   );
 }
+
+type ProposalRow = {
+  id: string;
+  title: string;
+  client: string;
+  updatedAt: string;
+  review: { outcome: 'approved' | 'changes_requested'; reviewedAt: string; feedback: string; name: string } | null;
+};
 
 type ActivityRow = {
   id: string;
@@ -350,10 +471,12 @@ function StatCard({
     <Card className="p-4">
       <div className="flex items-center gap-2 text-mute">
         {icon}
-        <span className="text-[11px] font-medium uppercase tracking-[0.14em]">{label}</span>
+        <span className="text-[12px] font-medium uppercase tracking-[0.14em]">{label}</span>
       </div>
-      <p className="mt-2.5 font-display text-[26px] leading-none text-ink">{value}</p>
-      <p className="mt-1.5 text-[11.5px] text-mute">{note}</p>
+      <p className="mt-2.5 text-[26px] font-medium tabular-nums leading-none tracking-[-0.02em] text-ink">
+        {value}
+      </p>
+      <p className="mt-1.5 text-[12.5px] text-mute">{note}</p>
     </Card>
   );
 }
@@ -444,10 +567,10 @@ function InviteModal({
 
         {devLink ? (
           <div className="rounded-[10px] border border-line bg-desk/40 p-3">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-mute">Development link</p>
+            <p className="text-[12px] font-medium uppercase tracking-wide text-mute">Development link</p>
             <a
               href={devLink}
-              className="mt-1 block break-all text-[11.5px] text-accent underline-offset-2 hover:underline"
+              className="mt-1 block break-all text-[12px] text-accent underline-offset-2 hover:underline"
             >
               {devLink}
             </a>

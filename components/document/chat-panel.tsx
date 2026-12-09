@@ -20,6 +20,7 @@ import {
   undoChange,
   type ChangeNote,
   type ChatHistoryEntry,
+  type EditorSelection,
   type Quota,
 } from '@/lib/document/chat';
 
@@ -62,6 +63,8 @@ export function ChatPanel({
   onPreview,
   onApply,
   prepare,
+  selection,
+  onSelectionUsed,
   onClose,
 }: {
   workspaceId: string;
@@ -71,6 +74,9 @@ export function ChatPanel({
   onApply: (doc: Doc, revision: number) => void;
   /** Saves local edits first and returns the revision the turn must start from. */
   prepare: () => Promise<number>;
+  /** What the author has selected on the page, if anything. */
+  selection?: EditorSelection | null;
+  onSelectionUsed?: () => void;
   onClose?: () => void;
 }) {
   const toast = useToast();
@@ -136,7 +142,7 @@ export function ChatPanel({
       setInput('');
       setBusy(true);
       onBusyChange(true);
-      setStatus('Reading the document');
+      setStatus(selection ? 'Formatting your selection' : 'Reading the document');
 
       const controller = new AbortController();
       abortRef.current = controller;
@@ -144,6 +150,8 @@ export function ChatPanel({
       try {
         // Any unsaved typing must reach the server before the model reads it.
         const startRevision = await prepare();
+        // The selection belongs to this message; a later turn must not reuse it.
+        if (selection) onSelectionUsed?.();
 
         await streamTurn({
           workspaceId,
@@ -151,6 +159,7 @@ export function ChatPanel({
           message,
           revision: startRevision,
           history,
+          selection,
           signal: controller.signal,
           handlers: {
             onMeta: (meta) => setQuota(meta.quota),
@@ -199,7 +208,19 @@ export function ChatPanel({
         setStatus('');
       }
     },
-    [busy, onApply, onBusyChange, onPreview, patchMessage, prepare, proposalId, toast, workspaceId],
+    [
+      busy,
+      onApply,
+      onBusyChange,
+      onPreview,
+      onSelectionUsed,
+      patchMessage,
+      prepare,
+      proposalId,
+      selection,
+      toast,
+      workspaceId,
+    ],
   );
 
   const stop = useCallback(() => {
@@ -285,7 +306,7 @@ export function ChatPanel({
                     key={suggestion}
                     onClick={() => void send(suggestion)}
                     disabled={busy || configured === false}
-                    className="w-full rounded-[8px] border border-white/10 bg-white/[0.03] px-2.5 py-2 text-left text-[11.5px] leading-snug text-paper/65 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-paper/90 disabled:opacity-40"
+                    className="w-full rounded-[8px] border border-white/10 bg-white/[0.03] px-2.5 py-2 text-left text-[12px] leading-snug text-paper/65 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-paper/90 disabled:opacity-40"
                   >
                     {suggestion}
                   </button>
@@ -310,7 +331,7 @@ export function ChatPanel({
                       {message.pending && !message.text ? <span className="animate-blink">▍</span> : null}
                     </p>
                   ) : message.pending ? (
-                    <p className="flex items-center gap-2 text-[11.5px] text-paper/45">
+                    <p className="flex items-center gap-2 text-[12px] text-paper/45">
                       <Loader2 className="size-3 animate-spin" />
                       {status || 'Thinking'}
                     </p>
@@ -348,7 +369,7 @@ export function ChatPanel({
                       <p className="text-[9px] font-medium uppercase tracking-wide text-[#E9B5A5]">
                         {message.turn.undone ? 'Undone' : 'Page updated'}
                       </p>
-                      <p className="mt-1 text-[11.5px] leading-snug text-paper/80">{message.turn.summary}</p>
+                      <p className="mt-1 text-[12px] leading-snug text-paper/80">{message.turn.summary}</p>
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <span className="text-[10px] text-paper/40">
                           {message.turn.changes.length} change{message.turn.changes.length === 1 ? '' : 's'}
@@ -357,7 +378,7 @@ export function ChatPanel({
                           <button
                             onClick={() => void undo(message)}
                             disabled={undoing === message.id}
-                            className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#E9B5A5] transition hover:text-paper disabled:opacity-50"
+                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#E9B5A5] transition hover:text-paper disabled:opacity-50"
                           >
                             {undoing === message.id ? (
                               <Loader2 className="size-3 animate-spin" />
@@ -370,17 +391,17 @@ export function ChatPanel({
                       </div>
                     </div>
                   ) : !message.pending && message.turn && !message.turn.changed ? (
-                    <p className="text-[11px] text-paper/40">No page changes were needed.</p>
+                    <p className="text-[12px] text-paper/40">No page changes were needed.</p>
                   ) : null}
 
                   {message.stopped ? (
-                    <p className="flex items-center gap-1.5 text-[11px] text-paper/40">
+                    <p className="flex items-center gap-1.5 text-[12px] text-paper/40">
                       <Square className="size-2.5" /> Stopped before saving.
                     </p>
                   ) : null}
 
                   {message.error ? (
-                    <p className="flex items-start gap-1.5 rounded-[8px] border border-[#c8695a]/35 bg-[#c8695a]/10 px-2 py-1.5 text-[11px] leading-snug text-[#f0b3a8]">
+                    <p className="flex items-start gap-1.5 rounded-[8px] border border-[#c8695a]/35 bg-[#c8695a]/10 px-2 py-1.5 text-[12px] leading-snug text-[#f0b3a8]">
                       <CircleAlert className="mt-px size-3 shrink-0" />
                       {message.error}
                     </p>
@@ -390,7 +411,7 @@ export function ChatPanel({
             )}
 
             {busy && status ? (
-              <p className="flex items-center gap-2 text-[11px] text-paper/40">
+              <p className="flex items-center gap-2 text-[12px] text-paper/40">
                 <Loader2 className="size-3 animate-spin" />
                 {status}
               </p>
@@ -400,8 +421,18 @@ export function ChatPanel({
       </div>
 
       <div className="border-t border-white/10 p-3">
+        {selection && !busy ? (
+          <p
+            data-testid="assistant-selection"
+            className="mb-2 flex items-center gap-1.5 truncate rounded-[8px] border border-white/12 bg-white/[0.04] px-2 py-1 text-[12px] text-paper/60"
+            title={selection.text}
+          >
+            <span className="shrink-0 text-paper/40">Selection</span>
+            <span className="truncate text-paper/80">“{selection.text}”</span>
+          </p>
+        ) : null}
         {configured === false ? (
-          <p className="mb-2 rounded-[8px] border border-[#c9a15a]/30 bg-[#c9a15a]/10 px-2 py-1.5 text-[10.5px] leading-snug text-[#e7cf9f]">
+          <p className="mb-2 rounded-[8px] border border-[#c9a15a]/30 bg-[#c9a15a]/10 px-2 py-1.5 text-[12px] leading-snug text-[#e7cf9f]">
             The assistant is not configured. Add <code className="font-mono">OPENROUTER_API_KEY</code> to the backend
             environment, then restart the API.
           </p>
@@ -441,7 +472,7 @@ export function ChatPanel({
             {busy ? <Square className="size-3.5" /> : <ArrowUp className="size-3.5" />}
           </button>
         </div>
-        <p className="mt-2 text-center text-[10px] text-paper/30">
+        <p className="mt-2 text-center text-[12px] text-paper/45">
           Enter to send · Shift+Enter for a new line · Undo applies to the whole turn
         </p>
       </div>

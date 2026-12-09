@@ -44,17 +44,20 @@ function expectPages(doc: Doc): number {
 /** Opens a proposal, recovering from the workspace gate stalling on a hard nav. */
 async function openEditor(page: Page, id: string): Promise<void> {
   await page.goto(`${BASE}/dashboard/proposals/${id}`, { waitUntil: 'domcontentloaded' });
+  // The gate waits on /me and the proposal fetch, and the database is remote:
+  // a cold list query of a few seconds must not read as a broken editor.
   try {
-    await page.locator('.doc-page[data-doc-page]').first().waitFor({ timeout: 12_000 });
+    await page.locator('.doc-page[data-doc-page]').first().waitFor({ timeout: 30_000 });
   } catch {
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('.doc-page[data-doc-page]').first().waitFor({ timeout: 25_000 });
+    await page.locator('.doc-page[data-doc-page]').first().waitFor({ timeout: 60_000 });
   }
   await page.waitForTimeout(500);
 }
 
 async function measurePages(page: Page) {
-  return page.$$eval('.doc-page[data-doc-page]', (nodes) =>
+  // The editor also renders a hidden measuring page; only the real pages count.
+  return page.$$eval('.doc-page[data-doc-page]:not([data-export-skip])', (nodes) =>
     nodes.map((node) => {
       const el = node as HTMLElement;
       const flow = el.querySelector('.doc-flow') as HTMLElement | null;
@@ -332,18 +335,20 @@ async function editorSpec(browser: Awaited<ReturnType<typeof launch>>) {
 
   // Theme change through the theme panel, then verify it persisted on the doc.
   await page.getByRole('button', { name: /theme/i }).first().click();
-  const pageNumbers = page.locator('label:has-text("Page numbers") input[type="checkbox"]');
-  const before = await pageNumbers.isChecked();
-  await pageNumbers.click();
+  // Page numbers are a style choice now: "2 / 9" or none.
+  const pageNumbers = page.getByLabel('Page number style');
+  await pageNumbers.waitFor({ timeout: 15_000 });
+  const before = await pageNumbers.inputValue();
+  await pageNumbers.selectOption(before === 'none' ? 'x-of-y' : 'none');
   await page.waitForTimeout(600);
-  const toggled = await pageNumbers.isChecked();
+  const toggled = await pageNumbers.inputValue();
   await page.getByText('Saved', { exact: true }).first().waitFor({ timeout: 12_000 }).catch(() => null);
   await page.waitForTimeout(800);
   const fresh = await ownerApi.json<{ proposal: { doc: Doc } }>(`/workspaces/${workspaceId}/proposals/${row.id}`);
   record(
     'editor',
     'theme panel writes to the document',
-    toggled === !before && fresh.proposal.doc.theme.pageNumbers === toggled,
+    toggled !== before && fresh.proposal.doc.theme.pageNumbers === (toggled !== 'none'),
     `checkbox ${before}→${toggled} · saved ${fresh.proposal.doc.theme.pageNumbers}`,
   );
 
@@ -549,11 +554,27 @@ async function importSpec(browser: Awaited<ReturnType<typeof launch>>) {
 async function exportSpec(browser: Awaited<ReturnType<typeof launch>>) {
   const context = await contextFor(browser, ownerApi);
   const page = await openPage(context);
-  const row = seeded.find((entry) => entry.template === 'saqrih')!;
+  // A document whose sections all fit: the layout matrix owns the page-count
+  // contract, this spec owns the exporter and the checklist in front of it.
+  const row = seeded.find((entry) => entry.template === 'service')!;
 
   await openEditor(page, row.id);
+  await page.waitForTimeout(1500);
 
   await page.getByRole('button', { name: /export pdf/i }).click();
+
+  // The pre-flight checklist is the last stop before the print dialog.
+  const preflight = page.getByRole('dialog');
+  await preflight.waitFor({ timeout: 10_000 });
+  const checklist = await preflight.innerText();
+  const claimedPages = Number(/(\d+)\s+pages?/i.exec(checklist)?.[1] ?? 0);
+  record(
+    'export',
+    'pre-flight counts the pages and names the print settings',
+    claimedPages === row.pages && checklist.includes('Background graphics') && checklist.includes('A4'),
+    `${claimedPages}/${row.pages} pages`,
+  );
+  await preflight.getByRole('button', { name: /print \/ save as pdf/i }).click();
 
   // The exporter clones the pages into a print frame; that frame is the PDF.
   let html = '';
@@ -839,7 +860,7 @@ async function historySpec(browser: Awaited<ReturnType<typeof launch>>) {
 /* --------------------------------------------------------------- 14. share */
 
 async function shareSpec(browser: Awaited<ReturnType<typeof launch>>) {
-  const row = seeded.find((entry) => entry.template === 'saqrih')!;
+  const row = seeded.find((entry) => entry.template === 'service')!;
   const base = `/workspaces/${workspaceId}/proposals/${row.id}`;
   const created = await ownerApi.json<{ share: { id: string; token: string } }>(`${base}/shares`, {
     method: 'POST',
@@ -860,7 +881,8 @@ async function shareSpec(browser: Awaited<ReturnType<typeof launch>>) {
   page.setDefaultTimeout(30_000);
   await page.goto(`${BASE}/s/${created.share.token}`);
   await page.locator('.doc-page[data-doc-page]').first().waitFor({ timeout: 25_000 });
-  const pages = await page.locator('.doc-page[data-doc-page]').count();
+  await page.waitForTimeout(2000);
+  const pages = await page.locator('.doc-page[data-doc-page]:not([data-export-skip])').count();
   const text = await page.locator('body').innerText();
   record(
     'share',

@@ -35,6 +35,14 @@ export type TurnDone = {
 
 export type ChatHistoryEntry = { role: 'user' | 'assistant'; content: string };
 
+/** The text the author had selected, as character offsets in its block. */
+export type EditorSelection = {
+  blockId: string;
+  start: number;
+  end: number;
+  text: string;
+};
+
 export type StreamHandlers = {
   onMeta?: (meta: TurnMeta) => void;
   onStatus?: (message: string) => void;
@@ -54,6 +62,8 @@ export async function streamTurn(input: {
   message: string;
   revision: number;
   history: ChatHistoryEntry[];
+  /** Lets "make this bold" mean the selection, not the whole block. */
+  selection?: EditorSelection | null;
   signal: AbortSignal;
   handlers: StreamHandlers;
 }): Promise<void> {
@@ -73,6 +83,7 @@ export async function streamTurn(input: {
         message: input.message,
         revision: input.revision,
         history: input.history.slice(-10),
+        ...(input.selection ? { selection: input.selection } : {}),
       }),
     },
   );

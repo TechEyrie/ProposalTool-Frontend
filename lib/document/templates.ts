@@ -55,7 +55,7 @@ export const TEMPLATES: TemplateDefinition[] = [
     name: 'Catalogue website (Saqrih)',
     category: 'Website & product',
     description:
-      'The full 14-page published proposal, page for page: noir masthead, scope, information architecture, timeline, payment and terms.',
+      'The full 15-page published proposal, page for page: noir masthead, scope, information architecture, timeline, payment and terms.',
     highlights: ['Noir identity', 'WooCommerce scope'],
   },
   {
@@ -276,7 +276,7 @@ export function templatePageCount(doc: Doc): number {
 /* ------------------------------------------------------------ catalogue */
 
 /**
- * The catalogue proposal, rebuilt page by page from the studio's PDF (14 pages).
+ * The catalogue proposal, rebuilt page by page from the studio's PDF.
  * The page its content starts on carries that page's tone, which the noir preset
  * uses to paint the masthead, the black statement pages and the white timeline.
  */
@@ -694,7 +694,11 @@ function saqrihTemplate(options: { title: string; client?: string }): Doc {
           'New functionality outside the agreed scope',
         ]),
       ]),
-      h('Client responsibilities', 2),
+      /* The lists above fill the section page; the responsibilities get their
+         own page so they keep a heading and breathing room instead of being
+         orphaned at the bottom of the previous one. */
+      br('band'),
+      h('Client responsibilities', 1),
       cols([
         bullets('Company', [
           'Final approved company/brand content',

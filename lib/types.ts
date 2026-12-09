@@ -9,6 +9,8 @@ export type User = {
   createdAt: string;
 };
 
+import type { Theme } from './document/schema';
+
 export type WorkspaceSummary = {
   id: string;
   name: string;
@@ -18,6 +20,8 @@ export type WorkspaceSummary = {
   plan: string;
   ownerId: string;
   createdAt: string;
+  /** Branding applied to documents created from now on. */
+  defaults?: { theme?: Partial<Theme> | null } | null;
 };
 
 export type Member = {

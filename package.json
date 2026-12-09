@@ -14,7 +14,10 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "node ../backend/node_modules/tsx/dist/cli.mjs scripts/e2e/run.mts"
+    "test:e2e": "node ../backend/node_modules/tsx/dist/cli.mjs scripts/e2e/run.mts",
+    "test:e2e:canvas": "node ../backend/node_modules/tsx/dist/cli.mjs scripts/e2e/canvas-depth.mts",
+    "test:e2e:objects": "node ../backend/node_modules/tsx/dist/cli.mjs scripts/e2e/canvas-objects.mts",
+    "test:e2e:assistant": "node ../backend/node_modules/tsx/dist/cli.mjs scripts/e2e/assistant.mts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.64.1",

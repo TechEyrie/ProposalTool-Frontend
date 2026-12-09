@@ -75,7 +75,7 @@ export default function InvitePage() {
                   <Building2 className="size-5" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mute">Invitation</p>
+                  <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">Invitation</p>
                   <h1 className="font-display text-[24px] leading-tight text-ink">{preview.data.workspaceName}</h1>
                 </div>
               </div>
@@ -127,7 +127,7 @@ export default function InvitePage() {
                 </div>
               )}
 
-              <p className="mt-4 text-center text-[11.5px] text-mute">
+              <p className="mt-4 text-center text-[12px] text-mute">
                 Sign in with the email address this invitation was sent to.
               </p>
             </>

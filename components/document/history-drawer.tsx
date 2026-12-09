@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, History, RotateCcw, X } from 'lucide-react';
 import { Button, Modal, Spinner, relativeTime, useToast } from '@/components/ui';
 import { DocPages, type CanvasActions } from './doc-pages';
+import { migrateDoc } from '@/lib/document/migrate';
 import type { PatchFn } from './block-view';
 import { api, ApiError } from '@/lib/api';
 import type { Doc } from '@/lib/document/schema';
@@ -149,7 +150,7 @@ export function HistoryDrawer({
                       <p className="truncate text-[12.5px] font-medium text-ink">
                         {version.label || `Revision ${version.revision}`}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-mute">
+                      <p className="mt-0.5 text-[12px] text-mute">
                         r{version.revision} · {version.author || 'Someone'} · {relativeTime(version.createdAt)}
                       </p>
                     </div>
@@ -206,7 +207,13 @@ export function HistoryDrawer({
       >
         {preview ? (
           <div className="max-h-[62vh] overflow-y-auto rounded-[8px] bg-desk/40 p-3">
-            <DocPages doc={preview.doc} editing={false} zoom={0.62} onPatch={NO_PATCH} actions={NO_ACTIONS} />
+            <DocPages
+              doc={migrateDoc(preview.doc)}
+              editing={false}
+              zoom={0.62}
+              onPatch={NO_PATCH}
+              actions={NO_ACTIONS}
+            />
           </div>
         ) : null}
       </Modal>

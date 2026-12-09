@@ -42,7 +42,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-5 pb-10 pt-16 sm:pt-24">
           <div className="grid items-center gap-12 lg:grid-cols-[440px_1fr]">
             <div className="animate-fade-up">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/60 px-3 py-1 text-[11.5px] font-medium uppercase tracking-[0.14em] text-mute">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/60 px-3 py-1 text-[12px] font-medium uppercase tracking-[0.14em] text-mute">
                 <Sparkles className="size-3 text-accent" />
                 PDF-native proposals
               </span>
@@ -102,7 +102,7 @@ export default function LandingPage() {
             <div key={item.title} className="bg-paper p-7">
               <div className="flex items-center gap-2 text-accent">
                 {item.icon}
-                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-mute">
+                <span className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">
                   Step {index + 1}
                 </span>
               </div>
@@ -139,7 +139,7 @@ export default function LandingPage() {
             </ul>
           </div>
           <div className="rounded-[16px] border border-line bg-paper p-6 shadow-lift">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mute">Coming from a PDF?</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">Coming from a PDF?</p>
             <p className="mt-3 font-display text-[22px] text-ink">Drop it in, keep the words.</p>
             <p className="mt-2 text-[13.5px] leading-relaxed text-ink-soft">
               You review what was understood before anything is saved — original page on the left, editable blocks
@@ -209,13 +209,13 @@ export default function LandingPage() {
 
 function ProductMock() {
   return (
-    <div className="animate-fade-up">
+    <div className="animate-fade-up" aria-hidden="true">
       <div className="overflow-hidden rounded-[18px] border border-line bg-desk shadow-paper">
         <div className="flex items-center gap-1.5 border-b border-line/80 bg-paper/70 px-4 py-2.5">
           <span className="size-2 rounded-full bg-[#D9A79B]" />
           <span className="size-2 rounded-full bg-[#D9C6A0]" />
           <span className="size-2 rounded-full bg-[#A9C4B3]" />
-          <span className="ml-3 text-[11px] text-mute">Nordwell — rebrand proposal</span>
+          <span className="ml-3 text-[12px] text-mute">Nordwell — rebrand proposal</span>
           <span className="ml-auto rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-medium text-[#8f3220]">
             Saved
           </span>

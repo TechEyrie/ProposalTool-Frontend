@@ -36,7 +36,7 @@ export function AuthLayout({
       </div>
 
       {/* Editorial side */}
-      <aside className="relative hidden overflow-hidden bg-rail lg:block">
+      <aside aria-hidden="true" className="relative hidden overflow-hidden bg-rail lg:block">
         <div className="texture-grain absolute inset-0" />
         <div
           className="absolute inset-0 opacity-[0.55]"
@@ -86,7 +86,7 @@ export function AuthLayout({
 
             <div className="mx-auto mt-6 flex w-[250px] items-center gap-2 rounded-[10px] border border-white/10 bg-white/5 px-3 py-2 backdrop-blur">
               <span className="size-1.5 animate-pulse rounded-full bg-[#8BC7A8]" />
-              <p className="text-[11px] text-paper/80">
+              <p className="text-[12px] text-paper/80">
                 Adding a pricing table <span className="text-paper/40">·</span> 3 blocks
               </p>
             </div>

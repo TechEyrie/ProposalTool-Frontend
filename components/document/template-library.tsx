@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { ArrowRight, Eye } from 'lucide-react';
+import { ArrowRight, Eye, Wand2 } from 'lucide-react';
 import { Button, Modal } from '@/components/ui';
 import { DocPages, type CanvasActions } from './doc-pages';
 import type { PatchFn } from './block-view';
@@ -49,10 +49,12 @@ export function TemplateCard({
   definition,
   onUse,
   onPreview,
+  onGuided,
 }: {
   definition: TemplateDefinition;
   onUse: () => void;
   onPreview: () => void;
+  onGuided?: () => void;
 }) {
   const doc = useMemo(() => templateDoc(definition.id, definition.name), [definition]);
   const pages = templatePageCount(doc);
@@ -62,14 +64,14 @@ export function TemplateCard({
       <TemplateThumb id={definition.id} name={definition.name} />
       <div className="mt-3 flex items-start justify-between gap-2">
         <p className="text-[13.5px] font-medium leading-snug text-ink">{definition.name}</p>
-        <span className="shrink-0 rounded-full bg-desk px-2 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-mute">
+        <span className="shrink-0 rounded-full bg-desk px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-mute">
           {pages} {pages === 1 ? 'page' : 'pages'}
         </span>
       </div>
       <p className="mt-1 line-clamp-2 flex-1 text-[12px] leading-relaxed text-mute">{definition.description}</p>
       <div className="mt-2 flex flex-wrap items-center gap-1">
         {definition.highlights.map((highlight) => (
-          <span key={highlight} className="rounded-full border border-line px-1.5 py-0.5 text-[10.5px] text-ink-soft">
+          <span key={highlight} className="rounded-full border border-line px-1.5 py-0.5 text-[12px] text-ink-soft">
             {highlight}
           </span>
         ))}
@@ -80,10 +82,15 @@ export function TemplateCard({
           aria-label={`Accent ${doc.theme.accent}`}
         />
       </div>
-      <div className="mt-3 flex gap-1.5">
+      <div className="mt-3 flex flex-wrap gap-1.5">
         <Button size="sm" variant="secondary" icon={<Eye className="size-3.5" />} onClick={onPreview}>
           Preview
         </Button>
+        {onGuided ? (
+          <Button size="sm" variant="secondary" icon={<Wand2 className="size-3.5" />} onClick={onGuided}>
+            Fill a form
+          </Button>
+        ) : null}
         <Button size="sm" icon={<ArrowRight className="size-3.5" />} onClick={onUse}>
           Use template
         </Button>

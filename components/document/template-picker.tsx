@@ -62,7 +62,7 @@ function MiniPages({ surfaces, accent }: { surfaces: string[]; accent: string })
         </span>
       ))}
       {surfaces.length > shown.length ? (
-        <span className="ml-0.5 self-end pb-[1px] text-[10px] font-medium text-mute">
+        <span className="ml-0.5 self-end pb-[1px] text-[12px] font-medium text-mute">
           +{surfaces.length - shown.length}
         </span>
       ) : null}
@@ -114,7 +114,7 @@ export function TemplatePicker({
       <div className="space-y-4">
         {groups.map((group) => (
           <div key={group.category}>
-            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-mute">{group.category}</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">{group.category}</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {group.items.map(({ definition, pages, surfaces, accent }) => {
                 const selected = definition.id === value;
@@ -138,13 +138,13 @@ export function TemplatePicker({
                           <Check className="size-2.5" strokeWidth={3} />
                         </span>
                       ) : (
-                        <span className="text-[10px] font-medium uppercase tracking-wide text-mute">
+                        <span className="text-[12px] font-medium uppercase tracking-wide text-mute">
                           {pages} pg
                         </span>
                       )}
                     </div>
                     <p className="mt-2 text-[12.5px] font-medium leading-snug text-ink">{definition.name}</p>
-                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-mute">
+                    <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-mute">
                       {definition.description}
                     </p>
                   </button>
@@ -155,7 +155,7 @@ export function TemplatePicker({
         ))}
       </div>
 
-      <p className="mt-3 text-[11.5px] leading-relaxed text-mute">
+      <p className="mt-3 text-[12.5px] leading-relaxed text-mute">
         Every template is a real A4 document — nothing is a picture. {templateByIdSummary(value, title, client)}
       </p>
     </div>

@@ -72,7 +72,7 @@ export default function RegisterPage() {
             </p>
             <a
               href={devLink}
-              className="mt-3 block break-all rounded-[8px] bg-paper px-3 py-2 text-[11.5px] text-accent underline-offset-2 hover:underline"
+              className="mt-3 block break-all rounded-[8px] bg-paper px-3 py-2 text-[12px] text-accent underline-offset-2 hover:underline"
             >
               {devLink}
             </a>
@@ -154,7 +154,7 @@ export default function RegisterPage() {
           {!loading ? <ArrowRight className="size-4" /> : null}
         </Button>
 
-        <p className="text-center text-[11.5px] leading-relaxed text-mute">
+        <p className="text-center text-[12px] leading-relaxed text-mute">
           By continuing you agree to keep client data where it belongs: in your workspace.
         </p>
       </form>

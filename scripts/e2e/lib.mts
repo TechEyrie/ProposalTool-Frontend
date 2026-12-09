@@ -23,6 +23,8 @@ export function record(area: string, name: string, ok: boolean, detail = ''): vo
 export class Api {
   readonly jar = new Map<string, string>();
   csrf = '';
+  /** Kept so a session whose refresh token was rotated away can be recovered. */
+  private credentials: { email: string; password: string } | null = null;
 
   cookieHeader(): string {
     return [...this.jar].map(([name, value]) => `${name}=${value}`).join('; ');
@@ -56,15 +58,7 @@ export class Api {
 
     // Access tokens are short-lived; a long matrix outlives one.
     if (res.status === 401 && retry && !pathname.startsWith('/auth/')) {
-      const refreshed = await fetch(`${API}/api/auth/refresh`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', cookie: this.cookieHeader(), origin: BASE },
-      });
-      this.absorb(refreshed);
-      if (refreshed.ok) {
-        await this.bootstrap();
-        return this.send(pathname, init, false);
-      }
+      if (await this.recoverSession()) return this.send(pathname, init, false);
     }
 
     if (res.status === 403 && retry) {
@@ -75,6 +69,45 @@ export class Api {
       }
     }
     return res;
+  }
+
+  /**
+   * A browser context opened with contextFor() carries a copy of these cookies.
+   * When the page refreshes, the server rotates the refresh token and the jar's
+   * copy becomes stale, so the refresh below fails. Logging in again is the only
+   * recovery that survives that rotation, and it keeps a long matrix from
+   * cascading into 401s.
+   */
+  private async recoverSession(): Promise<boolean> {
+    const refreshed = await fetch(`${API}/api/auth/refresh`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', cookie: this.cookieHeader(), origin: BASE },
+    });
+    this.absorb(refreshed);
+    if (refreshed.ok) {
+      await this.bootstrap();
+      return true;
+    }
+    if (!this.credentials) return false;
+    try {
+      await this.login(this.credentials.email, this.credentials.password);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** A second client on the same account, with its own refresh-token family. */
+  async fork(): Promise<Api> {
+    if (!this.credentials) throw new Error('fork() needs a client made with login() or register()');
+    const copy = new Api();
+    await copy.login(this.credentials.email, this.credentials.password);
+    return copy;
+  }
+
+  /** Puts a fresh access token in the jar, logging in again if rotation won. */
+  async renew(): Promise<void> {
+    if (!(await this.recoverSession())) throw new Error('the session could not be renewed');
   }
 
   /** Status of a request without throwing — used by the role matrix. */
@@ -122,12 +155,14 @@ export class Api {
   async register(name: string, email: string, password: string): Promise<void> {
     await this.bootstrap();
     await this.json('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) });
+    this.credentials = { email, password };
     await this.bootstrap();
   }
 
   async login(email: string, password: string): Promise<void> {
     await this.bootstrap();
     await this.json('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+    this.credentials = { email, password };
     await this.bootstrap();
   }
 
@@ -135,6 +170,36 @@ export class Api {
     const { workspaces } = await this.json<{ workspaces: { id: string }[] }>('/workspaces');
     return workspaces[0].id;
   }
+}
+
+/** Creates a throwaway proposal from a fixture document and returns its id. */
+export async function seedProposal(
+  api: Api,
+  workspaceId: string,
+  title: string,
+  doc: unknown,
+): Promise<string> {
+  const created = await api.json<{ proposal: { id: string } }>(
+    `/workspaces/${workspaceId}/proposals`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ title, client: 'E2E fixture', doc }),
+    },
+  );
+  return created.proposal.id;
+}
+
+/** Takes a seeded proposal out of the active list (the API archives, not deletes). */
+export async function archiveProposal(
+  api: Api,
+  workspaceId: string,
+  proposalId: string,
+): Promise<boolean> {
+  await api.json(`/workspaces/${workspaceId}/proposals/${proposalId}`, { method: 'DELETE' });
+  const { proposals } = await api.json<{ proposals: { id: string }[] }>(
+    `/workspaces/${workspaceId}/proposals?archived=1`,
+  );
+  return proposals.some((proposal) => proposal.id === proposalId);
 }
 
 export async function launch(): Promise<Browser> {
@@ -151,10 +216,25 @@ export async function launch(): Promise<Browser> {
   }
 }
 
-/** A browser context carrying an API session, so specs skip the login form. */
+/**
+ * A browser context carrying a session for this client, so specs skip the login
+ * form. Pages get their own session family: a page that refreshes rotates the
+ * refresh token, and handing pages a copy of the API client's own token would
+ * make the client's next refresh look like a replay, which the server answers by
+ * revoking the whole family and signing the browser out mid-spec. The family is
+ * renewed before each handout so pages start with a full-length access token.
+ */
+const pageSessions = new WeakMap<Api, Api>();
+
 export async function contextFor(browser: Browser, api: Api): Promise<BrowserContext> {
+  let session = pageSessions.get(api);
+  if (!session) {
+    session = await api.fork();
+    pageSessions.set(api, session);
+  }
+  await session.renew();
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-  const cookies = [...api.jar].map(([name, value]) => ({ name, value, url: BASE }));
+  const cookies = [...session.jar].map(([name, value]) => ({ name, value, url: BASE }));
   if (cookies.length) await context.addCookies(cookies);
   return context;
 }

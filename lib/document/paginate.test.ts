@@ -50,6 +50,20 @@ describe('planPages', () => {
     expect(pages.flatMap((page) => page.items).some((item) => item.block.type === 'pagebreak')).toBe(false);
   });
 
+  it('gives the page after a flow break its handle, exactly once', () => {
+    const blocks = [paragraph('p1'), pagebreak('pb1'), paragraph('p2'), paragraph('p3')];
+    const pages = planPages(blocks, heightMap({ p1: 100, p2: 100, p3: 100 }), PAGE);
+    expect(pages[1].breakId).toBe('pb1');
+    expect(pages[0].breakId).toBeUndefined();
+  });
+
+  it('does not leak a break handle onto later overflow pages', () => {
+    const blocks = [paragraph('p1'), pagebreak('pb1'), paragraph('p2'), paragraph('p3')];
+    const pages = planPages(blocks, heightMap({ p1: 100, p2: 600, p3: 600 }), PAGE);
+    expect(pages[1].breakId).toBe('pb1');
+    expect(pages[2].breakId).toBeUndefined();
+  });
+
   it('scales a single block that only just overflows', () => {
     const blocks = [paragraph('tall')];
     // 961px of content in a 956px text area: the case the importer hit.

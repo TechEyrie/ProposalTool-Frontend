@@ -1,15 +1,56 @@
 'use client';
 
 import clsx from 'clsx';
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, CircleAlert, Eye, EyeOff, Info, X } from 'lucide-react';
 
 /* ------------------------------------------------------------------ Button */
 
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'dark';
+type ButtonSize = 'sm' | 'md' | 'lg';
+
+const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
+  primary:
+    'bg-accent text-paper hover:bg-accent-hover shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_6px_16px_-8px_rgba(180,67,46,0.7)]',
+  secondary: 'bg-paper text-ink border border-line hover:border-mute/60 hover:bg-white',
+  ghost: 'text-ink-soft hover:text-ink hover:bg-ink/5',
+  danger: 'bg-[#8f2b1f] text-paper hover:bg-[#7a241a]',
+  dark: 'bg-ink text-paper hover:bg-[#26282d]',
+};
+
+const BUTTON_SIZES: Record<ButtonSize, string> = {
+  sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-[8px]',
+  md: 'h-10 px-4 text-sm gap-2 rounded-[10px]',
+  lg: 'h-12 px-6 text-[15px] gap-2.5 rounded-[12px]',
+};
+
+/** The button's look, for the places that must render a link instead. */
+export function buttonClass(
+  variant: ButtonVariant = 'primary',
+  size: ButtonSize = 'md',
+  className?: string,
+): string {
+  return clsx(
+    'inline-flex select-none items-center justify-center font-medium transition-all duration-150',
+    'active:translate-y-[0.5px]',
+    BUTTON_VARIANTS[variant],
+    BUTTON_SIZES[size],
+    className,
+  );
+}
+
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'dark';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   loading?: boolean;
   icon?: ReactNode;
 };
@@ -24,30 +65,13 @@ export function Button({
   disabled,
   ...props
 }: ButtonProps) {
-  const variants: Record<string, string> = {
-    primary:
-      'bg-accent text-paper hover:bg-accent-hover shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_6px_16px_-8px_rgba(180,67,46,0.7)]',
-    secondary: 'bg-paper text-ink border border-line hover:border-mute/60 hover:bg-white',
-    ghost: 'text-ink-soft hover:text-ink hover:bg-ink/5',
-    danger: 'bg-[#8f2b1f] text-paper hover:bg-[#7a241a]',
-    dark: 'bg-ink text-paper hover:bg-[#26282d]',
-  };
-  const sizes: Record<string, string> = {
-    sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-[8px]',
-    md: 'h-10 px-4 text-sm gap-2 rounded-[10px]',
-    lg: 'h-12 px-6 text-[15px] gap-2.5 rounded-[12px]',
-  };
-
   return (
     <button
       {...props}
       disabled={disabled || loading}
       className={clsx(
-        'inline-flex select-none items-center justify-center font-medium transition-all duration-150',
-        'disabled:cursor-not-allowed disabled:opacity-55 active:translate-y-[0.5px]',
-        variants[variant],
-        sizes[size],
-        className,
+        buttonClass(variant, size, className),
+        'disabled:cursor-not-allowed disabled:opacity-55',
       )}
     >
       {loading ? <Spinner /> : icon}
@@ -87,7 +111,7 @@ export function Field({ label, hint, error, children, htmlFor }: FieldProps) {
         <label htmlFor={htmlFor} className="text-[13px] font-medium text-ink">
           {label}
         </label>
-        {hint && !error ? <span className="text-[11.5px] text-mute">{hint}</span> : null}
+        {hint && !error ? <span className="text-[12.5px] text-mute">{hint}</span> : null}
       </div>
       {children}
       <AnimatePresence initial={false}>
@@ -189,7 +213,7 @@ export function Badge({
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium tracking-wide',
+        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium tracking-wide',
         tones[tone],
         className,
       )}
@@ -282,6 +306,20 @@ export function Modal({
   footer?: ReactNode;
   size?: 'md' | 'lg';
 }) {
+  // Escape is the expected way out of a dialog; without it keyboard users are
+  // stranded until they find the close button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        onClose();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   return (
     <AnimatePresence>
       {open ? (
@@ -303,7 +341,8 @@ export function Modal({
             exit={{ opacity: 0, y: 8, scale: 0.99 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className={clsx(
-              'relative w-full rounded-[18px] border border-line bg-paper p-6 shadow-paper',
+              // A tall dialog must scroll, not push its footer off the screen.
+              'relative flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-[18px] border border-line bg-paper p-6 shadow-paper',
               size === 'lg' ? 'max-w-[780px]' : 'max-w-[440px]',
             )}
           >
@@ -320,8 +359,12 @@ export function Modal({
                 <X className="size-4" />
               </button>
             </div>
-            {children}
-            {footer ? <div className="mt-6 flex justify-end gap-2">{footer}</div> : null}
+            <div className="min-h-0 flex-1 overflow-y-auto pr-1">{children}</div>
+            {footer ? (
+              <div className="mt-4 flex shrink-0 justify-end gap-2 border-t border-line/60 pt-4">
+                {footer}
+              </div>
+            ) : null}
           </motion.div>
         </div>
       ) : null}

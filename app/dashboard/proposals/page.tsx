@@ -1,10 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, ArchiveRestore, FileText, FileUp, Loader2, Plus, Search, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  ArchiveRestore,
+  CircleAlert,
+  FileText,
+  FileUp,
+  Loader2,
+  Plus,
+  Search,
+  Sparkles,
+  Wand2,
+} from 'lucide-react';
 import clsx from 'clsx';
 import {
   Button,
@@ -18,9 +29,11 @@ import {
   useToast,
 } from '@/components/ui';
 import { TemplatePicker } from '@/components/document/template-picker';
+import { IntakeWizard } from '@/components/document/intake-wizard';
 import { api, ApiError } from '@/lib/api';
 import { useActiveWorkspace } from '@/lib/auth';
 import { buildTemplate, templateById, type TemplateId } from '@/lib/document/templates';
+import { applyWorkspaceDefaults } from '@/lib/document/defaults';
 import type { Block, Doc } from '@/lib/document/schema';
 import { buildDocFromPages, readPdfPages } from '@/lib/document/import';
 
@@ -32,6 +45,7 @@ type ProposalSummary = {
   blockCount: number;
   updatedAt: string;
   createdAt: string;
+  review: { outcome: 'approved' | 'changes_requested'; reviewedAt: string; feedback: string; name: string } | null;
 };
 
 export default function ProposalsPage() {
@@ -46,10 +60,23 @@ export default function ProposalsPage() {
   );
   const [open, setOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [wizardOpen, setWizardOpen] = useState(false);
   const [tab, setTab] = useState<'active' | 'archived'>('active');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<'updated' | 'title'>('updated');
   const [selected, setSelected] = useState<string[]>([]);
+
+  // The overview and the empty state deep-link here with an intent. Open it
+  // once, then drop the parameter so a reload lands on the plain list.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('new') === '1') setOpen(true);
+    if (params.get('import') === '1') setImportOpen(true);
+    if (params.get('guided') === '1') setWizardOpen(true);
+    if (params.has('new') || params.has('import') || params.has('guided')) {
+      window.history.replaceState(null, '', '/dashboard/proposals');
+    }
+  }, []);
 
   const proposals = useQuery<{ proposals: ProposalSummary[] }, ApiError>({
     queryKey: ['proposals', active?.id, tab],
@@ -65,7 +92,10 @@ export default function ProposalsPage() {
 
   const create = useMutation({
     mutationFn: async () => {
-      const doc: Doc = buildTemplate(template, { title: title.trim(), client: client.trim() });
+      const doc: Doc = applyWorkspaceDefaults(
+        buildTemplate(template, { title: title.trim(), client: client.trim() }),
+        active?.defaults,
+      );
       return api<{ proposal: { id: string } }>(`/workspaces/${active!.id}/proposals`, {
         method: 'POST',
         body: { title: title.trim(), client: client.trim(), doc },
@@ -151,7 +181,7 @@ export default function ProposalsPage() {
     <div className="mx-auto max-w-[1080px]">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-mute">Documents</p>
+          <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-mute">Documents</p>
           <h1 className="mt-1.5 font-display text-[30px] leading-tight text-ink">Proposals</h1>
           <p className="mt-1 text-[13.5px] text-ink-soft">
             Every document is an A4 page you can print exactly as it looks.
@@ -159,6 +189,13 @@ export default function ProposalsPage() {
         </div>
         {canEdit ? (
           <div className="flex items-center gap-2">
+            <Button
+              variant="secondary"
+              icon={<Wand2 className="size-4" />}
+              onClick={() => setWizardOpen(true)}
+            >
+              Guided form
+            </Button>
             <Button
               variant="secondary"
               icon={<FileUp className="size-4" />}
@@ -216,7 +253,7 @@ export default function ProposalsPage() {
 
         {canEdit && selected.length > 0 ? (
           <div className="ml-auto flex items-center gap-1.5">
-            <span className="text-[11.5px] text-mute">{selected.length} selected</span>
+            <span className="text-[12.5px] text-mute">{selected.length} selected</span>
             <Button
               size="sm"
               variant="secondary"
@@ -242,6 +279,17 @@ export default function ProposalsPage() {
           <div className="flex justify-center py-16">
             <Spinner className="text-mute" />
           </div>
+        ) : proposals.isError ? (
+          <EmptyState
+            icon={<CircleAlert className="size-6" />}
+            title="We could not load your proposals"
+            description="The server did not answer. Your work is safe — try again in a moment."
+            action={
+              <Button size="sm" onClick={() => proposals.refetch()}>
+                Try again
+              </Button>
+            }
+          />
         ) : visible.length === 0 ? (
           <EmptyState
             icon={<FileText className="size-6" />}
@@ -279,9 +327,24 @@ export default function ProposalsPage() {
                     >
                       <FileText className="size-4" />
                     </div>
-                    <span className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-mute">
-                      v{proposal.revision}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {proposal.review ? (
+                        <span
+                          className={clsx(
+                            'rounded-full px-2 py-0.5 text-[12px] font-medium',
+                            proposal.review.outcome === 'approved'
+                              ? 'bg-sage/10 text-sage'
+                              : 'bg-amber/10 text-amber',
+                          )}
+                          title={proposal.review.feedback || undefined}
+                        >
+                          {proposal.review.outcome === 'approved' ? 'Approved' : 'Changes'}
+                        </span>
+                      ) : null}
+                      <span className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-mute">
+                        v{proposal.revision}
+                      </span>
+                    </div>
                   </div>
                   <h3 className="mt-4 line-clamp-2 text-[15px] font-medium leading-snug text-ink">
                     {proposal.title}
@@ -289,7 +352,7 @@ export default function ProposalsPage() {
                   <p className="mt-1 truncate text-[12.5px] text-mute">
                     {proposal.client || 'No client set'}
                   </p>
-                  <p className="mt-3 text-[11.5px] text-mute">
+                  <p className="mt-3 text-[12.5px] text-mute">
                     {proposal.blockCount} block{proposal.blockCount === 1 ? '' : 's'} · edited{' '}
                     {relativeTime(proposal.updatedAt)}
                   </p>
@@ -308,7 +371,7 @@ export default function ProposalsPage() {
                     {canEdit ? (
                       <button
                         onClick={() => duplicate.mutate(proposal.id)}
-                        className="text-[11.5px] font-medium text-mute transition hover:text-ink"
+                        className="text-[12.5px] font-medium text-mute transition hover:text-ink"
                       >
                         Duplicate
                       </button>
@@ -318,7 +381,7 @@ export default function ProposalsPage() {
                     {canEdit && tab === 'active' ? (
                       <button
                         onClick={() => remove.mutate(proposal.id)}
-                        className="text-[11.5px] font-medium text-mute transition hover:text-[#9c3724]"
+                        className="text-[12.5px] font-medium text-mute transition hover:text-[#9c3724]"
                       >
                         Archive
                       </button>
@@ -326,14 +389,14 @@ export default function ProposalsPage() {
                     {canEdit && tab === 'archived' ? (
                       <button
                         onClick={() => restore.mutate(proposal.id)}
-                        className="inline-flex items-center gap-1 text-[11.5px] font-medium text-mute transition hover:text-ink"
+                        className="inline-flex items-center gap-1 text-[12.5px] font-medium text-mute transition hover:text-ink"
                       >
                         <ArchiveRestore className="size-3" /> Restore
                       </button>
                     ) : null}
                     <Link
                       href={`/dashboard/proposals/${proposal.id}`}
-                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-accent hover:underline"
+                      className="inline-flex items-center gap-1 text-[12.5px] font-medium text-accent hover:underline"
                     >
                       Open <ArrowRight className="size-3" />
                     </Link>
@@ -346,6 +409,7 @@ export default function ProposalsPage() {
       </div>
 
       <ImportPdfModal open={importOpen} onClose={() => setImportOpen(false)} />
+      <IntakeWizard open={wizardOpen} onClose={() => setWizardOpen(false)} />
 
       <Modal
         open={open}
@@ -393,7 +457,7 @@ export default function ProposalsPage() {
           <div>
             <div className="mb-2 flex items-baseline justify-between">
               <p className="text-[12px] font-medium text-ink">Start from</p>
-              <p className="text-[11px] text-mute">{chosen.highlights.join(' · ')}</p>
+              <p className="text-[12px] text-mute">{chosen.highlights.join(' · ')}</p>
             </div>
             <TemplatePicker value={template} onChange={setTemplate} title={title} client={client} />
           </div>
@@ -530,7 +594,7 @@ function ImportPdfModal({ open, onClose }: { open: boolean; onClose: () => void 
             <>
               <Loader2 className="size-5 animate-spin text-mute" />
               <span className="mt-2 text-[12.5px] font-medium text-ink">Reading the PDF…</span>
-              <span className="mt-0.5 text-[11.5px] text-mute">Large documents take a few seconds.</span>
+              <span className="mt-0.5 text-[12.5px] text-mute">Large documents take a few seconds.</span>
             </>
           ) : (
             <>
@@ -538,7 +602,7 @@ function ImportPdfModal({ open, onClose }: { open: boolean; onClose: () => void 
               <span className="mt-2 text-[12.5px] font-medium text-ink">
                 {fileName || 'Choose a PDF'}
               </span>
-              <span className="mt-0.5 text-[11.5px] text-mute">
+              <span className="mt-0.5 text-[12.5px] text-mute">
                 {doc
                   ? `${pageCount} pages · ${doc.blocks.length} blocks — choose another file to replace`
                   : 'Selectable-text PDFs only. Images and scans are skipped.'}
@@ -559,7 +623,7 @@ function ImportPdfModal({ open, onClose }: { open: boolean; onClose: () => void 
               {Object.entries(counts).map(([type, count]) => (
                 <span
                   key={type}
-                  className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-mute"
+                  className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-mute"
                 >
                   {count} {type}
                 </span>
@@ -568,7 +632,7 @@ function ImportPdfModal({ open, onClose }: { open: boolean; onClose: () => void 
 
             {sections.length > 0 ? (
               <div className="max-h-[132px] overflow-auto rounded-[8px] border border-line/70 bg-white/60 px-3 py-2">
-                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-mute">Sections found</p>
+                <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-mute">Sections found</p>
                 <ul className="mt-1 space-y-0.5">
                   {sections.slice(0, 24).map((section) => (
                     <li key={section.id} className="truncate text-[12px] text-ink-soft">

@@ -182,3 +182,59 @@ export async function uploadImage(workspaceId: string, file: File): Promise<Uplo
 export async function getCsrfToken(): Promise<string | null> {
   return ensureCsrf();
 }
+
+export type LibraryImage = {
+  id: string;
+  url: string;
+  thumbnailUrl: string;
+  name: string;
+  width: number | null;
+  height: number | null;
+  size: number;
+  createdAt: string;
+};
+
+export type WorkspaceFontInfo = {
+  id: string;
+  name: string;
+  mime: string;
+  size: number;
+  createdAt: string;
+  /** `custom:<id>`, the value stored in a document's font fields. */
+  key: string;
+  url: string;
+};
+
+/** Sends raw font bytes (WOFF2/WOFF/TTF/OTF) to the workspace font route. */
+export async function uploadFont(workspaceId: string, file: File): Promise<WorkspaceFontInfo> {
+  const token = await ensureCsrf();
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (file.type) headers['Content-Type'] = file.type;
+  if (token) headers['X-CSRF-Token'] = token;
+
+  let res: Response;
+  try {
+    res = await fetch(
+      `${BASE}/api/workspaces/${workspaceId}/fonts?name=${encodeURIComponent(
+        file.name.replace(/\.[^.]+$/, ''),
+      )}`,
+      { method: 'POST', credentials: 'include', headers, body: file },
+    );
+  } catch {
+    throw new ApiError(0, 'NETWORK', 'Cannot reach the server. Try again in a moment.');
+  }
+
+  rememberCsrf(res);
+
+  if (!res.ok) {
+    const payload = await res.json().catch(() => null);
+    throw new ApiError(
+      res.status,
+      payload?.error?.code ?? 'INTERNAL',
+      payload?.error?.message ?? 'That font could not be uploaded.',
+    );
+  }
+
+  const data = (await res.json()) as { font: WorkspaceFontInfo };
+  return data.font;
+}

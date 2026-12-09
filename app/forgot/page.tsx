@@ -57,7 +57,7 @@ export default function ForgotPage() {
             {devResetUrl ? (
               <a
                 href={devResetUrl}
-                className="mt-3 block break-all rounded-[8px] bg-paper px-3 py-2 text-[11.5px] text-accent underline-offset-2 hover:underline"
+                className="mt-3 block break-all rounded-[8px] bg-paper px-3 py-2 text-[12px] text-accent underline-offset-2 hover:underline"
               >
                 {devResetUrl}
               </a>

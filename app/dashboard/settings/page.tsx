@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Laptop, LogOut, ShieldCheck } from 'lucide-react';
+import { Laptop, LogOut, ShieldCheck, Trash2, Upload } from 'lucide-react';
 import {
   Avatar,
   Badge,
@@ -18,14 +18,29 @@ import {
   relativeTime,
   useToast,
 } from '@/components/ui';
-import { api, ApiError } from '@/lib/api';
+import { api, ApiError, uploadFont } from '@/lib/api';
 import { ME_KEY, useActiveWorkspace, useSignOut } from '@/lib/auth';
 import type { SessionInfo, User } from '@/lib/types';
+import { useWorkspaceFonts } from '@/lib/use-workspace-fonts';
+import { FONT_KEYS, FONT_LABEL, fontStack } from '@/lib/document/style';
+import { PRESET_LABEL, type FontKey, type ThemePreset } from '@/lib/document/schema';
 
 const SWATCHES = ['#B4432E', '#3E5C76', '#6B4E8F', '#2F6B57', '#8A6A2F', '#7A3B4A', '#17181B'];
 
 export default function SettingsPage() {
-  const { me } = useActiveWorkspace();
+  const { me, active } = useActiveWorkspace();
+  const canManage = active?.role === 'owner' || active?.role === 'admin';
+  const defaultsTheme = active?.defaults?.theme ?? null;
+  const [preset, setPreset] = useState<ThemePreset>('slate');
+  const [accent, setAccent] = useState('#B4432E');
+  const [footerLabel, setFooterLabel] = useState('');
+  const [pageNumbers, setPageNumbers] = useState(true);
+  const [headingFont, setHeadingFont] = useState('');
+  const [bodyFont, setBodyFont] = useState('');
+  const [baseSize, setBaseSize] = useState('');
+  const fonts = useWorkspaceFonts(active?.id);
+  const fontInput = useRef<HTMLInputElement>(null);
+  const [fontBusy, setFontBusy] = useState(false);
   const queryClient = useQueryClient();
   const signOut = useSignOut();
   const toast = useToast();
@@ -73,6 +88,72 @@ export default function SettingsPage() {
     },
   });
 
+  useEffect(() => {
+    setPreset((defaultsTheme?.preset as ThemePreset) ?? 'slate');
+    setAccent(defaultsTheme?.accent ?? active?.accentColor ?? '#B4432E');
+    setFooterLabel(defaultsTheme?.footerLabel ?? '');
+    setPageNumbers(defaultsTheme?.pageNumbers ?? true);
+    setHeadingFont(defaultsTheme?.typography?.headingFont ?? '');
+    setBodyFont(defaultsTheme?.typography?.bodyFont ?? '');
+    setBaseSize(
+      typeof defaultsTheme?.typography?.baseSize === 'number'
+        ? String(defaultsTheme.typography.baseSize)
+        : '',
+    );
+  }, [active?.accentColor, active?.id, defaultsTheme]);
+
+  const saveDefaults = useMutation({
+    mutationFn: () =>
+      api(`/workspaces/${active!.id}`, {
+        method: 'PATCH',
+        body: {
+          defaults: {
+            theme: {
+              preset,
+              accent,
+              pageNumbers,
+              footerLabel,
+              typography: {
+                ...(headingFont ? { headingFont } : {}),
+                ...(bodyFont ? { bodyFont } : {}),
+                ...(baseSize ? { baseSize: Number(baseSize) } : {}),
+              },
+            },
+          },
+        },
+      }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ME_KEY });
+      toast.push('Document defaults saved.', 'success');
+    },
+    onError: (err) => toast.push((err as ApiError).message, 'error'),
+  });
+
+  async function handleFontFile(file: File | undefined) {
+    if (!file || !active) return;
+    setFontBusy(true);
+    try {
+      await uploadFont(active.id, file);
+      await fonts.refetch();
+      toast.push('Font added to the workspace.', 'success');
+    } catch (err) {
+      toast.push((err as ApiError).message, 'error');
+    } finally {
+      setFontBusy(false);
+      if (fontInput.current) fontInput.current.value = '';
+    }
+  }
+
+  const removeFont = useMutation({
+    mutationFn: (fontId: string) =>
+      api(`/workspaces/${active!.id}/fonts/${fontId}`, { method: 'DELETE' }),
+    onSuccess: async () => {
+      await fonts.refetch();
+      toast.push('Font removed.', 'success');
+    },
+    onError: (err) => toast.push((err as ApiError).message, 'error'),
+  });
+
   const sessions = useQuery<{ sessions: SessionInfo[] }, ApiError>({
     queryKey: ['sessions'],
     queryFn: () => api<{ sessions: SessionInfo[] }>('/me/sessions'),
@@ -99,7 +180,7 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-[820px] space-y-5">
       <div>
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-mute">Account</p>
+        <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-mute">Account</p>
         <h1 className="mt-1.5 font-display text-[30px] leading-tight text-ink">Settings</h1>
         <p className="mt-1 text-[13.5px] text-ink-soft">Your profile, password and signed-in devices.</p>
       </div>
@@ -132,16 +213,23 @@ export default function SettingsPage() {
             <Field label="Email" htmlFor="profile-email" hint={me?.emailVerified ? 'Confirmed' : 'Not confirmed'}>
               <Input id="profile-email" value={me?.email ?? ''} disabled />
             </Field>
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               {!me?.emailVerified ? (
-                <Badge tone="amber">Confirm your email to secure the account</Badge>
+                <Badge tone="amber" className="min-w-0 whitespace-normal text-left">
+                  Confirm your email to secure the account
+                </Badge>
               ) : (
                 <span className="flex items-center gap-1.5 text-[12px] text-sage">
                   <ShieldCheck className="size-3.5" />
                   Email confirmed
                 </span>
               )}
-              <Button size="sm" loading={saveProfile.isPending} onClick={() => saveProfile.mutate()}>
+              <Button
+                size="sm"
+                className="ml-auto shrink-0 whitespace-nowrap"
+                loading={saveProfile.isPending}
+                onClick={() => saveProfile.mutate()}
+              >
                 Save changes
               </Button>
             </div>
@@ -192,6 +280,186 @@ export default function SettingsPage() {
         </form>
       </Card>
 
+      {canManage ? (
+        <Card className="p-5">
+          <SectionHeading
+            title="Document defaults"
+            description="Branding for new proposals. Templates keep their own palette unless they use Slate; typography and the footer apply everywhere."
+          />
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Field label="Page preset" htmlFor="defaults-preset">
+              <select
+                id="defaults-preset"
+                value={preset}
+                onChange={(event) => setPreset(event.target.value as ThemePreset)}
+                className="h-9 w-full rounded-[7px] border border-line bg-white px-2 text-[12.5px] text-ink"
+              >
+                {(Object.keys(PRESET_LABEL) as ThemePreset[]).map((key) => (
+                  <option key={key} value={key}>
+                    {PRESET_LABEL[key]}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Accent" htmlFor="defaults-accent" hint="Hex">
+              <span className="flex items-center gap-2">
+                <input
+                  id="defaults-accent"
+                  type="color"
+                  value={accent}
+                  onChange={(event) => setAccent(event.target.value)}
+                  className="size-8 cursor-pointer rounded-[5px] border border-line bg-white p-0.5"
+                />
+                <Input
+                  value={accent}
+                  onChange={(event) => setAccent(event.target.value)}
+                  className="font-mono text-[12px]"
+                />
+              </span>
+            </Field>
+            <Field label="Footer label" htmlFor="defaults-footer" hint="Optional">
+              <Input
+                id="defaults-footer"
+                value={footerLabel}
+                onChange={(event) => setFooterLabel(event.target.value)}
+                placeholder="TechEyrie · techEyrie.com"
+              />
+            </Field>
+            <div className="flex items-end">
+              <label className="flex items-center gap-2 pb-2 text-[12.5px] text-ink">
+                <input
+                  type="checkbox"
+                  checked={pageNumbers}
+                  onChange={(event) => setPageNumbers(event.target.checked)}
+                  className="accent-accent"
+                />
+                Show page numbers
+              </label>
+            </div>
+            <Field label="Heading font" htmlFor="defaults-heading">
+              <select
+                id="defaults-heading"
+                value={headingFont}
+                onChange={(event) => setHeadingFont(event.target.value)}
+                className="h-9 w-full rounded-[7px] border border-line bg-white px-2 text-[12.5px] text-ink"
+              >
+                <option value="">Preset</option>
+                {FONT_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {FONT_LABEL[key]}
+                  </option>
+                ))}
+                {fonts.fonts.map((font) => (
+                  <option key={font.key} value={font.key}>
+                    {font.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Body font" htmlFor="defaults-body">
+              <select
+                id="defaults-body"
+                value={bodyFont}
+                onChange={(event) => setBodyFont(event.target.value)}
+                className="h-9 w-full rounded-[7px] border border-line bg-white px-2 text-[12.5px] text-ink"
+              >
+                <option value="">Preset</option>
+                {FONT_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {FONT_LABEL[key]}
+                  </option>
+                ))}
+                {fonts.fonts.map((font) => (
+                  <option key={font.key} value={font.key}>
+                    {font.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Body size" htmlFor="defaults-size" hint="Points">
+              <Input
+                id="defaults-size"
+                type="number"
+                min={8}
+                max={16}
+                step={0.5}
+                value={baseSize}
+                onChange={(event) => setBaseSize(event.target.value)}
+                placeholder="10.5"
+              />
+            </Field>
+            <div className="sm:col-span-2 flex items-center justify-between">
+              <p className="text-[12px] text-mute">
+                Applied when a proposal is created from a template, the guided form or a client intake.
+              </p>
+              <Button size="sm" loading={saveDefaults.isPending} onClick={() => saveDefaults.mutate()}>
+                Save defaults
+              </Button>
+            </div>
+          </div>
+        </Card>
+      ) : null}
+
+      {canManage ? (
+        <Card className="p-5">
+          <SectionHeading
+            title="Custom fonts"
+            description="Upload the WOFF2, WOFF, TTF or OTF faces your studio is licensed to use. They appear in every font picker here."
+            action={
+              <Button
+                size="sm"
+                variant="secondary"
+                icon={<Upload className="size-3.5" />}
+                loading={fontBusy}
+                onClick={() => fontInput.current?.click()}
+              >
+                Upload font
+              </Button>
+            }
+          />
+          <input
+            ref={fontInput}
+            type="file"
+            accept=".woff2,.woff,.ttf,.otf,font/woff2,font/woff,font/ttf,font/otf"
+            className="hidden"
+            onChange={(event) => handleFontFile(event.target.files?.[0])}
+          />
+          <div className="mt-4 space-y-2">
+            {fonts.fonts.length === 0 ? (
+              <p className="rounded-[10px] border border-dashed border-line px-3 py-4 text-[12.5px] text-mute">
+                No custom fonts yet. Presets stay available either way.
+              </p>
+            ) : (
+              fonts.fonts.map((font) => (
+                <div
+                  key={font.id}
+                  className="flex items-center gap-3 rounded-[10px] border border-line bg-white/60 px-3 py-2"
+                >
+                  <span
+                    className="min-w-0 flex-1 truncate text-[15px] text-ink"
+                    style={{ fontFamily: fontStack(font.key as FontKey) }}
+                  >
+                    {font.name}
+                  </span>
+                  <span className="text-[12px] uppercase text-mute">
+                    {font.mime.replace('font/', '')} · {Math.max(1, Math.round(font.size / 1024))} KB
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Delete ${font.name}`}
+                    title="Delete font"
+                    onClick={() => removeFont.mutate(font.id)}
+                    className="grid size-7 place-items-center rounded-[5px] text-mute hover:bg-[#fbeeea] hover:text-[#8f3220]"
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+        </Card>
+      ) : null}
+
       <Card className="p-5">
         <SectionHeading
           title="Signed-in devices"
@@ -231,7 +499,7 @@ export default function SettingsPage() {
                     {describeUserAgent(session.userAgent)}
                     {session.current ? <Badge tone="sage">This device</Badge> : null}
                   </p>
-                  <p className="text-[11px] text-mute">
+                  <p className="text-[12px] text-mute">
                     {session.ip || 'unknown ip'} · active {relativeTime(session.lastUsedAt)}
                   </p>
                 </div>

@@ -8,6 +8,10 @@ import type { Block, PageTone } from './schema';
  * the only block that breaks across pages (row by row, repeating the header).
  * Everything else stays together; a block taller than a whole page gets an
  * automatic fit factor instead of being clipped by the page.
+ *
+ * A page break marked `layout: 'free'` opens a canvas page: the blocks after it
+ * are placed by their own frames instead of being stacked, so they skip the
+ * height accounting entirely.
  */
 
 export type TableSlice = {
@@ -19,9 +23,16 @@ export type TableSlice = {
 
 export type PageItem = { key: string; block: Block; slice?: TableSlice };
 
+export type PageRender = 'flow' | 'free';
+
 export type PageRecord = {
   items: PageItem[];
   tone: PageTone | 'cover';
+  render: PageRender;
+  /** This page's own background, when its page break overrides the theme. */
+  background?: import('./schema').PageBackground;
+  /** The page break that opened this page, so the editor can show its handle. */
+  breakId?: string;
   /** 0.94–1: shrink the flow slightly so an oversized block still fits. */
   fit?: number;
 };
@@ -48,22 +59,49 @@ export function planPages(
   contentHeight: number,
 ): PageRecord[] {
   const result: PageRecord[] = [];
-  let current: PageItem[] = [];
+  let current: PageRecord | null = null;
   let used = 0;
   // Set by the page break that opened the page; the noir preset paints the
   // masthead, black pages and the white timeline from it.
   let tone: PageTone | 'cover' = 'dark';
+  let render: PageRender = 'flow';
+  // A break opens the next page, but that page is only created by the first
+  // block after it. Remember the break so the page can show its handle.
+  let pendingBreak: string | undefined;
+  let pendingBackground: import('./schema').PageBackground | undefined;
 
-  const flush = () => {
-    if (current.length === 0) return;
-    result.push({ items: current, tone });
-    current = [];
+  // `open` mirrors "current is not null" without relying on the type checker's
+  // view of a variable that closures assign.
+  let open = false;
+
+  const start = (
+    nextTone: PageTone | 'cover',
+    nextRender: PageRender,
+    breakId?: string,
+    background?: import('./schema').PageBackground,
+  ): PageRecord => {
+    const page: PageRecord = { items: [], tone: nextTone, render: nextRender, breakId, background };
+    result.push(page);
+    current = page;
     used = 0;
+    open = true;
+    pendingBreak = undefined;
+    pendingBackground = undefined;
+    return page;
   };
 
+  const flush = () => {
+    current = null;
+    used = 0;
+    open = false;
+  };
+
+  const ensure = () => current ?? start(tone, render, pendingBreak, pendingBackground);
+
   const push = (item: PageItem, height: number) => {
+    const page = ensure();
     used += height;
-    current.push(item);
+    page.items.push(item);
   };
 
   const remaining = () => contentHeight - used;
@@ -72,15 +110,29 @@ export function planPages(
     if (block.type === 'pagebreak') {
       flush();
       tone = block.tone ?? 'dark';
+      render = block.layout === 'free' ? 'free' : 'flow';
+      pendingBackground = block.background;
+      // A canvas page exists even while it is empty: it is a surface, not a
+      // consequence of content.
+      if (render === 'free') start(tone, 'free', block.id, pendingBackground);
+      else pendingBreak = block.id;
       continue;
     }
 
     // A cover always owns its page — it is a full-bleed introduction.
     if (block.type === 'cover') {
       flush();
-      result.push({ items: [{ key: block.id, block }], tone: 'cover' });
-      used = 0;
+      start('cover', 'flow').items.push({ key: block.id, block });
+      // The cover owns its page; the next block starts a fresh one.
+      flush();
       tone = 'dark';
+      render = 'flow';
+      continue;
+    }
+
+    // Canvas pages place every block themselves; nothing flows or splits.
+    if (render === 'free') {
+      push({ key: block.id, block }, 0);
       continue;
     }
 
@@ -96,14 +148,14 @@ export function planPages(
     }
 
     if (!canSplit) {
-      if (current.length > 0) flush();
+      if (open) flush();
       push({ key: block.id, block }, height);
       // A single block taller than the text area would be clipped; fit it.
       if (height > contentHeight + 0.5) {
         const fit = Math.max(MIN_FIT, Math.min(1, contentHeight / height));
+        const page = result[result.length - 1];
+        if (page) page.fit = fit;
         flush();
-        const last = result[result.length - 1];
-        if (last) last.fit = fit;
       }
       continue;
     }
@@ -124,7 +176,7 @@ export function planPages(
       const firstRow = rowHeights[rowIndex] ?? 0;
 
       // A page with room for the header but not the next row ends here.
-      if (current.length > 0 && space < table.header + firstRow) {
+      if (open && space < table.header + firstRow) {
         flush();
         continue;
       }
@@ -164,6 +216,6 @@ export function planPages(
     }
   }
 
-  if (current.length > 0 || result.length === 0) result.push({ items: current, tone });
+  if (result.length === 0) result.push({ items: [], tone, render });
   return result;
 }

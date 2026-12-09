@@ -61,9 +61,9 @@ export async function exportDocToPdf(options: {
   pageSelector?: string;
   title: string;
 }): Promise<{ ok: true } | { ok: false; reason: string }> {
-  // Only rendered pages are exported: the hidden measuring page is also a
-  // `.doc-page` and must never reach the print document.
-  const { pageSelector = '.doc-page[data-doc-page]', title } = options;
+  // Only rendered document pages are exported: the hidden measuring page and
+  // the thumbnail rail are also `.doc-page` nodes and must never print.
+  const { pageSelector = '.doc-page[data-doc-page]:not([data-export-skip])', title } = options;
   const pages = Array.from(document.querySelectorAll<HTMLElement>(pageSelector));
   if (pages.length === 0) return { ok: false, reason: 'There is nothing to export yet.' };
 
