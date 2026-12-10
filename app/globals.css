@@ -218,12 +218,42 @@
   height: 100%;
 }
 
+/*
+   The rhythm between blocks. Each block type owns its own space, so a heading
+   does not print exactly like a paragraph. A block with `style.spacing`
+   overrides these numbers side by side.
+*/
 .doc-slot {
-  padding-bottom: 5mm;
+  padding-bottom: 3mm;
   position: relative;
 }
 
 .doc-slot:last-child {
+  padding-bottom: 0;
+}
+
+.doc-slot[data-block-type='heading'] {
+  padding-bottom: 2.5mm;
+}
+
+.doc-slot[data-block-type='heading']:not(:first-child) {
+  padding-top: 2mm;
+}
+
+.doc-slot[data-block-type='heading'][data-level='1']:not(:first-child) {
+  padding-top: 4mm;
+}
+
+.doc-slot[data-block-type='table'],
+.doc-slot[data-block-type='callout'],
+.doc-slot[data-block-type='columns'],
+.doc-slot[data-block-type='quote'],
+.doc-slot[data-block-type='image'] {
+  padding-bottom: 4mm;
+}
+
+.doc-slot[data-block-type='signature'],
+.doc-slot[data-block-type='terms'] {
   padding-bottom: 0;
 }
 
@@ -612,8 +642,10 @@
   position: absolute;
   left: 20mm;
   top: 21mm;
-  width: 27mm;
-  height: auto;
+  height: 12mm;
+  width: auto;
+  max-width: 40mm;
+  object-fit: contain;
   display: block;
 }
 
@@ -1453,12 +1485,20 @@
   pointer-events: none;
 }
 
+/*
+   Bands hug the body: the header ends 3mm above the first line and the footer
+   starts 3mm below the last one. A tall band (a logo row) grows into the
+   margin. The page reserves space when the margin is too small, so the band
+   can never print on top of the copy.
+*/
 .doc-furniture--header {
-  top: calc(var(--doc-margin-top, 22mm) - 9mm);
+  top: auto;
+  bottom: calc(100% - var(--doc-pad-top, 22mm) + 3mm);
 }
 
 .doc-furniture--footer {
-  bottom: calc(var(--doc-margin-bottom, 22mm) - 12mm);
+  top: calc(100% - var(--doc-pad-bottom, 22mm) + 3mm);
+  bottom: auto;
 }
 
 .doc-furniture[data-rule='true']::before {

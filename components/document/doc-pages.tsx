@@ -25,7 +25,7 @@ import {
 } from '@/lib/document/schema';
 import { HorizontalRuler, VerticalRuler } from './rulers';
 import { FontFaces } from './font-faces';
-import { frameToCss, themeVars } from '@/lib/document/style';
+import { frameToCss, spacingToCss, themeVars } from '@/lib/document/style';
 import {
   SHEET,
   clampFrame,
@@ -38,7 +38,14 @@ import {
   resizeFrame,
   stackFrames,
 } from '@/lib/document/frame';
-import { backgroundCss, backgroundFor, contentHeightMm, pageMargins, pagePaddingCss } from '@/lib/document/page';
+import {
+  backgroundCss,
+  backgroundFor,
+  contentHeightMm,
+  pageInsets,
+  pageMargins,
+  pagePaddingCss,
+} from '@/lib/document/page';
 import {
   bandIsVisible,
   footerBand,
@@ -190,6 +197,16 @@ export function DocPages({
 
   const guides: GuideLines = doc.guides ?? { x: [], y: [] };
 
+  // The noir mark is drawn from the cover logo, so the body only gives up
+  // space for it when the mark will actually print.
+  const hasChrome = useMemo(() => {
+    if (doc.theme.preset !== 'noir') return false;
+    const cover = doc.blocks.find((block) => block.type === 'cover');
+    return Boolean(cover && cover.type === 'cover' && cover.logo);
+  }, [doc.blocks, doc.theme.preset]);
+
+  const insets = useMemo(() => pageInsets(doc.theme, { chrome: hasChrome }), [doc.theme, hasChrome]);
+
   // Every edge worth snapping to: margins, page centre, the document's guides
   // and the other blocks on the sheet.
   const snapTargets = useMemo(() => {
@@ -237,7 +254,10 @@ export function DocPages({
 
     // The measuring page hugs its content so a late webfont swap or a resize
     // re-runs the split instead of being measured against a stale height.
-    const contentHeight = (contentHeightMm(pageMargins(doc.theme)) * 96) / 25.4;
+    // Bands and the noir mark take space from the body, so the plan must not
+    // give a block room that the printed page does not have.
+    const contentHeight =
+      ((contentHeightMm(pageMargins(doc.theme)) - insets.top - insets.bottom) * 96) / 25.4;
 
     const compute = () => {
       const slots = Array.from(host.querySelectorAll<HTMLElement>('[data-mid]'));
@@ -281,7 +301,7 @@ export function DocPages({
       observer.disconnect();
       window.clearTimeout(id);
     };
-  }, [doc.blocks, doc.theme, fontsReady, pagesPlan]);
+  }, [doc.blocks, doc.theme, fontsReady, insets.bottom, insets.top, pagesPlan]);
 
   const total = Math.max(pages.length, 1);
 
@@ -315,6 +335,9 @@ export function DocPages({
         ['--doc-margin-right' as string]: `${margins.right}mm`,
         ['--doc-margin-bottom' as string]: `${margins.bottom}mm`,
         ['--doc-margin-left' as string]: `${margins.left}mm`,
+        // The bands read these so they can hug the body on every page.
+        ['--doc-pad-top' as string]: `${margins.top}mm`,
+        ['--doc-pad-bottom' as string]: `${margins.bottom}mm`,
         ...padding,
         ...themeVars(doc.theme),
       }) as React.CSSProperties,
@@ -854,7 +877,14 @@ export function DocPages({
         }}
       >
         {doc.blocks.map((block) => (
-          <div key={block.id} data-mid={block.id} className="doc-slot">
+          <div
+            key={block.id}
+            data-mid={block.id}
+            data-block-type={block.type}
+            data-level={block.type === 'heading' ? block.level : undefined}
+            className="doc-slot"
+            style={spacingToCss(block.style)}
+          >
             <BlockView block={block} editing={false} onPatch={() => {}} />
           </div>
         ))}
@@ -893,6 +923,19 @@ export function DocPages({
             ? doc.blocks.find((block) => block.id === page.breakId)
             : undefined;
 
+          // A cover is full-bleed and prints no bands, so it keeps the plain
+          // margins. Every other page makes room for its header and footer.
+          const isCoverPage = page.tone === 'cover';
+          const padTop = margins.top + (isCoverPage ? 0 : insets.top);
+          const padBottom = margins.bottom + (isCoverPage ? 0 : insets.bottom);
+          const pageStyleHere = {
+            ...pageStyle,
+            paddingTop: `${padTop}mm`,
+            paddingBottom: `${padBottom}mm`,
+            ['--doc-pad-top' as string]: `${padTop}mm`,
+            ['--doc-pad-bottom' as string]: `${padBottom}mm`,
+          } as React.CSSProperties;
+
           return (
             <div key={pageIndex} className="flex w-full flex-col items-center gap-2">
               {breakBlock && !limit && typeof onlyPage !== 'number' ? (
@@ -908,7 +951,7 @@ export function DocPages({
                 data-tone={page.tone}
                 data-layout={page.render}
                 data-date={doc.theme.footerLabel}
-                style={pageStyle}
+                style={pageStyleHere}
                 onDragOver={(event) => {
                   if (!editing) return;
                   if (Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault();
@@ -1266,15 +1309,18 @@ export function DocPages({
                             {showDropLine ? <div data-print-hide className="doc-drop-line" /> : null}
                             <div
                               data-mid={block.id}
+                              data-block-type={block.type}
+                              data-level={block.type === 'heading' ? block.level : undefined}
                               className={clsx(
                                 'doc-slot group/slot',
                                 isDragged && 'doc-slot--dragging',
                               )}
-                              style={
-                                isDragged && dragging
+                              style={{
+                                ...spacingToCss(block.style),
+                                ...(isDragged && dragging
                                   ? { transform: `translateY(${dragging.dy}px)` }
-                                  : undefined
-                              }
+                                  : {}),
+                              }}
                             >
                               {isContinuation || !editing ? null : (
                                 <div

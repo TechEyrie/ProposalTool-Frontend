@@ -13,6 +13,43 @@ import {
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, CircleAlert, Eye, EyeOff, Info, X } from 'lucide-react';
 
+/**
+ * A small question mark with a short explanation. It opens on hover and on
+ * keyboard focus, so a mouse is never required.
+ */
+export function HelpTip({
+  children,
+  label = 'Help',
+  side = 'bottom',
+}: {
+  children: ReactNode;
+  label?: string;
+  side?: 'bottom' | 'right';
+}) {
+  return (
+    <span className="group/help relative inline-flex align-middle">
+      <button
+        type="button"
+        aria-label={label}
+        className="ml-1 grid size-4 shrink-0 place-items-center rounded-full border border-line bg-white/60 text-[9.5px] font-semibold text-mute transition hover:border-mute/60 hover:text-ink"
+      >
+        ?
+      </button>
+      <span
+        role="tooltip"
+        className={clsx(
+          'pointer-events-none absolute z-50 w-56 rounded-[8px] border border-line bg-paper px-2.5 py-2 text-left text-[11.5px] font-normal leading-snug text-ink-soft opacity-0 shadow-lift transition-opacity duration-150 group-hover/help:opacity-100 group-focus-within/help:opacity-100',
+          side === 'right'
+            ? 'left-[calc(100%+6px)] top-1/2 -translate-y-1/2'
+            : 'left-0 top-[calc(100%+6px)]',
+        )}
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
+
 /* ------------------------------------------------------------------ Button */
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'dark';

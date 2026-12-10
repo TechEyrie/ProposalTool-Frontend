@@ -58,6 +58,8 @@ export type BlockStyle = {
   valign?: 'top' | 'middle' | 'bottom';
   /** Scale copy down until it fits the frame's height. */
   fitFrame?: boolean;
+  /** Space around a flow block, in millimetres. Unset sides keep the rhythm. */
+  spacing?: { top?: number; bottom?: number; left?: number; right?: number };
 };
 
 /**

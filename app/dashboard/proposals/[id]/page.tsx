@@ -12,6 +12,7 @@ import {
   ChevronDown,
   Download,
   Eye,
+  HelpCircle,
   History,
   Layers,
   ListChecks,
@@ -156,6 +157,7 @@ export default function ProposalEditorPage() {
   const [chatOpen, setChatOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [templateName, setTemplateName] = useState('');
   const [savingTemplate, setSavingTemplate] = useState(false);
@@ -951,6 +953,17 @@ export default function ProposalEditorPage() {
         <Button size="sm" loading={exporting} onClick={openExport} icon={<Download className="size-3.5" />}>
           Export PDF
         </Button>
+
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => setHelpOpen(true)}
+          icon={<HelpCircle className="size-3.5" />}
+          aria-label="How this works"
+          title="How this works"
+        >
+          <span className="hidden lg:inline">Help</span>
+        </Button>
         </div>
 
         <div className="flex h-11 items-center gap-2 overflow-x-auto border-t border-line/70 px-4 [scrollbar-width:none] [&>*]:shrink-0">
@@ -1034,6 +1047,7 @@ export default function ProposalEditorPage() {
             }}
             icon={<SlidersHorizontal className="size-3.5" />}
             aria-pressed={inspectorOpen}
+            title="Position, size and space of the selected block"
           >
             <span className="hidden xl:inline">Layout</span>
           </Button>
@@ -1102,7 +1116,12 @@ export default function ProposalEditorPage() {
         ) : null}
 
         <div className={clsx('relative', !canEdit && 'hidden')}>
-          <Button size="sm" variant="secondary" onClick={() => setThemeOpen((v) => !v)}>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => setThemeOpen((v) => !v)}
+            title="Page margins, header, footer, logo and fonts"
+          >
             <Palette className="size-3.5" />
             Theme
             <ChevronDown className="size-3" />
@@ -1289,6 +1308,39 @@ export default function ProposalEditorPage() {
           </Button>
         </div>
       ) : null}
+
+      <Modal
+        open={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        size="md"
+        title="How this works"
+        description="Five short steps. You cannot break the document: every change can be undone."
+        footer={
+          <Button size="sm" onClick={() => setHelpOpen(false)}>
+            Got it
+          </Button>
+        }
+      >
+        <ol className="space-y-3 text-[13px] leading-relaxed text-ink-soft">
+          {[
+            ['1', 'Click any text on the page and type. It saves as you go.'],
+            ['2', 'Use the top toolbar for font, colour and alignment. The Space button sets the air above, below, left and right of the block.'],
+            ['3', 'Theme opens the page setup: margins, header, footer, logo, page numbers and fonts.'],
+            ['4', 'The Assistant rail writes and rewrites copy. Ask in your own words. Every turn can be undone.'],
+            ['5', 'Share sends a read-only link. Export PDF prints the exact pages you see.'],
+          ].map(([number, text]) => (
+            <li key={number} className="flex gap-2.5">
+              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-semibold text-paper">
+                {number}
+              </span>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 rounded-[8px] border border-line bg-white/60 px-3 py-2 text-[12px] text-mute">
+          Tip: a question mark next to a control opens a short note about what it does.
+        </p>
+      </Modal>
 
       <div className="flex min-h-0 flex-1">
         {/* AI rail — a drawer under lg, a column above it. */}

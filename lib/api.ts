@@ -70,12 +70,14 @@ async function refreshSession(): Promise<boolean> {
 type Options = {
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   body?: unknown;
+  /** Milliseconds before the request gives up. AI calls need more than 25s. */
+  timeoutMs?: number;
   /** Internal: prevents infinite refresh loops. */
   retry?: boolean;
 };
 
 export async function api<T>(path: string, options: Options = {}): Promise<T> {
-  const { method = 'GET', body, retry = true } = options;
+  const { method = 'GET', body, retry = true, timeoutMs = 25_000 } = options;
   const headers: Record<string, string> = { Accept: 'application/json' };
 
   if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -94,7 +96,7 @@ export async function api<T>(path: string, options: Options = {}): Promise<T> {
       body: body !== undefined ? JSON.stringify(body) : undefined,
       cache: 'no-store',
       // A request that never settles would leave the auth gate spinning.
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     throw new ApiError(0, 'NETWORK', 'Cannot reach the server. It may be waking up — try again in a moment.');

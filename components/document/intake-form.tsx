@@ -1,7 +1,9 @@
 'use client';
 
-import { Plus, Trash2 } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ImagePlus, Loader2, Plus, Trash2, X } from 'lucide-react';
 import { Field, Input, Select, inputClass } from '@/components/ui';
+import { uploadImage } from '@/lib/api';
 import type { IntakeAnswers, PricingRow } from '@/lib/document/intake';
 
 /**
@@ -15,11 +17,16 @@ export function IntakeForm({
   onChange,
   disabled,
   compact,
+  workspaceId,
+  canUpload = false,
 }: {
   answers: IntakeAnswers;
   onChange: (patch: Partial<IntakeAnswers>) => void;
   disabled?: boolean;
   compact?: boolean;
+  /** Needed to upload a logo; the public intake page has no workspace. */
+  workspaceId?: string;
+  canUpload?: boolean;
 }) {
   const pricing = answers.pricing ?? [];
 
@@ -229,13 +236,13 @@ export function IntakeForm({
               />
             </div>
           </Field>
-          <Field label="Logo URL" htmlFor="intake-logo" hint="Optional">
-            <Input
-              id="intake-logo"
-              value={answers.logoUrl ?? ''}
+          <Field label="Logo" htmlFor="intake-logo" hint="Optional">
+            <LogoField
+              answers={answers}
+              onChange={onChange}
+              workspaceId={workspaceId}
+              canUpload={canUpload}
               disabled={disabled}
-              placeholder="https://…/logo.png"
-              onChange={(event) => onChange({ logoUrl: event.target.value })}
             />
           </Field>
         </div>
@@ -278,5 +285,135 @@ export function IntakeForm({
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-mute">{children}</p>
+  );
+}
+
+/**
+ * The studio mark. A studio uploads a file; a client on a public link can only
+ * paste a URL, because they have no workspace to upload into.
+ */
+export function LogoField({
+  answers,
+  onChange,
+  workspaceId,
+  canUpload = false,
+  disabled,
+}: {
+  answers: IntakeAnswers;
+  onChange: (patch: Partial<IntakeAnswers>) => void;
+  workspaceId?: string;
+  canUpload?: boolean;
+  disabled?: boolean;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const url = answers.logoUrl ?? '';
+
+  const upload = async (file: File) => {
+    if (!workspaceId) return;
+    setBusy(true);
+    setError('');
+    try {
+      const image = await uploadImage(workspaceId, file);
+      onChange({ logoUrl: image.url, logoInHeader: answers.logoInHeader ?? true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'That logo could not be uploaded.');
+    } finally {
+      setBusy(false);
+      if (inputRef.current) inputRef.current.value = '';
+    }
+  };
+
+  return (
+    <div className="space-y-1.5">
+      {url ? (
+        <div className="flex items-center gap-2 rounded-[8px] border border-line bg-white p-2">
+          <img src={url} alt="Selected logo" className="h-8 w-auto max-w-[92px] object-contain" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[12px] text-ink">Logo selected</p>
+            <button
+              type="button"
+              disabled={disabled || !canUpload}
+              onClick={() => inputRef.current?.click()}
+              className="text-[11.5px] font-medium text-accent hover:underline disabled:opacity-50"
+            >
+              Change
+            </button>
+          </div>
+          <button
+            type="button"
+            aria-label="Remove logo"
+            disabled={disabled}
+            onClick={() => onChange({ logoUrl: '' })}
+            className="grid size-7 place-items-center rounded-[5px] text-mute transition hover:bg-ink/5 hover:text-[#a8432f]"
+          >
+            <X className="size-3.5" />
+          </button>
+        </div>
+      ) : canUpload ? (
+        <button
+          type="button"
+          disabled={disabled || busy || !workspaceId}
+          onClick={() => inputRef.current?.click()}
+          onDragOver={(event) => {
+            if (!disabled) event.preventDefault();
+          }}
+          onDrop={(event) => {
+            event.preventDefault();
+            const file = event.dataTransfer.files[0];
+            if (file) void upload(file);
+          }}
+          className="flex w-full items-center gap-2 rounded-[8px] border border-dashed border-line bg-white px-2.5 py-2.5 text-left transition hover:border-accent/50 disabled:opacity-60"
+        >
+          {busy ? (
+            <Loader2 className="size-4 animate-spin text-mute" />
+          ) : (
+            <ImagePlus className="size-4 text-mute" />
+          )}
+          <span className="min-w-0">
+            <span className="block text-[12px] font-medium text-ink">
+              {busy ? 'Uploading…' : 'Upload a logo'}
+            </span>
+            <span className="block text-[11.5px] text-mute">PNG, JPG or WebP · drag and drop works</span>
+          </span>
+        </button>
+      ) : (
+        <Input
+          id="intake-logo"
+          value={url}
+          disabled={disabled}
+          placeholder="https://…/logo.png"
+          onChange={(event) => onChange({ logoUrl: event.target.value })}
+        />
+      )}
+
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        aria-label="Logo file"
+        className="hidden"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          if (file) void upload(file);
+        }}
+      />
+
+      {canUpload && url ? (
+        <label className="flex items-center gap-1.5 text-[12px] text-ink-soft">
+          <input
+            type="checkbox"
+            checked={answers.logoInHeader !== false}
+            disabled={disabled}
+            onChange={(event) => onChange({ logoInHeader: event.target.checked })}
+            className="size-3.5 accent-[#B4432E]"
+          />
+          Show the logo in the header of every page
+        </label>
+      ) : null}
+
+      {error ? <p className="text-[12px] text-[#a8432f]">{error}</p> : null}
+    </div>
   );
 }

@@ -7,6 +7,7 @@ import {
   AlignJustify,
   AlignLeft,
   AlignRight,
+  ArrowUpDown,
   Baseline,
   Bold,
   CaseUpper,
@@ -61,7 +62,7 @@ export function FormatToolbar({
   fonts?: { key: string; name: string }[];
   disabled?: boolean;
 }) {
-  const [panel, setPanel] = useState<'color' | 'highlight' | null>(null);
+  const [panel, setPanel] = useState<'color' | 'highlight' | 'spacing' | null>(null);
   const [tick, setTick] = useState(0);
   const [sizeDraft, setSizeDraft] = useState('');
   const sizeFocused = useRef(false);
@@ -184,6 +185,7 @@ export function FormatToolbar({
       textTransform: undefined,
       background: undefined,
       align: undefined,
+      spacing: undefined,
     });
   };
 
@@ -423,7 +425,7 @@ export function FormatToolbar({
       </label>
 
       <label className="flex items-center gap-1 text-[12px] text-mute">
-        Spacing
+        Tracking
         <select
           aria-label="Letter spacing"
           value={style.letterSpacing ?? ''}
@@ -440,6 +442,74 @@ export function FormatToolbar({
           ))}
         </select>
       </label>
+
+      <div className="relative">
+        <ToolButton
+          label="Space around block"
+          title="Space above, below and beside this block"
+          active={panel === 'spacing'}
+          onClick={() => setPanel(panel === 'spacing' ? null : 'spacing')}
+        >
+          <ArrowUpDown className="size-3.5" />
+        </ToolButton>
+        {panel === 'spacing' ? (
+          <div className="absolute left-0 top-[calc(100%+4px)] z-40 w-[212px] rounded-[8px] border border-line bg-paper p-2 shadow-lift">
+            <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.14em] text-mute">
+              Space around block
+            </p>
+            <div className="grid grid-cols-2 gap-1.5">
+              {(['top', 'bottom', 'left', 'right'] as const).map((side) => (
+                <label key={side} className="block">
+                  <span className="text-[10px] capitalize text-mute">{side}</span>
+                  <span className="mt-0.5 flex items-center rounded-[5px] border border-line bg-white px-1.5">
+                    <input
+                      type="number"
+                      min={0}
+                      max={60}
+                      step={0.5}
+                      aria-label={`Space ${side}`}
+                      value={style.spacing?.[side] ?? 0}
+                      onChange={(event) => {
+                        const next = Number(event.target.value);
+                        if (Number.isFinite(next)) {
+                          onStyle({ spacing: { ...style.spacing, [side]: next } });
+                        }
+                      }}
+                      className="h-6 w-full min-w-0 bg-transparent text-[12px] text-ink outline-none"
+                    />
+                    <span className="text-[9.5px] text-mute">mm</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <div className="mt-1.5 flex gap-1">
+              {(
+                [
+                  ['Tight', { top: 1, bottom: 1 }],
+                  ['Normal', { top: 2, bottom: 3 }],
+                  ['Roomy', { top: 4, bottom: 6 }],
+                ] as const
+              ).map(([label, preset]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => onStyle({ spacing: { ...style.spacing, ...preset } })}
+                  className="flex-1 rounded-[5px] border border-line px-1 py-1 text-[10.5px] text-ink-soft transition hover:border-mute/50 hover:text-ink"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => onStyle({ spacing: undefined })}
+              className="mt-1 w-full rounded-[5px] px-1 py-1 text-[10.5px] text-mute transition hover:bg-ink/5 hover:text-ink"
+            >
+              Reset to document rhythm
+            </button>
+          </div>
+        ) : null}
+      </div>
 
       <ToolButton
         label="Uppercase"

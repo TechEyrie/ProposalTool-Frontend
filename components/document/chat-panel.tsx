@@ -21,7 +21,6 @@ import {
   type ChangeNote,
   type ChatHistoryEntry,
   type EditorSelection,
-  type Quota,
 } from '@/lib/document/chat';
 
 type ToolChip = { name: string; label: string; ok: boolean; error?: string };
@@ -84,7 +83,6 @@ export function ChatPanel({
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
-  const [quota, setQuota] = useState<Quota | null>(null);
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [undoing, setUndoing] = useState<string | null>(null);
 
@@ -95,12 +93,11 @@ export function ChatPanel({
 
   useEffect(() => {
     let alive = true;
-    api<{ quota: Quota; configured: boolean }>(
+    api<{ configured: boolean }>(
       `/workspaces/${workspaceId}/proposals/${proposalId}/ai/quota`,
     )
       .then((data) => {
         if (!alive) return;
-        setQuota(data.quota);
         setConfigured(data.configured);
       })
       .catch(() => {
@@ -162,7 +159,6 @@ export function ChatPanel({
           selection,
           signal: controller.signal,
           handlers: {
-            onMeta: (meta) => setQuota(meta.quota),
             onStatus: (next) => setStatus(next),
             onDelta: (chunk) =>
               patchMessage(assistantId, (entry) => ({ ...entry, text: entry.text + chunk })),
@@ -170,7 +166,6 @@ export function ChatPanel({
               patchMessage(assistantId, (entry) => ({ ...entry, tools: [...entry.tools, tool] })),
             onPreview: (doc) => onPreview(doc),
             onDone: (done) => {
-              setQuota(done.quota ?? null);
               onPreview(null);
               patchMessage(assistantId, (entry) => ({
                 ...entry,
@@ -269,14 +264,6 @@ export function ChatPanel({
           ) : null}
         </div>
         <div className="flex items-center gap-1">
-          {quota ? (
-            <span
-              className="rounded-full border border-white/12 px-2 py-0.5 text-[9.5px] tracking-wide text-paper/45"
-              title={`Resets ${new Date(quota.resetAt).toLocaleString()}`}
-            >
-              {quota.remaining} left today
-            </span>
-          ) : null}
           {onClose ? (
             <button
               onClick={onClose}

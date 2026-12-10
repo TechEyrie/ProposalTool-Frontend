@@ -26,6 +26,27 @@ describe('toLines', () => {
   });
 });
 
+describe('logo', () => {
+  it('prints the uploaded logo on the cover and in the header', () => {
+    const doc = applyAnswers(templateDoc(), {
+      clientName: 'V2 3D Printing',
+      logoUrl: 'https://example.com/logo.png',
+    });
+    const cover = doc.blocks[0];
+    expect(cover.type === 'cover' ? cover.logo : '').toBe('https://example.com/logo.png');
+    expect(doc.theme.furniture?.header?.logo).toBe('https://example.com/logo.png');
+  });
+
+  it('can keep the header clean', () => {
+    const doc = applyAnswers(templateDoc(), {
+      clientName: 'V2 3D Printing',
+      logoUrl: 'https://example.com/logo.png',
+      logoInHeader: false,
+    });
+    expect(doc.theme.furniture?.header?.logo).toBeUndefined();
+  });
+});
+
 describe('pricing', () => {
   it('totals the numeric rows', () => {
     expect(

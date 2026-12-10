@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { frameToCss, styleToCss, themeVars } from './style';
+import { frameToCss, spacingToCss, styleToCss, themeVars } from './style';
 import { DEFAULT_THEME } from './schema';
 
 describe('styleToCss', () => {
@@ -45,6 +45,27 @@ describe('styleToCss', () => {
 
   it('returns an empty object for no style', () => {
     expect(styleToCss(undefined)).toEqual({});
+  });
+});
+
+describe('spacingToCss', () => {
+  it('emits only the sides that were set', () => {
+    expect(spacingToCss({ spacing: { top: 4, bottom: 0 } })).toEqual({
+      paddingTop: '4mm',
+      paddingBottom: '0mm',
+    });
+  });
+
+  it('returns nothing without spacing', () => {
+    expect(spacingToCss(undefined)).toEqual({});
+    expect(spacingToCss({})).toEqual({});
+  });
+
+  it('clamps a value that would swallow the page', () => {
+    expect(spacingToCss({ spacing: { left: 200, right: -4 } })).toEqual({
+      paddingLeft: '60mm',
+      paddingRight: '0mm',
+    });
   });
 });
 

@@ -113,6 +113,22 @@ export function styleToCss(style?: BlockStyle): CSSProperties {
   return css;
 }
 
+/**
+ * Flow spacing → padding in millimetres. A side that was not set emits
+ * nothing, so the block keeps the document's rhythm on that side.
+ */
+export function spacingToCss(style?: BlockStyle): CSSProperties {
+  const spacing = style?.spacing;
+  if (!spacing) return {};
+  const css: CSSProperties = {};
+  const mm = (value: number) => `${Math.min(60, Math.max(0, value))}mm`;
+  if (typeof spacing.top === 'number') css.paddingTop = mm(spacing.top);
+  if (typeof spacing.bottom === 'number') css.paddingBottom = mm(spacing.bottom);
+  if (typeof spacing.left === 'number') css.paddingLeft = mm(spacing.left);
+  if (typeof spacing.right === 'number') css.paddingRight = mm(spacing.right);
+  return css;
+}
+
 /** Absolute-placement CSS for a free page. Frame values are millimetres. */
 export function frameToCss(frame?: BlockFrame): CSSProperties {
   if (!frame) return {};

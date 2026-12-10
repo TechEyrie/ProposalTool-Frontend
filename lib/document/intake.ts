@@ -28,6 +28,8 @@ export type IntakeAnswers = {
   contactPhone?: string;
   brandColor?: string;
   logoUrl?: string;
+  /** Print the logo in the header of every body page, not only the cover. */
+  logoInHeader?: boolean;
   tone?: 'formal' | 'friendly' | 'concise';
   includeTerms?: boolean;
 };
@@ -219,6 +221,16 @@ export function applyAnswers(doc: Doc, answers: IntakeAnswers, studioName = 'Stu
 
   if (/^#[0-9a-fA-F]{6}$/.test(accent)) theme.accent = accent;
 
+  // One logo, two places: the cover and the header band. A studio that wants
+  // a clean header can turn the band off with one checkbox.
+  const logo = text(answers.logoUrl);
+  if (logo && answers.logoInHeader !== false) {
+    theme.furniture = {
+      ...(doc.theme.furniture ?? {}),
+      header: { ...(doc.theme.furniture?.header ?? {}), logo },
+    };
+  }
+
   const client = text(answers.clientName);
   const project = text(answers.projectTitle);
   const summary = text(answers.summary);
@@ -242,7 +254,7 @@ export function applyAnswers(doc: Doc, answers: IntakeAnswers, studioName = 'Stu
       title: project || client || block.title,
       subtitle: summary && summary.length <= 400 ? summary : block.subtitle,
       meta: meta.length > 0 ? meta : block.meta,
-      logo: text(answers.logoUrl) || block.logo,
+      logo: logo || block.logo,
     };
   });
 

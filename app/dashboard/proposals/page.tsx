@@ -216,6 +216,7 @@ export default function ProposalsPage() {
               variant="secondary"
               icon={<Wand2 className="size-4" />}
               onClick={() => setWizardOpen(true)}
+              title="Write one paragraph and let AI fill the form, then check the live document"
             >
               Guided form
             </Button>

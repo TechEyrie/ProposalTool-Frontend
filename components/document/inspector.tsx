@@ -201,7 +201,9 @@ export function Inspector({
         </>
       ) : null}
 
-      <p className="mb-1.5 mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-mute">Spacing</p>
+      <p className="mb-1.5 mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-mute">
+        Line spacing
+      </p>
       <div className="grid grid-cols-2 gap-1.5">
         <Num
           label="Line"
@@ -220,6 +222,62 @@ export function Inspector({
           onChange={(letterSpacing) => patchStyle({ letterSpacing })}
         />
       </div>
+
+      <div className="mb-1.5 mt-3 flex items-center justify-between">
+        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-mute">
+          Space around block
+        </p>
+        <button
+          type="button"
+          onClick={() => patchStyle({ spacing: undefined })}
+          title="Remove the custom space and keep the document rhythm"
+          className="rounded-[4px] px-1.5 py-0.5 text-[10px] font-medium text-mute transition hover:bg-ink/5 hover:text-ink"
+        >
+          Reset
+        </button>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        <Num
+          label="Top"
+          value={style.spacing?.top ?? 0}
+          min={0}
+          max={60}
+          step={0.5}
+          suffix="mm"
+          onChange={(top) => patchStyle({ spacing: { ...style.spacing, top } })}
+        />
+        <Num
+          label="Bottom"
+          value={style.spacing?.bottom ?? 0}
+          min={0}
+          max={60}
+          step={0.5}
+          suffix="mm"
+          onChange={(bottom) => patchStyle({ spacing: { ...style.spacing, bottom } })}
+        />
+        <Num
+          label="Left"
+          value={style.spacing?.left ?? 0}
+          min={0}
+          max={60}
+          step={0.5}
+          suffix="mm"
+          onChange={(left) => patchStyle({ spacing: { ...style.spacing, left } })}
+        />
+        <Num
+          label="Right"
+          value={style.spacing?.right ?? 0}
+          min={0}
+          max={60}
+          step={0.5}
+          suffix="mm"
+          onChange={(right) => patchStyle({ spacing: { ...style.spacing, right } })}
+        />
+      </div>
+      <p className="mt-1 text-[12px] leading-snug text-mute">
+        Space between this block and the ones above, below and to the sides. 0 keeps the
+        document rhythm.
+      </p>
 
       {block.type === 'shape' ? (
         <>
