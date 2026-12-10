@@ -1565,6 +1565,22 @@
   margin-bottom: 1mm;
 }
 
+/* A white logo vanishes on white paper. The band logo follows the paper, the
+   way the printed mark does: black on white, unchanged on the dark pages. */
+.doc-page[data-preset='noir'] .doc-furniture__logo { filter: none; }
+
+/* A band logo the user chose replaces the printed noir mark, so the two never
+   stack on top of each other in the top margin. */
+.doc-page[data-preset='noir']:has(.doc-furniture__logo) .doc-chrome__logo {
+  display: none;
+}
+.doc-page:not([data-preset='noir']) .doc-furniture__logo,
+.doc-page[data-preset='noir'][data-tone='light'] .doc-furniture__logo,
+.doc-page[data-preset='noir'][data-tone='split'] .doc-furniture--header .doc-furniture__logo,
+.doc-page[data-preset='noir'][data-tone='band'] .doc-furniture--footer .doc-furniture__logo {
+  filter: brightness(0);
+}
+
 /* In the editor, the header and footer margins are click targets. The label
    shows on hover so the band is easy to find, and it never prints. */
 
