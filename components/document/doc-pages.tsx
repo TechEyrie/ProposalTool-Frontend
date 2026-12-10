@@ -137,6 +137,7 @@ export function DocPages({
   exportable = true,
   comments = [],
   onSelectThread,
+  onEditFurniture,
 }: {
   doc: Doc;
   editing?: boolean;
@@ -169,6 +170,8 @@ export function DocPages({
   /** Review comments, drawn as pins on their pages. */
   comments?: CommentThread[];
   onSelectThread?: (id: string) => void;
+  /** Opens the design panel on a band. Only the editor passes this. */
+  onEditFurniture?: (kind: 'header' | 'footer') => void;
 }) {
   const measureRef = useRef<HTMLDivElement>(null);
   const [ownPages, setOwnPages] = useState<PageRecord[]>([]);
@@ -1413,6 +1416,37 @@ export function DocPages({
                       onClick={onSelectThread}
                     />
                   ))}
+
+                {editing && !isCoverPage && onEditFurniture ? (
+                  <>
+                    <button
+                      type="button"
+                      data-print-hide
+                      data-band-hit="header"
+                      className="doc-band-hit doc-band-hit--header"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onEditFurniture('header');
+                      }}
+                      title="Edit the header"
+                    >
+                      Header · edit
+                    </button>
+                    <button
+                      type="button"
+                      data-print-hide
+                      data-band-hit="footer"
+                      className="doc-band-hit doc-band-hit--footer"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onEditFurniture('footer');
+                      }}
+                      title="Edit the footer"
+                    >
+                      Footer · edit
+                    </button>
+                  </>
+                ) : null}
 
                 <PageFurniture
                   pageIndex={pageIndex}

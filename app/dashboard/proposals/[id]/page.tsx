@@ -2,14 +2,13 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   AlertTriangle,
   ArrowLeft,
   Bookmark,
   Check,
-  ChevronDown,
   Download,
   Eye,
   HelpCircle,
@@ -29,6 +28,7 @@ import {
   MessageSquare,
   Sparkles,
   Undo2,
+  X,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { Button, Field, Input, Modal, Spinner, relativeTime, useToast } from '@/components/ui';
@@ -43,6 +43,7 @@ import { Inspector } from '@/components/document/inspector';
 import { FindReplace } from '@/components/document/find-replace';
 import { ImageLibrary } from '@/components/document/image-library';
 import { PageRail } from '@/components/document/page-rail';
+import { DesignPanel } from '@/components/document/design-panel';
 import { useWorkspaceFonts } from '@/lib/use-workspace-fonts';
 import type { Intake } from '@/lib/document/intake';
 import { ChatPanel } from '@/components/document/chat-panel';
@@ -65,21 +66,7 @@ import {
   replyToThread,
   setThreadResolved,
 } from '@/lib/document/comments';
-import { pageMargins } from '@/lib/document/page';
-import { FONT_KEYS, FONT_LABEL } from '@/lib/document/style';
-import {
-  PRESET_LABEL,
-  createBlock,
-  newId,
-  type Block,
-  type BlockFrame,
-  type BlockStyle,
-  type Doc,
-  type FontKey,
-  type FurnitureBand,
-  type ThemePreset,
-  type Typography,
-} from '@/lib/document/schema';
+import { createBlock, newId, type Block, type BlockFrame, type BlockStyle, type Doc } from '@/lib/document/schema';
 
 type ClientReview = {
   outcome: 'approved' | 'changes_requested';
@@ -103,8 +90,6 @@ type ProposalPayload = {
 
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'error' | 'conflict';
 
-const ACCENTS = ['#B4432E', '#1F3A5F', '#2F6B57', '#6B4E8F', '#8A6A2F', '#17181B'];
-
 export default function ProposalEditorPage() {
   const params = useParams<{ id: string }>();
   const id = params?.id ?? '';
@@ -126,7 +111,7 @@ export default function ProposalEditorPage() {
   const [intake, setIntake] = useState<Intake | null>(null);
   const [intakeOpen, setIntakeOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
-  const [rightTab, setRightTab] = useState<'layout' | 'layers' | 'comments'>('layout');
+  const [rightTab, setRightTab] = useState<'layout' | 'layers' | 'comments' | 'design'>('layout');
   const [reviewMode, setReviewMode] = useState(false);
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
   const [commentAnchor, setCommentAnchor] = useState<{
@@ -147,7 +132,7 @@ export default function ProposalEditorPage() {
   const [zoom, setZoom] = useState(0.9);
   const canvasRef = useRef<HTMLDivElement>(null);
   const fitted = useRef(false);
-  const [themeOpen, setThemeOpen] = useState(false);
+  const [designFocus, setDesignFocus] = useState<'header' | 'footer' | null>(null);
   const [exporting, setExporting] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportPages, setExportPages] = useState(0);
@@ -1115,37 +1100,35 @@ export default function ProposalEditorPage() {
           </Button>
         ) : null}
 
-        <div className={clsx('relative', !canEdit && 'hidden')}>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => setThemeOpen((v) => !v)}
-            title="Page margins, header, footer, logo and fonts"
-          >
-            <Palette className="size-3.5" />
-            Theme
-            <ChevronDown className="size-3" />
-          </Button>
-          {themeOpen ? (
-            <ThemePanel
-              doc={doc}
-              workspaceId={active.id}
-              fonts={workspaceFonts}
-              onChange={(patchTheme) =>
-                changeDoc((current) => ({ ...current, theme: { ...current.theme, ...patchTheme } }))
-              }
-              onLogo={(url) =>
-                changeDoc((current) => ({
-                  ...current,
-                  blocks: current.blocks.map((block, index) =>
-                    index === 0 && block.type === 'cover' ? { ...block, logo: url || undefined } : block,
-                  ),
-                }))
-              }
-              onClose={() => setThemeOpen(false)}
-            />
-          ) : null}
-        </div>
+        {canEdit ? (
+          <>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                setRightTab('design');
+                setInspectorOpen(true);
+              }}
+              icon={<Palette className="size-3.5" />}
+              aria-pressed={rightTab === 'design' && inspectorOpen}
+              title="Theme, logo, header, footer, page numbers, margins and fonts"
+            >
+              <span className="hidden xl:inline">Design</span>
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                setDesignFocus('header');
+                setRightTab('design');
+                setInspectorOpen(true);
+              }}
+              title="Edit the header and footer of every page"
+            >
+              Header &amp; footer
+            </Button>
+          </>
+        ) : null}
 
         {live.viewers.length > 0 ? (
           <div
@@ -1325,7 +1308,7 @@ export default function ProposalEditorPage() {
           {[
             ['1', 'Click any text on the page and type. It saves as you go.'],
             ['2', 'Use the top toolbar for font, colour and alignment. The Space button sets the air above, below, left and right of the block.'],
-            ['3', 'Theme opens the page setup: margins, header, footer, logo, page numbers and fonts.'],
+            ['3', 'Design opens the page setup: theme, logo, header, footer, page numbers, margins and fonts. Click the header or footer on the page to jump straight to it.'],
             ['4', 'The Assistant rail writes and rewrites copy. Ask in your own words. Every turn can be undone.'],
             ['5', 'Share sends a read-only link. Export PDF prints the exact pages you see.'],
           ].map(([number, text]) => (
@@ -1412,6 +1395,11 @@ export default function ProposalEditorPage() {
                 setRightTab('comments');
                 setInspectorOpen(true);
               }}
+              onEditFurniture={(kind) => {
+                setDesignFocus(kind);
+                setRightTab('design');
+                setInspectorOpen(true);
+              }}
               onGuidesChange={(guides) => changeDoc((current) => ({ ...current, guides }))}
               onPagesChange={handlePagesChange}
               onOpenImageLibrary={(blockId) => {
@@ -1429,15 +1417,24 @@ export default function ProposalEditorPage() {
 
         {canEdit && inspectorOpen ? (
           <div
-            className="hidden w-[268px] shrink-0 overflow-y-auto border-l border-line bg-paper p-3 lg:block"
+            className="fixed inset-0 z-30 bg-ink/30 backdrop-blur-[1px] lg:hidden"
+            onClick={() => setInspectorOpen(false)}
+            aria-hidden
+          />
+        ) : null}
+
+        {canEdit && inspectorOpen ? (
+          <div
+            className="fixed inset-y-0 right-0 z-40 w-[min(92vw,320px)] shrink-0 overflow-y-auto border-l border-line bg-paper p-3 shadow-paper lg:static lg:z-auto lg:w-[268px] lg:shadow-none"
             data-testid="right-rail"
           >
-            <div className="mb-3 flex gap-1 rounded-[8px] border border-line p-0.5">
+            <div className="mb-3 flex items-center gap-1 rounded-[8px] border border-line p-0.5">
               {(
                 [
                   ['layout', 'Layout'],
                   ['layers', 'Layers'],
                   ['comments', 'Comments'],
+                  ['design', 'Design'],
                 ] as const
               ).map(([value, label]) => (
                 <button
@@ -1446,13 +1443,21 @@ export default function ProposalEditorPage() {
                   onClick={() => setRightTab(value)}
                   aria-pressed={rightTab === value}
                   className={clsx(
-                    'flex-1 rounded-[6px] px-1 py-1 text-[12px] font-medium transition',
+                    'flex-1 rounded-[6px] px-0.5 py-1 text-[11px] font-medium transition',
                     rightTab === value ? 'bg-ink text-paper' : 'text-mute hover:text-ink',
                   )}
                 >
                   {label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setInspectorOpen(false)}
+                aria-label="Close the panel"
+                className="grid size-6 shrink-0 place-items-center rounded-[6px] text-mute hover:text-ink lg:hidden"
+              >
+                <X className="size-3.5" />
+              </button>
             </div>
 
             {rightTab === 'layout' ? (
@@ -1468,6 +1473,31 @@ export default function ProposalEditorPage() {
                   Click a block to see its position, size and spacing.
                 </p>
               )
+            ) : null}
+
+            {rightTab === 'design' ? (
+              <DesignPanel
+                doc={doc}
+                workspaceId={active.id}
+                fonts={workspaceFonts}
+                focus={designFocus}
+                onChange={(patchTheme) =>
+                  changeDoc((current) => ({
+                    ...current,
+                    theme: { ...current.theme, ...patchTheme },
+                  }))
+                }
+                onLogo={(url) =>
+                  changeDoc((current) => ({
+                    ...current,
+                    blocks: current.blocks.map((block, index) =>
+                      index === 0 && block.type === 'cover'
+                        ? { ...block, logo: url || undefined }
+                        : block,
+                    ),
+                  }))
+                }
+              />
             ) : null}
 
             {rightTab === 'layers' ? (
@@ -1703,499 +1733,5 @@ function SaveIndicator({ status, dirty }: { status: SaveStatus; dirty: boolean }
     );
   }
   return <span className="block text-[12px] text-mute">Draft</span>;
-}
-
-/** Three-slot header or footer band, with its own colour, size and logo. */
-function BandEditor({
-  title,
-  band,
-  fallback,
-  onChange,
-  onUpload,
-}: {
-  title: string;
-  band?: FurnitureBand;
-  fallback?: string;
-  onChange: (patch: Partial<FurnitureBand>) => void;
-  onUpload: (file: File) => Promise<void>;
-}) {
-  const input = useRef<HTMLInputElement>(null);
-  const slots = [
-    ['left', 'Left', band?.left ?? ''] as const,
-    ['center', 'Centre', band?.center ?? fallback ?? ''] as const,
-    ['right', 'Right', band?.right ?? ''] as const,
-  ];
-
-  return (
-    <div data-band={title.toLowerCase()} className="mt-3 rounded-[8px] border border-line p-2">
-      <div className="flex items-center justify-between">
-        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-mute">{title}</p>
-        <span className="flex items-center gap-1">
-          <input
-            type="color"
-            value={band?.color ?? '#8a8275'}
-            aria-label={`${title} colour`}
-            onChange={(event) => onChange({ color: event.target.value })}
-            className="h-5 w-7 cursor-pointer rounded-[4px] border border-line bg-white p-0.5"
-          />
-          <input
-            type="number"
-            min={4}
-            max={24}
-            step={0.5}
-            value={band?.size ?? 7.6}
-            aria-label={`${title} size in points`}
-            onChange={(event) => {
-              const value = Number(event.target.value);
-              if (Number.isFinite(value)) onChange({ size: value });
-            }}
-            className="w-12 rounded-[4px] border border-line bg-white px-1 py-0.5 text-[10px] tabular-nums"
-          />
-          <span className="text-[9.5px] text-mute">pt</span>
-        </span>
-      </div>
-
-      <div className="mt-1.5 grid grid-cols-3 gap-1">
-        {slots.map(([key, label, value]) => (
-          <label key={key} className="block text-[9px] text-mute">
-            {label}
-            <input
-              value={value}
-              placeholder={key === 'center' ? '{page} / {pages}' : 'Optional'}
-              aria-label={`${title} ${label.toLowerCase()}`}
-              onChange={(event) => onChange({ [key]: event.target.value })}
-              className="mt-0.5 w-full min-w-0 rounded-[4px] border border-line bg-white/70 px-1 py-1 text-[12px]"
-            />
-          </label>
-        ))}
-      </div>
-
-      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10px] text-mute">
-        <label className="flex items-center gap-1">
-          <input
-            type="checkbox"
-            checked={band?.rule ?? true}
-            onChange={(event) => onChange({ rule: event.target.checked })}
-            className="size-3 accent-[#B4432E]"
-          />
-          Rule
-        </label>
-        <label className="flex items-center gap-1">
-          <input
-            type="checkbox"
-            checked={Boolean(band?.bold)}
-            onChange={(event) => onChange({ bold: event.target.checked })}
-            className="size-3 accent-[#B4432E]"
-          />
-          Bold
-        </label>
-        <button
-          type="button"
-          onClick={() => input.current?.click()}
-          className="rounded-[5px] border border-line px-1.5 py-0.5 text-[10px] text-ink hover:border-mute/50"
-        >
-          {band?.logo ? 'Replace logo' : 'Logo'}
-        </button>
-        {band?.logo ? (
-          <button
-            type="button"
-            onClick={() => onChange({ logo: undefined })}
-            className="text-[10px] text-mute hover:text-ink"
-          >
-            Remove
-          </button>
-        ) : null}
-        <input
-          ref={input}
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-          className="hidden"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (file) void onUpload(file);
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function ThemePanel({
-  doc,
-  workspaceId,
-  fonts = [],
-  onChange,
-  onLogo,
-  onClose,
-}: {
-  doc: Doc;
-  workspaceId: string;
-  fonts?: { key: string; name: string }[];
-  onChange: (patch: Partial<Doc['theme']>) => void;
-  onLogo: (url: string) => void;
-  onClose: () => void;
-}) {
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [logoBusy, setLogoBusy] = useState(false);
-  const [logoError, setLogoError] = useState('');
-  const furniture = doc.theme.furniture ?? {};
-  const uploadBandLogo = (kind: 'header' | 'footer') => async (file: File) => {
-    setLogoBusy(true);
-    try {
-      const image = await uploadImage(workspaceId, file);
-      onChange({
-        furniture: {
-          ...furniture,
-          [kind]: { ...(furniture[kind] ?? {}), logo: image.url },
-        },
-      });
-    } catch (err) {
-      setLogoError(err instanceof ApiError ? err.message : 'That logo could not be uploaded.');
-    } finally {
-      setLogoBusy(false);
-    }
-  };
-  const coverLogo = doc.blocks.find((block) => block.type === 'cover')?.logo;
-  const typography = doc.theme.typography ?? {};
-
-  const setType = (patch: Partial<Typography>) => {
-    const next: Record<string, unknown> = { ...typography };
-    for (const [key, value] of Object.entries(patch)) {
-      if (value === undefined) delete next[key];
-      else next[key] = value;
-    }
-    onChange({ typography: Object.keys(next).length > 0 ? (next as Typography) : undefined });
-  };
-
-  async function handleLogoFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-    setLogoError('');
-    setLogoBusy(true);
-    try {
-      const image = await uploadImage(workspaceId, file);
-      onLogo(image.url);
-    } catch (err) {
-      setLogoError(err instanceof ApiError ? err.message : 'That image could not be uploaded.');
-    } finally {
-      setLogoBusy(false);
-    }
-  }
-
-  return (
-    <>
-      <div className="fixed inset-0 z-30" onClick={onClose} aria-hidden />
-      <div className="absolute right-0 top-[calc(100%+6px)] z-40 max-h-[72vh] w-[304px] overflow-y-auto rounded-[12px] border border-line bg-paper p-3 shadow-lift">
-        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-mute">Type preset</p>
-        <div className="mt-2 grid grid-cols-2 gap-1.5">
-          {(Object.keys(PRESET_LABEL) as ThemePreset[]).map((preset) => (
-            <button
-              key={preset}
-              onClick={() => onChange({ preset })}
-              className={clsx(
-                'rounded-[7px] border px-1.5 py-2 text-[12px] font-medium transition',
-                doc.theme.preset === preset
-                  ? 'border-accent bg-accent/10 text-ink'
-                  : 'border-line text-mute hover:border-mute/50',
-              )}
-            >
-              {PRESET_LABEL[preset].split(' ')[0]}
-            </button>
-          ))}
-        </div>
-
-        <p className="mt-3.5 text-[10px] font-medium uppercase tracking-[0.16em] text-mute">Accent</p>
-        <div className="mt-2 flex gap-1.5">
-          {ACCENTS.map((color) => (
-            <button
-              key={color}
-              onClick={() => onChange({ accent: color })}
-              aria-label={`Accent ${color}`}
-              className="size-6 rounded-full transition hover:scale-110"
-              style={{
-                background: color,
-                boxShadow: doc.theme.accent === color ? '0 0 0 2px #FBF9F5, 0 0 0 3.5px #17181B' : 'none',
-              }}
-            />
-          ))}
-        </div>
-
-        <p className="mt-3.5 text-[10px] font-medium uppercase tracking-[0.16em] text-mute">
-          Default fonts
-        </p>
-        <div className="mt-2 space-y-1.5">
-          <label className="flex items-center justify-between gap-2 text-[12px] text-ink">
-            Headings
-            <select
-              value={typography.headingFont ?? ''}
-              onChange={(event) =>
-                setType({
-                  headingFont: event.target.value ? (event.target.value as FontKey) : undefined,
-                })
-              }
-              className="w-[132px] rounded-[6px] border border-line bg-white px-1.5 py-1 text-[12px]"
-            >
-              <option value="">Preset</option>
-              {FONT_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {FONT_LABEL[key]}
-                </option>
-              ))}
-              {fonts.map((font) => (
-                <option key={font.key} value={font.key}>
-                  {font.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex items-center justify-between gap-2 text-[12px] text-ink">
-            Body
-            <select
-              value={typography.bodyFont ?? ''}
-              onChange={(event) =>
-                setType({
-                  bodyFont: event.target.value ? (event.target.value as FontKey) : undefined,
-                })
-              }
-              className="w-[132px] rounded-[6px] border border-line bg-white px-1.5 py-1 text-[12px]"
-            >
-              <option value="">Preset</option>
-              {FONT_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {FONT_LABEL[key]}
-                </option>
-              ))}
-              {fonts.map((font) => (
-                <option key={font.key} value={font.key}>
-                  {font.name}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="flex items-center justify-between gap-2 text-[12px] text-ink">
-            Base size
-            <span className="flex items-center gap-1">
-              <input
-                type="number"
-                min={8}
-                max={16}
-                step={0.5}
-                value={typography.baseSize ?? ''}
-                placeholder="10.5"
-                aria-label="Body text size in points"
-                onChange={(event) => {
-                  const value = Number(event.target.value);
-                  setType({ baseSize: Number.isFinite(value) && value > 0 ? value : undefined });
-                }}
-                className="w-14 rounded-[6px] border border-line bg-white px-1.5 py-1 text-[12px] tabular-nums"
-              />
-              <span className="text-[12px] text-mute">pt</span>
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-2 text-[12px] text-ink">
-            Heading scale
-            <span className="flex items-center gap-1.5">
-              <input
-                type="range"
-                min={0.7}
-                max={1.6}
-                step={0.05}
-                value={typography.scale ?? 1}
-                aria-label="Heading scale"
-                onChange={(event) => setType({ scale: Number(event.target.value) })}
-                className="w-20 accent-[#B4432E]"
-              />
-              <span className="w-7 text-right text-[12px] tabular-nums text-mute">
-                {(typography.scale ?? 1).toFixed(2)}×
-              </span>
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-2 text-[12px] text-ink">
-            Colours
-            <span className="flex items-center gap-1.5">
-              <input
-                type="color"
-                value={typography.headingColor ?? '#17181b'}
-                aria-label="Heading colour"
-                title="Heading colour"
-                onChange={(event) => setType({ headingColor: event.target.value })}
-                className="h-6 w-8 cursor-pointer rounded-[4px] border border-line bg-white p-0.5"
-              />
-              <input
-                type="color"
-                value={typography.bodyColor ?? '#2f2b26'}
-                aria-label="Body colour"
-                title="Body colour"
-                onChange={(event) => setType({ bodyColor: event.target.value })}
-                className="h-6 w-8 cursor-pointer rounded-[4px] border border-line bg-white p-0.5"
-              />
-              <button
-                type="button"
-                onClick={() => onChange({ typography: undefined })}
-                className="rounded-[5px] px-1.5 py-0.5 text-[10px] text-mute transition hover:bg-ink/5 hover:text-ink"
-              >
-                Reset
-              </button>
-            </span>
-          </div>
-        </div>
-
-        <label className="mt-3.5 flex items-center justify-between gap-2 text-[12px] text-ink">
-          Page numbers
-          <select
-            value={furniture.pageNumberStyle ?? (doc.theme.pageNumbers ? 'x-of-y' : 'none')}
-            aria-label="Page number style"
-            onChange={(event) => {
-              const style = event.target.value as 'simple' | 'x-of-y' | 'none';
-              onChange({
-                pageNumbers: style !== 'none',
-                furniture: { ...furniture, pageNumberStyle: style },
-              });
-            }}
-            className="w-[112px] rounded-[6px] border border-line bg-white px-1.5 py-1 text-[12px]"
-          >
-            <option value="x-of-y">2 / 9</option>
-            <option value="simple">2</option>
-            <option value="none">None</option>
-          </select>
-        </label>
-
-        <label className="mt-2 flex items-center justify-between text-[12px] text-ink">
-          Hide on first page
-          <input
-            type="checkbox"
-            checked={Boolean(furniture.hideOnFirst)}
-            onChange={(event) =>
-              onChange({ furniture: { ...furniture, hideOnFirst: event.target.checked } })
-            }
-            className="size-3.5 accent-[#B4432E]"
-          />
-        </label>
-
-        <BandEditor
-          title="Header"
-          band={furniture.header}
-          onChange={(patch) =>
-            onChange({
-              furniture: { ...furniture, header: { ...(furniture.header ?? {}), ...patch } },
-            })
-          }
-          onUpload={uploadBandLogo('header')}
-        />
-
-        <BandEditor
-          title="Footer"
-          band={furniture.footer}
-          fallback={doc.theme.footerLabel}
-          onChange={(patch) =>
-            onChange({
-              furniture: { ...furniture, footer: { ...(furniture.footer ?? {}), ...patch } },
-            })
-          }
-          onUpload={uploadBandLogo('footer')}
-        />
-
-        <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-mute">
-          Page margins · mm
-        </p>
-        <div className="mt-1.5 grid grid-cols-4 gap-1">
-          {(['top', 'right', 'bottom', 'left'] as const).map((edge) => (
-            <label key={edge} className="block text-[9.5px] uppercase text-mute">
-              {edge.slice(0, 1)}
-              <input
-                type="number"
-                min={6}
-                max={80}
-                value={pageMargins(doc.theme)[edge]}
-                aria-label={`${edge} margin in millimetres`}
-                onChange={(event) => {
-                  const value = Number(event.target.value);
-                  if (!Number.isFinite(value)) return;
-                  onChange({
-                    page: {
-                      margins: { ...(doc.theme.page?.margins ?? {}), [edge]: value },
-                    },
-                  });
-                }}
-                className="mt-0.5 w-full rounded-[5px] border border-line bg-white px-1 py-1 text-[12px] tabular-nums"
-              />
-            </label>
-          ))}
-        </div>
-
-        <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-mute">
-          Page background
-        </p>
-        <div className="mt-1.5 flex items-center gap-1.5">
-          <input
-            type="color"
-            value={doc.theme.pageBackground?.color ?? '#fffefb'}
-            aria-label="Page background colour"
-            onChange={(event) => onChange({ pageBackground: { color: event.target.value } })}
-            className="h-7 w-10 cursor-pointer rounded-[5px] border border-line bg-white p-0.5"
-          />
-          {doc.theme.pageBackground ? (
-            <button
-              type="button"
-              onClick={() => onChange({ pageBackground: undefined })}
-              className="rounded-[5px] px-1.5 py-1 text-[12px] text-mute hover:text-ink"
-            >
-              Clear
-            </button>
-          ) : null}
-        </div>
-
-        <p className="mt-3.5 text-[10px] font-medium uppercase tracking-[0.16em] text-mute">
-          Logo · studio URL
-        </p>
-        <div className="mt-1.5 flex items-center gap-1.5">
-          <span className="flex h-9 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-line bg-white/70">
-            {coverLogo ? (
-              <img src={coverLogo} alt="Document logo" className="max-h-7 max-w-12 object-contain" />
-            ) : (
-              <span className="text-[9.5px] text-mute">None</span>
-            )}
-          </span>
-          <button
-            type="button"
-            onClick={() => fileInput.current?.click()}
-            disabled={logoBusy}
-            className="rounded-[7px] border border-line px-2 py-1.5 text-[12px] font-medium text-ink transition hover:border-mute/50 disabled:opacity-60"
-          >
-            {logoBusy ? 'Uploading…' : 'Upload'}
-          </button>
-          {coverLogo ? (
-            <button
-              type="button"
-              onClick={() => onLogo('')}
-              className="rounded-[7px] px-1.5 py-1.5 text-[12px] text-mute transition hover:text-ink"
-            >
-              Clear
-            </button>
-          ) : null}
-          <input
-            ref={fileInput}
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif"
-            onChange={handleLogoFile}
-            className="hidden"
-          />
-        </div>
-        {logoError ? <p className="mt-1 text-[12px] text-[#9c3724]">{logoError}</p> : null}
-        <input
-          value={doc.theme.siteUrl ?? ''}
-          onChange={(e) => onChange({ siteUrl: e.target.value })}
-          placeholder="www.yourstudio.com"
-          className="mt-1.5 w-full rounded-[7px] border border-line bg-white/70 px-2 py-1.5 text-[12px] focus:border-accent/60 focus:outline-none"
-        />
-      </div>
-    </>
-  );
 }
 

@@ -183,6 +183,9 @@
   --doc-rule: #e6e0d6;
   --doc-soft: #f6f2eb;
   --doc-accent: #b4432e;
+  --doc-paper: #fffefb;
+  --doc-font-heading-default: var(--font-serif);
+  --doc-heading-weight: 400;
 
   width: 210mm;
   height: 297mm;
@@ -190,12 +193,26 @@
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
-  background: #fffefb;
+  background: var(--doc-paper, #fffefb);
   color: var(--doc-body-color, var(--doc-body));
   font-family: var(--doc-font-body, var(--font-sans));
   font-size: var(--doc-body-size, 10.5pt);
   line-height: 1.62;
   font-kerning: normal;
+}
+
+/*
+   Each preset is a real look, not only a palette: paper, heading family,
+   heading weight and rule colour change together. A font or colour the user
+   picks in the Design panel still wins, because themeVars writes the stronger
+   variables inline.
+*/
+
+.doc-page[data-preset="slate"] {
+  --doc-paper: #fffefb;
+  --doc-font-heading-default: var(--font-serif);
+  --doc-heading-weight: 400;
+  --doc-rule: #e6e0d6;
 }
 
 .doc-page[data-preset="ink"] {
@@ -204,7 +221,12 @@
   --doc-mute: #7b7671;
   --doc-rule: #dcdcd8;
   --doc-soft: #f3f3f1;
+  --doc-paper: #ffffff;
+  --doc-font-heading-default: var(--font-sans);
+  --doc-heading-weight: 600;
 }
+
+.doc-page[data-preset="ink"] .doc-h1 { letter-spacing: -0.035em; }
 
 .doc-page[data-preset="crimson"] {
   --doc-heading: #33121c;
@@ -212,7 +234,12 @@
   --doc-mute: #8d7d80;
   --doc-rule: #ecdfe0;
   --doc-soft: #faf2f2;
+  --doc-paper: #fdf6f2;
+  --doc-font-heading-default: var(--font-serif);
+  --doc-heading-weight: 500;
 }
+
+.doc-page[data-preset="crimson"] .doc-cover__rule { width: 22mm; height: 3pt; }
 
 .doc-flow {
   height: 100%;
@@ -282,7 +309,7 @@
 }
 
 .doc-cover__title {
-  font-family: var(--font-serif);
+  font-family: var(--doc-font-heading, var(--doc-font-heading-default, var(--font-serif)));
   font-weight: 400;
   font-size: 33pt;
   line-height: 1.06;
@@ -314,8 +341,9 @@
 .doc-h1,
 .doc-h2,
 .doc-h3 {
-  font-family: var(--doc-font-heading, var(--font-serif));
+  font-family: var(--doc-font-heading, var(--doc-font-heading-default, var(--font-serif)));
   color: var(--doc-heading-color, var(--doc-heading));
+  font-weight: var(--doc-heading-weight, 400);
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin: 0;
@@ -623,9 +651,11 @@
   --doc-soft: #f3f3f1;
 }
 
-/* Page two: white intro, beige strip, black panel for the background section. */
+/* Page two: white intro, then the beige strip and the black panel at the foot.
+   Both start below the last line the page can print, so copy never lands on
+   the black. */
 .doc-page[data-preset="noir"][data-tone="split"] {
-  background: linear-gradient(#ffffff 0 190mm, #d9cbbc 190mm 197mm, #000000 197mm 100%);
+  background: linear-gradient(#ffffff 0 262mm, #d9cbbc 262mm 269mm, #000000 269mm 100%);
   --doc-heading: #0b0b0b;
   --doc-body: #141414;
   --doc-mute: #5d5d5d;
@@ -692,6 +722,10 @@
 }
 
 .doc-chrome__bleed { position: absolute; inset: 0; overflow: hidden; }
+
+/* The ribbons cross the bottom corner at an angle and can reach high on the
+   left. Clip them below the copy's last line so text stays readable. */
+.doc-page[data-preset="noir"] .doc-chrome__bleed { clip-path: inset(89% 0 0 0); }
 
 .doc-chrome__bleed span {
   position: absolute;
@@ -1531,12 +1565,71 @@
   margin-bottom: 1mm;
 }
 
-/* Dark pages keep furniture legible unless a colour was chosen. */
-.doc-page[data-tone='dark'] .doc-furniture,
-.doc-page[data-tone='dark-flat'] .doc-furniture,
-.doc-page[data-tone='split'] .doc-furniture,
+/* In the editor, the header and footer margins are click targets. The label
+   shows on hover so the band is easy to find, and it never prints. */
+
+.doc-band-hit {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 3mm;
+  border: 0;
+  background: transparent;
+  color: #8a8275;
+  font-family: var(--font-sans);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+
+.doc-band-hit--header {
+  top: 0;
+  height: var(--doc-pad-top, 22mm);
+  align-items: flex-end;
+  padding-bottom: 2mm;
+}
+
+.doc-band-hit--footer {
+  bottom: 0;
+  height: var(--doc-pad-bottom, 22mm);
+  align-items: flex-start;
+  padding-top: 2mm;
+}
+
+.doc-band-hit:hover,
+.doc-band-hit:focus-visible {
+  opacity: 1;
+  background: rgba(180, 67, 46, 0.05);
+  outline: 0.4mm dashed var(--doc-accent);
+  outline-offset: -1.5mm;
+  color: var(--doc-accent);
+}
+
+/* Dark pages keep furniture legible unless a colour was chosen. Only the
+   noir preset paints those pages dark; the other presets keep white paper,
+   so their furniture stays dark. */
 .doc-page[data-preset='noir'] .doc-furniture {
   color: rgba(255, 255, 255, 0.68);
+}
+
+/* The light and split pages are white where the header sits, so white text
+   would vanish there. Only the split footer lands on the black foot panel. */
+.doc-page[data-preset='noir'][data-tone='light'] .doc-furniture,
+.doc-page[data-preset='noir'][data-tone='split'] .doc-furniture--header {
+  color: var(--doc-mute);
+}
+
+/* The band page is green at the top and white at the foot: the header stays
+   white, the footer must turn dark for the white paper. */
+.doc-page[data-preset='noir'][data-tone='band'] .doc-furniture--footer {
+  color: var(--doc-mute);
 }
 
 /* ------------------------------------------------------------- comments */
